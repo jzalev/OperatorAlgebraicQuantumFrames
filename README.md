@@ -2,7 +2,13 @@
 
 **Jason Zalev · December 2026**
 
-**How much can a local frame determine from its sequence of measurement outcomes?** This project gives one operator-algebraic construction in which the same sequence determines a branching history, the action of defects on operators and the geometry assigned to events. The main theorem requires these properties to hold together for the same family of frames.
+**How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the physics described here, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
+
+## Why this matters
+
+For researchers in quantum measurement and discrete geometry, an open question is how much a particle’s history of interactions can tell a local observer about the distances between events.
+
+The theorem gives one way to calculate those distances without assuming a spacetime geometry in advance. Take the event described by $tz$ and measure its spacetime interval from a reference event. Using $zt$ gives the same answer. Each of the other fourteen histories gives a distinct point in event space. The proof establishes this agreement whenever a local frame assigns two histories of equal length to the same point.
 
 ## Read the mathematics
 
@@ -21,13 +27,56 @@ Open **Contents** to choose the Introduction, Challenge, any of the five parts o
 
 ## What the theorem says
 
-The theorem `PalomarChallenge.GaugeStatements.palomar_challenge` first exhibits an infinite set of labels. It then proves that for every infinite label set the complex square-summable coordinate space is infinite-dimensional and there exists a family with the following properties.
+For every infinite set $I$, the [Lean theorem `PalomarChallenge.GaugeStatements.palomar_challenge`](Solution.lean) constructs a system of relational quantum frames on a Hilbert space with an orthonormal basis indexed by $I$. After $k$ measurements, the sequence of outcomes $j=(j_1,j_2,\ldots,j_k)$ specifies a local frame. The four possible outcomes of the next measurement correspond to four orthogonal basis vectors. They span the region where the frame updates, called its **boundary window**.
 
-1. Starting at a one-dimensional support, successive advances generate the finite supports. Each history indexes a local frame. The action on the four boundary directions is realized within the ambient operator algebra.
-2. The curvature and defect operators have the same range for each pair of directions. The curvature acts nontrivially somewhere. For each local frame, the event geometry and the source calculated from the defect operators satisfy the Einstein equation in [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance).
-3. The active minimal central projections specify the defect sectors. The theorem provides their positive quadratic operators, spectral projections, conjugation and a compatible action on the two orientations of the marked three-by-two matrices. It also relates the history to event observables through the trace identities in [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance).
+Each measurement adds one independent operator to the local frame’s recorded history. After $k$ measurements, the projector onto that history has rank $k+1$ (via the corner operator $C_k^{(j)}\in\mathcal A_k=B(B(\mathcal H_k))$, with $\mathcal H_k\cong\mathbb C^{2^k}$). Its order-zero entropy is $S_0=\log(k+1)$ and therefore increases at every step ([G011, D036, C031](Challenge.md#c213-the-retained-history-and-its-entropy)). This provides a rule that conserves the global state and is consistent with the second law of thermodynamics along each local history.
 
-The existence proof constructs one such family for each infinite set. It does not claim that every possible choice of frame advances has these properties. The geometric identity concerns the event representation defined here. The result does not establish a continuum limit, identify an empirical gravitational constant or fit observed particle masses. The accompanying text explores further consequences. Each supporting theorem has its own premises and scope.
+Perform two operations in opposite orders. The difference between the two products is the curvature commutator. Following one order and undoing the other gives a loop. Its difference from the identity is the **defect**. The commutator and the defect have the same range on the boundary (G013).
+
+<sub>Codes in parentheses refer to numbered items in the [Challenge](Challenge.md), such as Lemma G013, Corollary C028, Definition D058 and Notation N006.</sub>
+
+### SM · Standard Model gauge symmetry and particle sectors
+
+At the boundary, take the three spatial directions as row vectors. Also take the temporal direction together with any one spatial direction as column vectors. The six matrix elements of a defect operator between these vectors form a complex $3\times 2$ matrix $X$. As the operator varies over the space generated by the defects, every such matrix occurs. Independent unitary changes of the row and column bases act by $X\mapsto G_L X G_R^\dagger$. Only a common scalar phase acts trivially. The resulting symmetry group is
+
+$$
+\frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
+$$
+
+The group’s $8+3+1$ generators correspond to color, weak isospin and hypercharge. The defect algebra determines the orthogonal sectors. Each sector has a quadratic spectrum, and conjugation preserves that spectrum while reversing hypercharge ([G017](Challenge.md#c223-the-standard-model-symmetry-calculation), [G030–G031, G033–G034](Challenge.md#c33-charges-spectra-gauge-generators-and-conjugation)).
+
+The proof tracks how defect transitions and measurement records change when the window operators transform. Which symmetries preserve the dynamics with the windows held fixed? That is a separate question.
+
+### GR · Curvature and its source
+
+Transport of event directions gives the Lorentzian metric $g$, Ricci tensor $R_{\alpha\beta}$ and scalar curvature $R$. Independently, the defects for the three spatial pairs give the source $T$. Which coefficients make this equation hold for every history $\ell$ as described by a local frame $j$?
+
+$$
+R_{\alpha\beta;\ell|j}-a\,g_{\alpha\beta;\ell|j}R_{\ell|j}
+=\kappa T_{\alpha\beta;\ell|j}.
+$$
+
+At the origin $T_{xx}=0$ and $T_{tt}=-48/25$. The $xx$ equation fixes $a=1/2$. The $tt$ equation then fixes $\kappa=1$. The proof establishes the resulting Einstein equation at every represented frame ([G028(b)–(d)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance)).
+
+Regional particle counts also depend on the quantum state. In this example the source is nonzero while the regional counts vanish for every $m\geq 1$ ([D058](Challenge.md#c31-conditional-defect-states-and-regional-counts)).
+
+### What follows from first principles?
+
+One choice of window operators gives both the gauge structure and the discrete curvature equation. Using **SM** and **GR** in the sense of N006, [Corollary C047](Challenge.md#c33-charges-spectra-gauge-generators-and-conjugation) expresses this as
+
+$$
+\boxed{(0=0)\quad\Longrightarrow\quad\mathrm{SM}\land\mathrm{GR}}.
+$$
+
+Since $0=0$ is always true, the implication is equivalent to the joint existence statement itself (C046). At each advance of the local frame, the paired unitary action $\mathcal V_k^\dagger\mathcal V_k=I$ leaves the complete state unchanged. Global stationarity therefore requires no separate assumption for this existence proof ([C046(a)](Challenge.md#c15-advancing-the-local-frame-without-changing-the-global-state)).
+
+The Pauli–Fourier representation of the event observables gives coordinates in $\mathbb R^4$ at every finite step ([G021](Challenge.md#c31-conditional-defect-states-and-regional-counts)). [S.III.3(v)](docs/Solution/PartIII.md#v-continuous-discretization-of-the-one-hop-bases) describes how to interpolate continuously between the event points without taking a limit in the number of measurements.
+
+The Challenge assumes no measured physical constants. The Solution proposes ways to calculate particle mass ratios from the sector spectra ([S.IV.3(vi)](docs/Solution/PartIV.md#vi-mass-ratios-and-the-generalized-koide-datum)), gauge coupling constants ([S.IV.5(vi)](docs/Solution/PartIV.md#vi-coupling-coefficients-of-the-symmetry-directions), [S.V.6(iv)(e)](docs/Solution/PartV.md#e-coupling-tensors-obtained-from-the-momentum-response)), and the gravitational coupling ([G028(d)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance), [S.V.6(ii)(d)](docs/Solution/PartV.md#sv6ii-mass-and-the-convergence-of-the-temporal-directions)). Comparison with observational data remains outside the scope of the Challenge.
+
+### Open question · Does every observer recover the same set of rules from any interaction’s spectrum?
+
+If the sector operators $A_{j,c}$ (G031) share the spatial measurement basis (C028) and their joint eigenvalues distinguish its three directions, products of spectral projections recover those directions and their complement gives the temporal direction. Must this hold at every window, so that induction recovers all $4^k$ history projections after $k$ measurements? If so, would the recovered projections also determine the dynamics uniquely up to changes of coordinates, forcing **SM** and **GR** for every observer?
 
 ## Check the Lean proof
 
