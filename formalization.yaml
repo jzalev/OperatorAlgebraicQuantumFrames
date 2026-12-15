@@ -1,0 +1,86 @@
+version: "v0.4"
+project:
+  name: "Unifying particles and gravity with relational quantum frames from algebraic first principles"
+  authors:
+    - name: "Jason Zalev"
+      orcid: "0000-0002-2147-3822"
+  responsible_maintainers:
+    - name: "Jason Zalev"
+      orcid: "0000-0002-2147-3822"
+  license: "CC-BY-4.0"
+  description: |-
+    This work presents an operational framework in which algebra is taken as a fundamental physical structure. Using mathematical induction, we construct a family of relational quantum frames. Each local frame is specified by the sequence of its measurement outcomes. We show how this sequence can be used to describe both the particles in a region and the geometry of that region as they appear in subsequent measurements made by that frame.
+
+    We begin with a mathematical space having an infinite set of independent directions. These directions, which form its basis, have no preferred order. A forward step of a local frame corresponds to one quantum measurement. We prove that there are four distinct outcomes. Each extends the history to specify a new local frame. All four outcomes arise from a single operation that leaves the net action on the global system unchanged. The frames evolve by reversible unitary operations on the global system. From the internal perspective of each local frame, this constitutes a projective measurement. The history of a frame determines the positions and times it assigns to events, providing a link between quantum information and spacetime.
+
+    The mathematics reveals how particles arise as local non-closure defects when outgoing directions are traversed in different orders. The number of possible histories grows by a factor of four with each step. Using induction, we construct operators that distinguish the reachable frame states and describe the transitions between them, forming a closed algebra. Curvature measures the difference between performing two local operations in opposite orders. We show that the nontrivial action of the defect and curvature operators is confined to the same four-dimensional boundary window, on which the unitary group U(4) acts. The algebra separates the defects into a finite set of orthogonal sectors, each corresponding to a distinct type of defect. A class of these defects exhibits the $SU(3)\otimes SU(2) \otimes U(1)$ gauge symmetry of the Standard Model. Event coordinates are obtained from observables relative to each local frame, mapping the frame onto 4-dimensional spacetime. The four one-step displacement vectors expressed in these coordinates determine the local metric tensor, which assigns a signed squared interval to each displacement. We calculate the energy–momentum tensor from the boundary defects and show that, for this family of frames, it is related to the curvature by a local field equation of the Einstein form. The proof of the main theorem has been checked in Lean, a computer program for verifying mathematical proofs.
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P15", "46L60"]
+sources:
+  - title: "Unifying particles and gravity with relational quantum frames from algebraic first principles"
+    authors:
+      - name: "Jason Zalev"
+        orcid: "0000-0002-2147-3822"
+    relationship: other
+    type: original-proof
+    id: "https://doi.org/10.6084/m9.figshare.35322865"
+    location: "Challenge.md, G029 and its additional conclusions, with the proof in Solution.lean"
+    note: >-
+      This project first presents the theorem that one family of relational
+      quantum frames satisfies the geometry and defect-sector conclusions
+      together. The accompanying manuscript is generated from this project.
+  - title: 'Technical Review and Supplemental Information for the Poster "A Quantum-Cosmological Picture with Operator-Algebraic Relational Frames"'
+    authors:
+      - name: "Jason Zalev"
+        orcid: "0000-0002-2147-3822"
+    relationship: background
+    type: paper
+    id: "https://doi.org/10.6084/m9.figshare.32900999.v2"
+    location: "Figshare preprint, version 2, 2 August 2026. First posted 5 July 2026 (10.6084/m9.figshare.32900999.v1)."
+    license: "CC-BY-4.0"
+    note: >-
+      The earlier review develops relational frames, particle-like defects,
+      boundary curvature and event coordinates. It contains supporting results
+      that predate the joint theorem in G029.
+  - title: "History states of systems and operators"
+    authors: ["A. Boette", "R. Rossignoli"]
+    relationship: background
+    type: paper
+    id: "https://arxiv.org/abs/1806.00956"
+    note: "S.II.1(iv) adapts the finite sequence construction for the supporting interpolation results."
+alignment:
+  namespace: "PalomarChallenge"
+  statements:
+    - source: "Challenge.md, C045 and G029 with G030, G031, G033 and G034"
+      lean: "PalomarChallenge.GaugeStatements.palomar_challenge"
+      module: "Solution"
+      note: "The same family realizes the event geometry and the defect-sector properties."
+    - source: "Challenge.md, G018 and the uniqueness statement following D053(a)"
+      lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
+      module: "Solution"
+      note: "This declaration proves the existence and uniqueness of the finite set of all minimal central projections."
+automation:
+  methods:
+    - method: manual
+      notes: "Jason Zalev developed the mathematical framework, specified the statements and reviewed the exposition."
+    - method: agent
+      notes: "OpenAI coding agents assisted with drafting, Lean proofs, formal checks and the offline reader."
+review:
+  status: self-assessed
+  notes: >-
+    Author review of the mathematical exposition and computer-assisted checks.
+    The comparison concerns the declarations named in comparator.json.
+    No independent peer review is claimed.
+status:
+  scope: >-
+    The existence theorem and the finite central projection resolution in
+    Challenge.lean, with source coefficients and normalization supplied by the
+    solution. Supporting lemmas have their individual hypotheses.
+  limitations: >-
+    The formal claims concern the specified algebraic event representation.
+    For the family used in Solution.lean, the joint carrier operator and
+    every regional count vanish whenever at least one carrier factor is present.
+    The theorems do not establish a continuum limit, empirical parameter
+    estimates, a complete particle classification, or every application
+    discussed in the text.

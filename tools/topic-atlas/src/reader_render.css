@@ -1,0 +1,75 @@
+/* Styles for the article only. The workspace owns the panes and their controls. */
+#reader-content {
+  color: #273b3b;
+  font-family: "Cambria", Georgia, serif;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+#reader-content :is(h1, h2, h3, h4, h5, h6) {
+  color: #223b3c;
+  line-height: 1.24;
+  text-wrap: pretty;
+  margin: 1.45em 0 .52em;
+}
+#reader-content > :first-child, #reader-content .reader-manuscript > :first-child { margin-top: 0; }
+.reader-manuscript { max-width:82ch; margin-inline:auto; container:manuscript / inline-size; }
+#reader-content h1 { font-size: 1.68em; }
+#reader-content h2 { font-size: 1.47em; max-width: none; }
+#reader-content h3 { font-size: 1.23em; }
+#reader-content :is(h4,h5,h6) { font-size: 1.1em; }
+#reader-content p { margin: .6em 0 1em; }
+#reader-content :is(ul,ol) { padding-inline-start: 1.6em; }
+#reader-content :is(td,th) { border-bottom: 1px solid #d9dfd9; padding: .4em .65em; text-align: left; vertical-align: top; }
+#reader-content th { background: #f0f2ec; }
+#reader-content [data-document="notation"] :is(th,td):first-child { text-align:center; }
+#reader-content table { width: 100%; border-collapse: collapse; font-size: .93em; }
+#reader-content .reader-table-scroll { overflow-x: auto; }
+#reader-content blockquote { margin-inline: 0; padding: .1em 1em; border-left: 3px solid #92aaa2; }
+#reader-content hr { border: 0; border-top: 1px solid #d9dfd9; margin: 1.4em 0; }
+#reader-content .reader-topic-link { color: inherit; text-decoration: none; border-radius: .2em; scroll-margin-block: 1em; }
+#reader-content .reader-topic-link:hover, #reader-content .reader-topic-link:focus-visible {
+  color: #175a62;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+#reader-content .reader-topic-link:focus-visible { outline: 2px solid #488389; outline-offset: 2px; }
+#reader-content .reader-inline-topic { text-decoration: underline dotted #a5b9b0; text-underline-offset: .17em; }
+#reader-content .reader-display-math {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: .57em .2em;
+}
+#reader-content math { font-family: "Cambria Math", "STIX Two Math", "STIX Math", math; }
+#reader-content .reader-display-math math { margin: 0 auto; }
+#reader-content .reader-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .65em;
+  scroll-margin-block: 1em;
+}
+#reader-content .reader-equation-number {
+  color: #486563;
+  text-decoration: none;
+  font: .78em/1.2 Cambria, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#reader-content .reader-equation-number:is(:hover,:focus-visible) {
+  color: #175a62;
+  text-decoration: underline;
+}
+#reader-content .reader-equation.reader-target { outline-offset: 3px; }
+#reader-content pre, #reader-content .reader-math-source { white-space: pre-wrap; }
+
+/* A narrow pane and a large type size can both leave little room for math. */
+@container manuscript (max-width: 40em) {
+  #reader-content .katex:not(.reader-display-math *, table *) {
+    display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle;
+  }
+}
+@container manuscript (max-width: 20em) {
+  #reader-content .reader-equation { grid-template-columns:minmax(0,1fr); }
+  #reader-content .reader-equation-number { justify-self:end; }
+}

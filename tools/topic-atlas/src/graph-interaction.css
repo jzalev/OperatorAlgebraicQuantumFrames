@@ -1,0 +1,21 @@
+#graph, #graph *, #graph-hover-title, #graph-key, #graph-back {
+  -webkit-user-select:none;
+  user-select:none;
+}
+#nodes .reading-caption rect {stroke-opacity:.95;stroke-width:2;fill-opacity:.97}
+#edges .book-links.tracing {opacity:1}
+#edges .book-links.tracing .mixed-edge {opacity:.008}
+#edges .book-links.tracing .mixed-edge.traced {opacity:.9;stroke:#425f6c;stroke-width:3}
+@media (prefers-reduced-motion:no-preference) {
+  #edges .book-links, #edges .book-links .mixed-edge {transition:opacity 120ms ease-out}
+  #nodes .mixed-label rect {transition:stroke-opacity 120ms ease-out,fill-opacity 120ms ease-out}
+}
+#graph-hover-title {
+  position:fixed; inset:0 auto auto 0; z-index:10; pointer-events:none;
+  width:max-content; padding:5px 9px; border-radius:6px;
+  background:#fffefaf9; border:1px solid #b3c1b9;
+  box-shadow:0 2px 7px #213d331f; color:#233d38;
+  font:500 13px/1.35 "Segoe UI",sans-serif; overflow-wrap:anywhere;
+}
+#graph-hover-title[hidden] { display:none; }
+@media print { #graph-hover-title { display:none; } }

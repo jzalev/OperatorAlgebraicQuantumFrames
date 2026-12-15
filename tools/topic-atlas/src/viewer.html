@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quantum frames · topic and proof atlas</title><style>/*APP_CSS*/</style></head>
+<body>
+<header>
+  <h1>/*OAQF_LOGO*/<b>Topic &amp; proof atlas</b><span>Operator-algebraic quantum frames</span></h1>
+  <div class="top-actions">
+    <button id="graph-toggle" aria-expanded="true" aria-controls="graph-pane" aria-label="Graph" title="Show or hide the graph"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="m4 5 7 2m-7-1 2 6 6-4"/><circle cx="3" cy="4" r="2"/><circle cx="13" cy="7" r="2"/><circle cx="6" cy="13" r="2"/></svg><span>Graph</span></button>
+    <button id="structure-toggle" aria-controls="document-structure" aria-expanded="false" title="Contents" aria-label="Contents"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 4h2m2 0h8M4 8h2m2 0h6M4 12h2m2 0h6"/></svg><span>Contents</span></button>
+    <button id="reader-toggle" aria-expanded="false" aria-controls="markdown-pane" aria-label="Markdown reader" title="Show or hide the reader"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="1.5" y="2.5" width="13" height="11" rx="1.8"/><path d="M9 3v10m2-7h2m-2 2h2"/></svg><span>Reader</span></button>
+    <button class="actions-trigger" popovertarget="atlas-actions" aria-label="Tools" title="Tools">Tools <span aria-hidden="true">▾</span></button>
+    <div id="atlas-actions" popover="auto">
+      <!--PDF_LINK-->
+      <button id="all-lean-files">Lean source files</button>
+      <button id="export-overview" title="Save the five-part overview with its reading key">Overview PNG</button>
+      <button id="export-png" title="Save the current graph and layers">Export PNG</button>
+      <button id="export">Export graph SVG</button>
+      <button id="art-gallery">Section illustrations</button>
+      <button id="restore-graph-tips" aria-controls="graph-tips" hidden>Show graph tips</button>
+      <button id="about">About the atlas</button>
+    </div>
+  </div>
+</header>
+<div id="atlas-workspace">
+<button id="graph-rail" hidden aria-label="Expand graph" aria-controls="graph-pane" title="Expand graph"><span aria-hidden="true">›</span>Graph</button>
+<aside id="left-dock" hidden aria-label="Left sidebar"></aside>
+<div id="pane-host">
+<div id="graph-pane" role="region" aria-label="Graph workspace">
+<div class="workspace">
+<main>
+<div class="page-title"><div><div id="breadcrumb" class="eyebrow"></div><h2 id="selection-title"></h2></div>
+<div class="graph-tools"><label class="compact-disclosure"><input id="show-graph-settings" type="checkbox" aria-controls="graph-settings"><span>Graph settings</span></label><button id="reset">Fit graph</button><button id="graph-collapse" aria-label="Collapse graph" aria-controls="graph-pane" title="Collapse graph">‹</button></div></div>
+<div id="graph-settings">
+<div class="toolbar">
+  <div class="segmented"><button data-mode="topics" class="active">Heading network</button><button data-mode="challenge">Challenge support</button><button data-mode="proof" title="Optional technical view of Lean declarations">Lean implementation</button></div>
+  <div class="options">
+    <label id="heading-control"><span id="heading-depth-label">Heading levels</span>
+      <select id="heading-detail">
+        <option value="parts">1</option><option value="sections">1–2</option>
+        <option value="subsections" selected>1–3</option><option value="subsubsections">1–4</option>
+        <option value="all">All</option>
+      </select>
+    </label>
+    <label id="network-label-control">Titles <select id="network-labels"><option value="auto" selected>Automatic for selection</option><option value="landmarks">Top headings</option><option value="all">All titles</option><option value="none">None</option></select></label>
+    <label id="art-control">Constellations <select id="art-mode" aria-label="Constellation artwork" title="Focused headings show their equation. A leaf also shows its drawing.">
+      <option value="both" selected>Art + equations</option>
+      <option value="art">Art only</option>
+      <option value="equations">Equations only</option>
+      <option value="hover">On hover</option>
+      <option value="off">Off</option>
+    </select></label>
+    <label id="depth-control">Depth <select id="depth"><option value="0" selected>Endpoints</option><option value="1">1 step</option><option value="2">2 steps</option><option value="all">Full local closure</option></select></label>
+    <label id="labels-control"><input id="show-labels" type="checkbox"> Declaration names</label>
+  </div>
+</div>
+<fieldset id="object-controls" class="object-controls" aria-label="Objects">
+<label><input id="show-solution-headings" type="checkbox" checked> Solution headings</label>
+<label><input id="show-challenge-headings" type="checkbox" checked> Challenge headings</label>
+<label><input id="show-lean-objects" type="checkbox"> Mapped Lean objects</label>
+<label id="mapping-control" hidden><input id="show-object-mappings" type="checkbox"> Heading–Lean links</label></fieldset>
+<div id="support-controls" class="support-controls">
+  <label id="cross-control"><input type="checkbox" data-layer="cross" checked> Challenge–Solution links</label>
+  <label><input type="checkbox" data-layer="proof"> Theorem use</label>
+  <label><input type="checkbox" data-layer="shared"> Shared support</label>
+  <label><input type="checkbox" data-layer="definitions"> Definitions</label>
+  <label><input type="checkbox" data-layer="hierarchy" checked> Hierarchy</label>
+  <button id="clear-community" hidden>All communities</button>
+</div>
+</div>
+<div id="graph-card"><div class="graph-head"><div><strong id="graph-title"></strong><span id="graph-count"></span></div><span id="graph-hint">Click a node to inspect · drag to pan · scroll to zoom</span></div>
+<div id="graph-surface"><svg id="graph" viewBox="0 0 1200 760" role="img" aria-label="Topic and dependency graph"><defs><marker id="arrow" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9ba9aa"/></marker><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="#e7e8e3"/></pattern></defs><rect width="1200" height="760" fill="url(#dots)"/><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+<aside id="graph-key" aria-label="Graph reading key" hidden>
+  <button type="button" id="graph-key-toggle" aria-controls="graph-key-body" aria-expanded="false">Reading the graph</button>
+  <div id="graph-key-body" hidden></div>
+</aside></div>
+<aside id="graph-tips" hidden aria-label="Graph tips">
+  <button type="button" id="close-graph-tips" aria-label="Dismiss graph tips" title="Dismiss graph tips">×</button>
+  <p><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-4 .8-1.8 4.1Z"/></svg><span><strong class="tap-verb">Click</strong><span class="tip-detail"> a topic</span> to read<span class="tip-detail"> its section</span>.</span></p>
+  <p><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg><span><strong class="tap-verb">Double-click</strong> to focus<span class="tip-detail"> on a branch</span>.</span></p>
+  <p><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h1m3 0h8M2 8h1m3 0h8M2 13h1m3 0h8"/></svg><span>Browse sections in <strong>Contents</strong>.</span></p>
+</aside>
+<div class="graph-bottom"><div id="legend"></div><span id="layout-note"></span></div></div>
+</main>
+</div>
+</div>
+<aside id="markdown-pane" aria-label="Markdown reader" hidden>
+<div class="reader-toolbar">
+  <div class="reader-title">
+    <button id="reader-contents-toggle" title="Show or hide contents" aria-label="Show or hide contents" aria-expanded="false" aria-controls="document-structure"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M6 3v10m-3-7h1.5M3 8h1.5"/></svg></button>
+    <h2>Reader</h2>
+    <div class="reading-history" role="group" aria-label="Reading history">
+      <button id="reading-back" aria-label="Back in reading history" title="Back in reading history" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
+      <button id="reading-forward" aria-label="Forward in reading history" title="Forward in reading history" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </div>
+    <select id="reader-doc" aria-label="Source document"></select>
+    <div id="reader-size" role="group" aria-label="Reader text size">
+      <button id="reader-smaller" type="button" aria-controls="reader-content" aria-label="Decrease reader text size" title="Smaller text"><span aria-hidden="true">A</span>−</button>
+      <button id="reader-size-reset" type="button" aria-controls="reader-content" title="Reset reader text size" aria-label="Reset reader text size"><span aria-live="polite" aria-atomic="true">100%</span></button>
+      <button id="reader-larger" type="button" aria-controls="reader-content" aria-label="Increase reader text size" title="Larger text"><span aria-hidden="true">A</span>+</button>
+    </div>
+    <div class="reading-actions">
+      <button data-reading-tool="search" aria-expanded="false" aria-controls="reading-panel" title="Search all documents (/)" aria-label="Search all documents" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.5 4.5"/></svg><span>Search</span></button>
+      <button data-reading-tool="bookmarks" aria-expanded="false" aria-controls="reading-panel" title="Bookmarks" aria-label="Bookmarks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 3.8Q4.5 2.5 6 2.5h8q1.5 0 1.5 1.3v13.7L10 14l-5.5 3.5Z"/></svg><span>Bookmarks</span></button>
+      <button data-reading-tool="highlights" aria-expanded="false" aria-controls="reading-panel" title="Highlights" aria-label="Highlights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 12.5 7l6 .8-4.4 4.3 1.1 6L10 15.2l-5.2 2.9 1.1-6-4.4-4.3 6-.8Z"/></svg><span>Highlights</span></button>
+    </div>
+    <button id="reader-close" title="Collapse Markdown reader" aria-label="Collapse Markdown reader">×</button>
+  </div>
+  <label id="reader-owner-field" hidden>Mapped passages<select id="reader-owners"></select></label>
+  <p id="reader-status" role="status"></p>
+  <div id="reading-match" hidden>
+    <button id="match-query" title="Show all matches"></button>
+    <span id="match-position" role="status"></span>
+    <button id="match-prev" title="Previous match (Shift + F3)" aria-label="Previous result">↑</button>
+    <button id="match-next" title="Next match (F3)" aria-label="Next result">↓</button>
+    <button id="match-clear" title="Close search" aria-label="Close search">×</button>
+  </div>
+  <button id="reader-lean-source" type="button" hidden>View Lean source</button>
+</div>
+<div id="reader-columns">
+<div id="reader-dock" hidden>
+  <aside id="document-structure" aria-label="Document structure" hidden>
+    <div class="structure-head"><h2 draggable="true" id="structure-grip" title="Drag to the left edge or the reader">Contents</h2>
+      <select id="structure-position" aria-label="Move contents" title="Move contents"><option value="reader" title="Dock beside the reader">Reader</option><option value="left" title="Dock in the left sidebar">Left</option><option value="window" title="Open in a separate window">Window</option></select>
+      <button id="structure-close" aria-label="Collapse contents" title="Collapse contents">×</button>
+    </div>
+    <label class="structure-search"><input id="search" type="search" placeholder="Find a topic…" aria-label="Find a topic"></label>
+    <div class="scope-tabs"><button id="solution-tab" class="active">Solution</button><button id="challenge-tab">Challenge</button></div>
+    <div id="navigation" role="tree" aria-label="Document sections"></div>
+    <p id="structure-status" role="status" hidden></p>
+    <div id="contents-resize" role="separator" aria-label="Resize contents" aria-orientation="vertical" aria-controls="document-structure" tabindex="0" hidden></div>
+  </aside>
+</div>
+<article id="reader-content" aria-label="Rendered source document" tabindex="0"></article>
+<aside id="reading-panel" aria-labelledby="reading-heading" hidden>
+  <div class="reading-line"><h2 id="reading-heading"></h2><button id="reading-dismiss" aria-label="Close reader tools" title="Close">×</button></div>
+  <form id="reading-find" role="search" hidden>
+    <input type="search" id="reading-query" aria-label="Search all reader documents" placeholder="Find text or an equation number…" autocomplete="off" spellcheck="false">
+    <button id="reading-up" type="button" aria-label="Previous match" title="Previous match (Shift + Enter)" disabled>↑</button>
+    <button id="reading-down" type="submit" aria-label="Next match" title="Next match (Enter)" disabled>↓</button>
+  </form>
+  <div id="reading-save" class="reading-line" hidden><button id="reading-add"></button></div>
+  <label id="reading-glow" hidden><input id="show-highlights" type="checkbox" autocomplete="off"> Show highlights on the graph</label>
+  <p id="reading-note" role="status"></p>
+  <div id="reading-list"></div>
+</aside>
+</div>
+</aside>
+</div>
+</div>
+<dialog id="about-dialog"><div class="dialog-title"><h2>About the atlas</h2><button id="close-about">Close</button></div><p id="snapshot"></p><div id="about-content"></div><p><a href="print.html" target="_blank" rel="noopener">Open the printable manuscript</a></p></dialog>
+<script type="application/json" id="overview-master">/*OVERVIEW_MASTER*/</script><script type="application/json" id="data">/*GRAPH_DATA*/</script><script type="application/json" id="semantic-data">/*SEMANTIC_DATA*/</script><script type="application/json" id="presentation-data">/*PRESENTATION_DATA*/</script>
+<dialog id="illustrations" aria-labelledby="plate-title">
+  <div class="plate-nav">
+    <button id="plate-prev" aria-label="Previous illustration">←</button>
+    <select id="plate-choose" aria-label="Choose a section illustration"></select>
+    <button id="plate-next" aria-label="Next illustration">→</button>
+    <button id="plate-close" aria-label="Close illustrations">×</button>
+  </div>
+  <div class="plate-paper">
+    <p id="plate-number"></p>
+    <h2 id="plate-title"></h2>
+    <div id="plate-figure"></div>
+    <p id="plate-meaning"></p>
+  </div>
+  <div class="plate-actions"><span id="plate-count"></span><button id="plate-save">Save SVG</button><button id="plate-go">Read section</button></div>
+</dialog>
+<script type="application/json" id="constellation-data">/*CONSTELLATIONS*/</script>
+/*READER_ARTICLES*/
+<script type="application/json" id="reader-data">/*READER_DATA*/</script><script type="application/json" id="lean-source-data">/*LEAN_SOURCES*/</script>
+<script>/*PANE_LIB*/</script><script>/*APP_JS*/</script>
+</body></html>

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+tools/topic-atlas/src/** -text
+*.pdf binary
+*.woff2 binary
+*.png binary

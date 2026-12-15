@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarChallenge.GaugeStatements.palomar_challenge",
+    "PalomarChallenge.Part8Draft.central_resolution_unique"
+  ],
+  "definition_names": [
+    "PalomarChallenge.Part9Draft.sourceCoefficients",
+    "PalomarChallenge.Part9Draft.sourceNormalization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

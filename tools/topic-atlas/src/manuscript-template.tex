@@ -1,0 +1,120 @@
+% Standalone source generated from the atlas manuscript. Run pdfLaTeX until the contents settle.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs,graphicx}
+\usepackage{microtype,booktabs,longtable,array,needspace,xcolor}
+\usepackage[letterpaper,top=.93in,bottom=.88in,left=.80in,right=.80in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage[unicode,bookmarksnumbered=false,bookmarksopen=true,bookmarksopenlevel=1,linktoc=all,pdfdisplaydoctitle]{hyperref}
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+% Keep time-of-day and PDF engine timestamps out of the edition.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\definecolor{Pine}{HTML}{183F3C}
+\definecolor{Jade}{HTML}{2C6059}
+\definecolor{Quiet}{HTML}{49645F}
+\definecolor{Mist}{HTML}{B0C5BF}
+\newcommand{\atlasBuildDay}{@@BUILD_DAY@@}
+\newcommand{\atlasVersion}{@@VERSION@@}
+\hypersetup{pdftitle={@@TITLE@@},pdfauthor={@@AUTHOR@@},pdfsubject={@@SUBTITLE@@},
+ pdfkeywords={Built \atlasBuildDay, Version \atlasVersion},
+ colorlinks=true,linkcolor=Jade,urlcolor=Jade,bookmarksdepth=4}
+% The shipout layer also covers the title page, without changing text flow.
+\newcommand{\atlasImprint}{%
+ \sffamily\scriptsize\color{Quiet!85!white}%
+ \textls[80]{BUILT}\hspace{.6em}\atlasBuildDay
+ \hspace{.75em}{\color{Mist}\rule[.33em]{2.2em}{.5pt}}\hspace{.75em}%
+ \textls[80]{VERSION}\hspace{.6em}\atlasVersion}
+\AddToHook{shipout/foreground}{%
+ \put(.40in,-.5\paperheight){\makebox(0,0){\rotatebox[origin=c]{90}{\atlasImprint}}}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\runningbook}{Introduction}
+\makeatletter
+\def\ps@atlas{%
+ \def\@oddhead{\footnotesize\color{Quiet}\textit{@@TITLE@@}\hfil\runningbook}%
+ \def\@oddfoot{\hfil\small\color{Quiet}\thepage\hfil}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@atlasintro{\ps@atlas\def\runningbook{Introduction}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-14pt}{6pt}{\color{Pine}\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-12pt}{4pt}{\color{Pine}\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}{-10pt}{3pt}{\color{Pine}\normalsize\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{-8pt}{3pt}{\color{Pine}\normalsize\bfseries}}
+\renewcommand{\l@subsection}{\addvspace{3pt}\@dottedtocline{2}{1.0em}{0pt}}
+\renewcommand{\l@subsubsection}{\@dottedtocline{3}{2.35em}{0pt}}
+\renewcommand{\l@paragraph}{\@dottedtocline{4}{3.7em}{0pt}}
+\makeatother
+\pagestyle{atlas}
+\setcounter{tocdepth}{4}
+\newcommand{\atlasTitle}{%
+ \thispagestyle{empty}
+ \AddToHookNext{shipout/foreground}{%
+   \put(.5\paperwidth,-.85in){\makebox(0,0){\pdfliteral{@@OAQF_MARK@@}}}}%
+ \begin{center}
+ \vspace*{9pt}
+ {\color{Pine}\fontsize{25}{30}\selectfont\bfseries @@TITLE@@\par}
+ \vspace{6pt}
+ \parbox{.64\linewidth}{\centering\color{Quiet}\large\itshape @@SUBTITLE@@\par}\par
+  \vspace{10pt}
+ {\Large @@AUTHOR@@\par}
+ {\small\color{Quiet}@@DATE@@\par}
+  \vspace{3pt}
+ {\color{Mist}\rule{.30\linewidth}{.55pt}}
+ \end{center}
+}
+\newcommand{\atlasRepository}{%
+ \par{\bfseries\color{Pine}Repository}\quad
+ {\urlstyle{sf}\url{https://github.com/jzalev/OperatorAlgebraicQuantumFrames}}\par}
+\newcommand{\atlasBook}[1]{\clearpage\renewcommand{\runningbook}{#1}}
+\newcommand{\atlasHeading}[4]{%
+ \Needspace{4\baselineskip}%
+ \csname #1\endcsname*{#3}%
+ \hypertarget{#2}{}%
+ \addcontentsline{toc}{#1}{#4}%
+ \nobreak\ignorespaces}
+\newcommand{\atlasMinor}[2]{%
+ \Needspace{3\baselineskip}\par\addvspace{8pt}%
+ \hypertarget{#1}{}{\color{Pine}\bfseries #2}\par\nobreak\ignorespaces}
+\newcommand{\atlasLead}[1]{%
+ \Needspace{4\baselineskip}\par\addvspace{6pt}%
+ #1\par\nobreak\ignorespaces}
+\newcommand{\atlasContents}{%
+ \par\bigskip\Needspace{8\baselineskip}
+ \ifdim\pagetotal>3\baselineskip\thispagestyle{atlasintro}\fi
+ \pdfbookmark[1]{Contents}{atlas-contents}%
+ \renewcommand{\runningbook}{Contents}%
+ \begingroup\small\setlength{\baselineskip}{13pt}\setlength{\parskip}{0pt}\tableofcontents\endgroup}
+\newsavebox{\atlasBox}
+\newlength{\atlasWidth}
+\newcommand{\atlasDisplay}[3]{%
+ \begingroup
+ \setlength{\atlasWidth}{\dimexpr\linewidth-12em\relax}%
+ \sbox{\atlasBox}{$\displaystyle #3$}%
+ \begin{equation*}
+ \hypertarget{#1}{}%
+ \ifdim\wd\atlasBox>\atlasWidth
+   \resizebox{\atlasWidth}{!}{\usebox{\atlasBox}}%
+ \else
+   \usebox{\atlasBox}%
+ \fi
+ \tag*{\footnotesize\color{Quiet}(#2)}%
+ \end{equation*}%
+ \endgroup\ignorespaces}
+\begin{document}
+\atlasTitle
+@@BODY@@
+\end{document}

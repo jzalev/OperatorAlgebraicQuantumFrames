@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="author" content="@@AUTHOR@@">
+<style>
+* { box-sizing:border-box; }
+:root { color-scheme:light; font-family:Cambria,Georgia,serif; color:#243633; background:#f3f2eb; }
+body { margin:0; }
+.print-tools { position:sticky; z-index:2; top:0; display:flex; gap:.7em; align-items:center; flex-wrap:wrap; justify-content:space-between; padding:.6rem max(1rem,calc((100% - 7.1in) / 2)); border-bottom:1px solid #d7dbd2; background:#fafaf4; font:14px/1.4 "Segoe UI",sans-serif; }
+.print-tools a { color:#235b50; text-decoration:none; }
+.print-tools nav { display:flex; gap:.7em; flex-wrap:wrap; align-items:center; }
+.print-tools button { border:1px solid #aabdb4; border-radius:5px; background:#e5eee6; color:#204e42; padding:.35em .8em; cursor:pointer; font:inherit; }
+main { background:#fffefa; margin:1.5rem auto; width:min(8.5in,100%); padding:.6in min(.7in,4vw); box-shadow:0 2px 16px #19352812; }
+.print-document { max-width:7.1in; margin:auto; font-size:11pt; line-height:1.43; overflow-wrap:break-word; }
+.article-title { page:book-introduction; text-align:center; padding:1em 0 1.3em; color:#183f3c; break-inside:avoid; break-after:avoid; }
+.article-title h1 { font-size:clamp(1.6rem,4vw,24pt); margin:0; text-wrap:balance; }
+.article-title .oaqf-logo { display:block; width:60pt; height:auto; margin:0 auto 1.25em; }
+.article-title p { margin:.6em auto 0; max-width:28em; font-style:italic; text-wrap:balance; }
+.article-title .byline { font-size:14pt; margin:.9em auto .2em; font-style:normal; }
+.article-title small { font-size:10pt; color:#49645f; }
+.article-title nav { display:flex; justify-content:center; gap:.25em 1em; flex-wrap:wrap; font-size:10pt; }
+.article-title nav a { text-decoration:none; }
+.article-title h2 { margin:1.5em 0 .6em; font-size:12pt; }
+#reader-introduction--abstract { text-align:center; }
+.print-document + .print-document { margin-top:2.6em; padding-top:1.5em; border-top:1px solid #bac8be; }
+.print-document :is(h1,h2,h3,h4,h5,h6) { color:#203d37; line-height:1.19; margin:1.1em 0 .45em; text-wrap:pretty; break-after:avoid; }
+.print-document h1 { font-size:1.78em; }
+.print-document h2 { font-size:1.47em; }
+.print-document h3 { font-size:1.25em; }
+.print-document :is(h4,h5,h6) { font-size:1.09em; }
+.print-document > :first-child { margin-top:0; }
+p { margin:.52em 0 .75em; widows:2; orphans:2; }
+p:has(>strong:only-child) { break-after:avoid; }
+ol,ul { padding-left:1.6em; }
+hr { border:0; border-top:1px solid #d3dad4; }
+blockquote { margin:1em 0; padding-left:1em; border-left:2px solid #a1b4a8; }
+a { color:#265f59; text-underline-offset:.15em; }
+a:not([href]) { color:inherit; text-decoration:none; }
+.reader-topic-link { color:inherit; text-decoration:none; }
+code,pre { font: .88em/1.4 Consolas,"Courier New",monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+table { width:100%; border-collapse:collapse; font-size:.91em; }
+th,td { text-align:left; vertical-align:top; padding:.36em .5em; border-bottom:1px solid #d8ded6; overflow-wrap:anywhere; }
+th { color:#34504a; background:#edf1e9; overflow-wrap:normal; }
+#book-notation th:first-child { min-width:6.7em; }
+#book-notation :is(td,th):first-child { text-align:center; }
+tr { break-inside:avoid; }
+thead { display:table-header-group; }
+.reader-equation { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.55em; padding:.27em 0; break-inside:avoid; }
+.reader-equation-number { white-space:nowrap; font-size:.78em; color:#4a655d; text-decoration:none; }
+.reader-display-math { display:block; text-align:center; padding-block:.22em; break-inside:avoid; }
+math { font-family:"Cambria Math","STIX Two Math",math; }
+.reader-display-math math { width:max-content; margin:auto; }
+.katex-display { display:block; }
+@page { size:letter; margin:.67in .7in .72in; @top-left { content:"Operator-algebraic quantum frames"; font:9pt Cambria,Georgia,serif; color:#526760; } @bottom-center { content:counter(page); font:9pt Cambria,Georgia,serif; color:#526760; } }
+<!--PRINT_PAGE_NAMES-->
+@media print {
+  #book-introduction { font-size:10.75pt; line-height:1.35; }
+  #book-introduction p { margin:.42em 0 .62em; }
+  :root,body,main { background:white; color:#172621; }
+  .print-tools { display:none; }
+  main { width:7.1in; box-shadow:none; padding:0; margin:0; }
+  .print-document + .print-document { margin:0; padding:0; border:0; break-before:page; }
+  a { color:inherit; }
+}
+</style></head><body>
+<header class="print-tools"><!--PDF_LINK--><nav aria-label="Manuscript"><!--PRINT_NAVIGATION--></nav><button type="button" onclick="window.print()">Print</button></header>
+<main>
+<header class="article-title">
+  <!--OAQF_MARK-->
+  <h1>@@TITLE@@</h1><p>@@SUBTITLE@@</p>
+  <p class="byline">@@AUTHOR@@</p><small>@@DATE@@</small>
+  <h2>Contents</h2><nav aria-label="Contents"><!--PRINT_CONTENTS--></nav>
+</header>
+<!--PRINT_DOCUMENTS--></main>
+<script>
+// Native MathML retains its text and alignment when the containing expression
+// is typeset a little smaller. Measure against the actual page or table cell.
+function fitManuscriptMath() {
+  const maths = [...document.querySelectorAll('math')];
+  for (const math of maths) math.style.removeProperty('font-size');
+  const sizes = [];
+  for (const math of maths) {
+    const container = math.closest('.reader-display-math,td,th,li,p,blockquote,.print-document');
+    const css = getComputedStyle(container);
+    const available = container.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    const content = math.querySelector('semantics > :first-child') || math;
+    const width = Math.max(math.getBoundingClientRect().width,content.getBoundingClientRect().width);
+    if (available > 0 && width > available) sizes.push([math, Math.min(1,(available - 2) / width)]);
+  }
+  for (const [math, factor] of sizes) math.style.fontSize = (factor * 100) + '%';
+}
+let resizeTimer;
+window.addEventListener('resize',() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitManuscriptMath,120); });
+window.addEventListener('beforeprint',fitManuscriptMath);
+document.fonts.ready.then(fitManuscriptMath);
+</script></body></html>

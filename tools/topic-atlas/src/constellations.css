@@ -1,0 +1,53 @@
+#art-control[hidden] { display:none; }
+#graph .mixed-node.trace-end .atlas-star {transform:scale(1.45);stroke-width:2}
+#graph .mixed-node:is(:hover,:focus-visible,.active,.reader-graph-target) .atlas-star {
+  stroke-width:3; stroke:#102d39; fill:#ffefad;
+}
+#graph #nodes .mixed-node:is(:hover,:focus-visible,.active,.reader-graph-target) circle { stroke:none; }
+#graph #nodes .mixed-node:not([data-kind="lean"]):is(:hover,:focus-visible,.active,.reader-graph-target) path:not(.atlas-star) { stroke:none; }
+#network-landscape { pointer-events:none; }
+#network-landscape.art-hover .section-art { opacity:.055; }
+#network-landscape.art-hover .section-art[data-level="1"]:not(.art-highlight) { opacity:.044; }
+#network-landscape .section-art.art-highlight { opacity:.384; }
+#network-landscape .art-highlight[data-level="2"] { opacity:.68; }
+#network-landscape.art-hover .section-art[data-level="0"]:not([data-motif]) { opacity:.38; }
+#network-landscape .section-art.art-highlight[data-level="0"]:not([data-motif]) { opacity:.94; }
+@media(prefers-reduced-motion:no-preference) {
+  #graph .mixed-node .atlas-star {transition:transform 115ms ease-out}
+  #network-landscape .section-art { transition:opacity 115ms ease-out; }
+  #network-landscape .art-highlight.preview-only { animation:art-appear 105ms ease-out; }
+  @keyframes art-appear { from { opacity:0; } }
+}
+#illustrations {
+  max-width:min(94vw,615px); width:100%; max-height:94dvh;
+  padding:0; background:#fbfaf5; border:1px solid #c3cdc6; border-radius:13px; color:#203c40;
+  box-shadow:0 18px 52px #142c352e;
+}
+#illustrations::backdrop { background:#10282dd1; }
+#illustrations .plate-nav,#illustrations .plate-actions {
+  display:flex; gap:6px;align-items:center; background:#fffefa; padding:10px 14px;
+}
+.plate-nav { border-bottom:1px solid #dadfd7; }
+.plate-nav button { font:18px/1.1 "Segoe UI",sans-serif; padding:4px 7px; min-height:32px; min-width:32px; }
+.plate-nav button:disabled { opacity:.38; cursor:default; }
+#plate-choose { min-width:0;flex:1; height:32px; border:1px solid #d6ded6; border-radius:6px; background:#fffefa; color:#29463f; font:13px "Segoe UI",sans-serif; }
+#plate-close { border:0; font:22px/1 Georgia,serif; }
+.plate-paper { text-align:center; padding:16px 22px 21px; background:radial-gradient(ellipse at 53% 51%,white 10%,#faf8f0 96%); }
+#plate-number { margin:2px 0 7px; text-transform:uppercase; letter-spacing:.16em; font:600 11px/1.4 "Segoe UI",sans-serif; }
+#plate-title { font:clamp(20px,3.2vw,28px)/1.16 Georgia,serif; margin:0 auto; max-width:32ch; text-wrap:balance; overflow-wrap:anywhere; }
+#plate-figure svg { display:block; width:100%; height:min(46dvh,390px,74vw); margin:4px auto 7px; }
+#plate-meaning { font:17px/1.42 Georgia,serif; max-width:46ch; margin:0 auto; text-wrap:balance; }
+.plate-actions { border-top:1px solid #dadfd7; }
+.plate-actions button { padding:5px 10px; font-size:13px; }
+#plate-count { margin-right:auto; font-size:12px; color:#596c65; font-variant-numeric:tabular-nums; }
+#plate-go { background:#25584f; color:#fffefa; }
+#plate-go:hover { background:#1a4139; }
+@media(max-width:480px) {
+  #illustrations .plate-nav,#illustrations .plate-actions { padding:7px; gap:4px; }
+  .plate-paper { padding:12px; }
+  #plate-meaning { font-size:15px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #plate-figure svg { animation:plate-appear .19s ease-out; }
+  @keyframes plate-appear { from { opacity:.2; transform:translateY(3px); } }
+}

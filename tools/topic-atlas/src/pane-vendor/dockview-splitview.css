@@ -1,0 +1,129 @@
+/* Dockview 8.6.0 splitview styles. MIT license in LICENCE.md. */
+.dv-split-view-container {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+.dv-split-view-container.dv-splitview-disabled > .dv-sash-container > .dv-sash {
+  pointer-events: none;
+}
+.dv-split-view-container.dv-animation .dv-view,
+.dv-split-view-container.dv-animation .dv-sash {
+  /* GPU optimizations for smooth animations */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transition: transform 0.15s ease-out;
+}
+.dv-split-view-container.dv-horizontal {
+  height: 100%;
+}
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash {
+  height: 100%;
+  width: 4px;
+}
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash.dv-enabled {
+  cursor: ew-resize;
+}
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash.dv-disabled {
+  cursor: default;
+}
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash.dv-maximum {
+  cursor: w-resize;
+}
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash.dv-minimum {
+  cursor: e-resize;
+}
+.dv-split-view-container.dv-horizontal > .dv-view-container > .dv-view:not(:first-child)::before {
+  height: 100%;
+  width: 1px;
+}
+.dv-split-view-container.dv-vertical {
+  width: 100%;
+}
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash {
+  width: 100%;
+  height: 4px;
+}
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash.dv-enabled {
+  cursor: ns-resize;
+}
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash.dv-disabled {
+  cursor: default;
+}
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash.dv-maximum {
+  cursor: n-resize;
+}
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash.dv-minimum {
+  cursor: s-resize;
+}
+.dv-split-view-container.dv-vertical > .dv-view-container > .dv-view {
+  width: 100%;
+}
+.dv-split-view-container.dv-vertical > .dv-view-container > .dv-view:not(:first-child)::before {
+  height: 1px;
+  width: 100%;
+}
+.dv-split-view-container .dv-sash-container {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+.dv-split-view-container .dv-sash-container .dv-sash {
+  position: absolute;
+  z-index: 99;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  touch-action: none;
+  background-color: var(--dv-sash-color, transparent);
+}
+.dv-split-view-container .dv-sash-container .dv-sash:not(.disabled):active, .dv-split-view-container .dv-sash-container .dv-sash:not(.disabled):hover {
+  background-color: var(--dv-active-sash-color, transparent);
+  transition-property: background-color;
+  transition-timing-function: ease-in-out;
+  transition-duration: var(--dv-active-sash-transition-duration, 0.1s);
+  transition-delay: var(--dv-active-sash-transition-delay, 0.5s);
+}
+@media (pointer: coarse) {
+  .dv-split-view-container .dv-sash-container > .dv-sash:not(.dv-disabled)::before {
+    content: "";
+    position: absolute;
+    background: transparent;
+  }
+  .dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash:not(.dv-disabled)::before {
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    right: -10px;
+  }
+  .dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash:not(.dv-disabled)::before {
+    left: 0;
+    right: 0;
+    top: -10px;
+    bottom: -10px;
+  }
+}
+.dv-split-view-container .dv-view-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+.dv-split-view-container .dv-view-container .dv-view {
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  position: absolute;
+}
+.dv-split-view-container.dv-separator-border .dv-view:not(:first-child)::before {
+  content: " ";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-color: var(--dv-separator-border);
+}
