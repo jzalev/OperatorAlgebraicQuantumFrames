@@ -1,6 +1,6 @@
 name = "OperatorAlgebraicQuantumFrames"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution", "CompanionChallenges"]
 
 [[lean_lib]]
 name = "Challenge"
@@ -13,6 +13,10 @@ roots = [
   "Solution.AtomicGreen", "Solution.BlackHole",
   "Solution.RayAge", "Solution.MassPreservation", "Solution.QuadraticCurvature",
 ]
+
+[[lean_lib]]
+name = "CompanionChallenges"
+roots = ["CompanionChallenges.MixedStatePropagation.Challenge"]
 
 [[lean_lib]]
 name = "JointSpectrum"

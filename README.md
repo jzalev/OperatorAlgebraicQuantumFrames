@@ -43,7 +43,7 @@ $$
 \frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
 $$
 
-The group’s $8+3+1$ generators correspond to color, weak isospin and hypercharge. The defect algebra determines the orthogonal sectors. Each sector has a quadratic spectrum, and conjugation preserves that spectrum while reversing hypercharge ([G017](Challenge.md#c223-the-standard-model-symmetry-calculation), [G030–G031, G033–G034](Challenge.md#c33-charges-spectra-gauge-generators-and-conjugation)).
+The group’s $8+3+1$ generators correspond to color, weak isospin and hypercharge. The defect algebra determines the orthogonal sectors. Each sector has a quadratic spectrum, and conjugation preserves that spectrum while reversing hypercharge ([G017](Challenge.md#c223-the-standard-model-symmetry-calculation), [G030–G031, G033–G034](Challenge.md#c33-charges-spectra-gauge-generators-and-conjugation)). The parent windows $V(\pi/6)$ and $V(\pi/4)$ give identical values for all six branch functions, yet their defects have nonzero projections onto **five** and **three** minimal central summands, respectively ([D053(a)](Challenge.md#c31-conditional-defect-states-and-regional-counts), [S.IV.4(viii)(f)](docs/Solution/PartIV.md#viii-the-constituents-of-one-boundary-window-dilation-and-their-joint-occurrence)).
 
 The proof tracks how defect transitions and measurement records change when the window operators transform. Which symmetries preserve the dynamics with the windows held fixed? That is a separate question.
 
@@ -72,6 +72,8 @@ Since $0=0$ is always true, the implication is equivalent to the joint existence
 
 The Pauli–Fourier representation of the event observables gives coordinates in $\mathbb R^4$ at every finite step ([G021](Challenge.md#c31-conditional-defect-states-and-regional-counts)). [S.III.3(v)](docs/Solution/PartIII.md#v-continuous-discretization-of-the-one-hop-bases) describes how to interpolate continuously between the event points without taking a limit in the number of measurements.
 
+The companion challenge [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/) asks how a local frame can (i) compare orthogonal defect sectors through a shared root history, (ii) use Pauli–Fourier coordinates to count the defects at each event, (iii) follow a mixed state through successive interactions, and (iv) determine when the number operator for each sector is conserved as the frame advances.
+
 The Challenge assumes no measured physical constants. The Solution proposes ways to calculate particle mass ratios from the sector spectra ([S.IV.3(vi)](docs/Solution/PartIV.md#vi-mass-ratios-and-the-generalized-koide-datum)), gauge coupling constants ([S.IV.5(vi)](docs/Solution/PartIV.md#vi-coupling-coefficients-of-the-symmetry-directions), [S.V.6(iv)(e)](docs/Solution/PartV.md#e-coupling-tensors-obtained-from-the-momentum-response)), and the gravitational coupling ([G028(d)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance), [S.V.6(ii)(d)](docs/Solution/PartV.md#sv6ii-mass-and-the-convergence-of-the-temporal-directions)). Comparison with observational data remains outside the scope of the Challenge.
 
 ### Open question · Does every observer recover the same set of rules from any interaction’s spectrum?
@@ -97,7 +99,7 @@ On Linux with [Bubblewrap](https://github.com/containers/bubblewrap) available, 
 lake comparator --config comparator.json
 ```
 
-[comparator.json](comparator.json) selects the joint theorem and `PalomarChallenge.Part8Draft.central_resolution_unique`, the uniqueness of the finite set of minimal central projections used to define the sectors. The two definitions to be supplied are `PalomarChallenge.Part9Draft.sourceCoefficients` and `PalomarChallenge.Part9Draft.sourceNormalization`. The former takes the four-by-four family of defect operators as input. [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance) requires the resulting source and normalization to satisfy the curvature identity for the same family.
+[comparator.json](comparator.json) selects the joint theorem, uniqueness of the central decomposition (G018), preservation of every defect by the sum of the active projections (C041(a)) and detection of nonzero tangent curvature by an active sector on the same face (G026(d)). The two definitions to be supplied are `PalomarChallenge.Part9Draft.sourceCoefficients` and `PalomarChallenge.Part9Draft.sourceNormalization`. The former takes the four-by-four family of defect operators as input. [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance) requires the resulting source and normalization to satisfy the curvature identity for the same family.
 
 The comparison checks the selected declarations against the challenge and permits only `propext`, `Classical.choice` and `Quot.sound`. It does not certify every statement of the exposition. For the registry procedure and independent kernel checks, see the [Palomar submission guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) and [verification script](https://github.com/PalomarRegistry/PalomarTemplate/blob/main/scripts/verify-comparator.sh).
 
