@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "PalomarChallenge.GaugeStatements.palomar_challenge",
-    "PalomarChallenge.Part8Draft.central_resolution_unique"
+    "PalomarChallenge.Part8Draft.central_resolution_unique",
+    "PalomarChallenge.Part8Draft.derived_type_resolution",
+    "PalomarChallenge.Part9Draft.defect_type_detects_geometry"
   ],
   "definition_names": [
     "PalomarChallenge.Part9Draft.sourceCoefficients",

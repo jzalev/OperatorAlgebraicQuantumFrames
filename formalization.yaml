@@ -55,11 +55,19 @@ alignment:
     - source: "Challenge.md, C045 and G029 with G030, G031, G033 and G034"
       lean: "PalomarChallenge.GaugeStatements.palomar_challenge"
       module: "Solution"
-      note: "The same family realizes the event geometry and the defect-sector properties."
+      note: "The Lean statement strengthens existence to every scalar curvature R in (0,4]. The same family realizes the event geometry, the intrinsic source entry tt = -R/2 and the defect-sector properties."
     - source: "Challenge.md, G018 and the uniqueness statement following D053(a)"
       lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
       module: "Solution"
       note: "This declaration proves the existence and uniqueness of the finite set of all minimal central projections."
+    - source: "Challenge.md, C041(a)"
+      lean: "PalomarChallenge.Part8Draft.derived_type_resolution"
+      module: "Solution"
+      note: "For unitary window directions, the sum of the retained projections fixes every defect image."
+    - source: "Challenge.md, G026(d)"
+      lean: "PalomarChallenge.Part9Draft.defect_type_detects_geometry"
+      module: "Solution"
+      note: "In a realized geometry, nonzero tangent curvature on a face implies that a retained sector detects a defect on that face."
 automation:
   methods:
     - method: manual
@@ -74,13 +82,15 @@ review:
     No independent peer review is claimed.
 status:
   scope: >-
-    The existence theorem and the finite central projection resolution in
-    Challenge.lean, with source coefficients and normalization supplied by the
-    solution. Supporting lemmas have their individual hypotheses.
+    The joint existence theorem, uniqueness of the central decomposition,
+    resolution of the defect support and detection of nonzero tangent curvature
+    by a retained sector, with source coefficients and normalization supplied
+    by the solution. Supporting lemmas have their individual hypotheses.
   limitations: >-
     The formal claims concern the specified algebraic event representation.
-    For the family used in Solution.lean, the joint carrier operator and
-    every regional count vanish whenever at least one carrier factor is present.
+    In the original single_phase_challenge example, the joint carrier operator
+    and every regional count vanish when at least one carrier factor is present.
+    The curvature family makes no assertion of positive particle occupation.
     The theorems do not establish a continuum limit, empirical parameter
     estimates, a complete particle classification, or every application
     discussed in the text.
