@@ -7,7 +7,10 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution", "Solution.Parts"]
+roots = [
+  "Solution", "Solution.Parts", "Solution.JointBase",
+  "Solution.WindowGeometry", "Solution.WindowSectors", "Solution.WindowSymmetry",
+]
 
 [[lean_lib]]
 name = "JointSpectrum"

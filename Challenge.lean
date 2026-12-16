@@ -989,9 +989,10 @@ namespace Matched
     barred (U G).val *ᵥ (C *ᵥ vec (linkUpper (act (windowDefect V k j μ ν) (markedMatrix s X))))
 end Matched
 theorem linked_conjugation (P : SourceOperator) (X : LinkOperator) : act (linkedType (conjugateProjection P)) X = (act (linkedType P) Xᴴ)ᴴ := by sorry /- MD G034. -/
-/-- MD C045; G029; G030; G031; G033; G034. Infinite labels give the ambient dimension and one joint family for geometry and sectors. -/
+/-- MD C045; G029; G030; G031; G033; G034. For each scalar curvature R in (0,4], a single family of parent windows realizes the geometry and marked symmetry with intrinsic source entry tt equal to -R/2. -/
 theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infinite I], ¬ FiniteDimensional ℂ (positionHilbert I) ∧
-    ∃ (S : ℕ → FiniteSupport I) (r : ∀ k, SupportAdvance (S k)) (V : ParentDirections) (g : EventRepresentation),
+    ∀ R : ℝ, 0 < R → R ≤ 4 → ∃ (S : ℕ → FiniteSupport I) (r : ∀ k, SupportAdvance (S k)) (V : ParentDirections) (g : EventRepresentation),
+      (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
       RealizesStartingRules I S r V g ∧ CanonicalDefectDecomposition V ∧ Matched.AllRecordUnitaries I S ∧
       (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧
       ∀ s : Fin 4, s ≠ 0 → ∃ M : Matched.MarkedComparison V s, Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M := by sorry
