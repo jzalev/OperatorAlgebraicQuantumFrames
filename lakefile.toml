@@ -10,6 +10,7 @@ name = "Solution"
 roots = [
   "Solution", "Solution.Parts", "Solution.JointBase",
   "Solution.WindowGeometry", "Solution.WindowSectors", "Solution.WindowSymmetry",
+  "Solution.AtomicGreen",
   "Solution.QuadraticCurvature",
 ]
 
