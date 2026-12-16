@@ -11,7 +11,7 @@ roots = [
   "Solution", "Solution.Parts", "Solution.JointBase",
   "Solution.WindowGeometry", "Solution.WindowSectors", "Solution.WindowSymmetry",
   "Solution.AtomicGreen", "Solution.BlackHole",
-  "Solution.RayAge", "Solution.QuadraticCurvature",
+  "Solution.RayAge", "Solution.MassPreservation", "Solution.QuadraticCurvature",
 ]
 
 [[lean_lib]]
