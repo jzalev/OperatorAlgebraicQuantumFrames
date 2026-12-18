@@ -21,3 +21,17 @@ A local frame experiences one sequence of measurement outcomes. From its present
 This gives us a way to ask a more specific question about matter and gravity. From the measurement history of a local frame, can we determine both the distribution of matter and the curvature of spacetime, and show that they satisfy Einstein’s field equation at every event to which the frame assigns a non-zero probability?
 
 The Challenge asks whether such a family of quantum frames exists. The Solution constructs one.
+
+## Methodology
+
+### How consistency guides discovery
+
+Imagine assembling a complicated piece of furniture from a complete set of parts accompanied by instructions containing a few misprints. A panel may fit perfectly in the wrong orientation. Several steps later, the drawer will no longer close, the holes for the hinges will fail to align, and a seemingly unnecessary piece will remain in the box. Together, these difficulties provide considerable information about where the original mistake occurred.
+
+If we used the short screws to assemble the frame, the longer ones left for the runners may obstruct the drawer. By then, retrieving the short screws may mean taking the whole cabinet apart. If we didn't know what the problem was or that there even was a problem, we would think the dresser was designed poorly.
+
+Mathematical consistency provides an effective means of discovery. Just as the same panel must fit the frame and leave room for the drawer to close, each construction must satisfy several established independent relationships.
+
+As the theory develops, the number of independent relationships increases. Consequently, the requirements of consistency become increasingly restrictive. Missing constructions become easier to identify, incorrect interpretations become easier to detect, and mathematical consequences that were never anticipated emerge from the requirement that everything fit together.
+
+This is an important feature of the methodology. The consistency of the mathematics guides the discovery of the mathematics itself.
