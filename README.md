@@ -2,13 +2,19 @@
 
 **Jason Zalev · December 2026**
 
-**How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the physics described here, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
+**How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the Solution’s spatial swap example with phase $(4+3i)/5$, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
 
 ## Why this matters
 
-For researchers in quantum measurement and discrete geometry, an open question is how much a particle’s history of interactions can tell a local observer about the distances between events.
+**This work addresses a substantive research problem in quantum foundations.** We ask whether the laws of physics are a Platonic necessity. Can an observer, the records available to that observer, and the relations interpreted as particles and geometry be described within one mathematical structure, without supplying a background spacetime or measured physical constants?
 
-The theorem gives one way to calculate those distances without assuming a spacetime geometry in advance. Take the event described by $tz$ and measure its spacetime interval from a reference event. Using $zt$ gives the same answer. Each of the other fourteen histories gives a distinct point in event space. The proof establishes this agreement whenever a local frame assigns two histories of equal length to the same point.
+What is the structure of spacetime? For researchers in quantum measurement and discrete geometry, an open question is how much a particle’s history of interactions can tell a local observer about the distances between events. In general relativity, the spacetime metric assigns a squared interval to each infinitesimal displacement. Taking the metric as given would presuppose the geometry we wish to explain. Can we determine these intervals from the relations between successive measurements in the observer’s frame?
+
+## A new approach
+
+The proposed theorem gives one way to calculate those distances without assuming a spacetime geometry in advance. In that example, take the event described by $tz$ and measure its spacetime interval from a reference event. Using $zt$ gives the same answer. Each of the other fourteen histories gives a distinct point in event space. The proof establishes this agreement whenever a local frame assigns two histories of equal length to the same point.
+
+**Which measurements determine the intervals?** In the spatial swap family, distinct phases can give identical outcome probabilities and different intervals. Fix a set of Hermitian observables on the four outcome labels before choosing the phase. Each observable induces an [operator on the input space](Solution/MeasurementRecovery.lean#L32). The [supplementary Lean theorem](Solution/MeasurementRecovery.lean#L164) shows that these operators determine every labelled interval if and only if at least one observable has a nonzero matrix element between $y$ and one of $t,x,z$.
 
 ## Read the mathematics
 
@@ -27,9 +33,13 @@ Open **Contents** to choose the Introduction, Challenge, any of the five parts o
 
 ## What the theorem says
 
-For every infinite set $I$, the [Lean theorem `PalomarChallenge.GaugeStatements.palomar_challenge`](Solution.lean) constructs a system of relational quantum frames on a Hilbert space with an orthonormal basis indexed by $I$. After $k$ measurements, the sequence of outcomes $j=(j_1,j_2,\ldots,j_k)$ specifies a local frame. The four possible outcomes of the next measurement correspond to four orthogonal basis vectors. They span the region where the frame updates, called its **boundary window**.
+For every infinite set $I$, the [Lean theorem `PalomarChallenge.GaugeStatements.palomar_challenge`](Solution.lean) constructs a system of relational quantum frames on a Hilbert space with an orthonormal basis indexed by $I$. After $k$ measurements, the sequence of outcomes $j=(j_1,j_2,\ldots,j_k)$ specifies a local frame.
 
-Each measurement adds one independent operator to the local frame’s recorded history. After $k$ measurements, the projector onto that history has rank $k+1$ (via the corner operator $C_k^{(j)}\in\mathcal A_k=B(B(\mathcal H_k))$, with $\mathcal H_k\cong\mathbb C^{2^k}$). Its order-zero entropy is $S_0=\log(k+1)$ and therefore increases at every step ([G011, D036, C031](Challenge.md#c213-the-retained-history-and-its-entropy)). This provides a rule that conserves the global state and is consistent with the second law of thermodynamics along each local history.
+Each local frame is a rank-one corner $C_k^{(j)}\in\mathcal B(\mathcal B(\mathcal H_k))$ with $\mathcal H_k\cong\mathbb C^{2^k}$ ([C025](Challenge.md#c211-the-advancing-support-and-its-four-elementary-outcomes), [D062(b.i)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance)). When a unitary step enlarges the support and carries the full matrix action of the old frame, every complete resolution into orthogonal rank-one child frames has exactly four outcomes ([G004–G005](Challenge.md#c211-the-advancing-support-and-its-four-elementary-outcomes)). Each measurement adds one independent operator to the recorded history. After $k$ measurements, the projector onto that history has rank $k+1$. Its order-zero entropy is $S_0=\log(k+1)$ and therefore increases at every step ([G011, D036, C031](Challenge.md#c213-the-retained-history-and-its-entropy)). This provides a rule that conserves the global state and is consistent with the second law of thermodynamics along each local history.
+
+The four outcomes correspond to the Pauli operators $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$ and $\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, together with the identity $\sigma_t=I_2$. In the parent frame, the four corresponding directions span the **boundary window** ([C033](Challenge.md#c215-the-derived-boundary-window-and-its-flows)). Repeating the measurement in each child frame gives a tree of Pauli sequences. Even a sequence consisting entirely of $\sigma_t$ outcomes increases the length of the definite history at every measurement ([S.I.1(iv–vi), S.I.2(vi)](docs/Solution/PartI.md), [S.V.1](docs/Solution/PartV.md)).
+
+**How do particles occur?**
 
 Perform two operations in opposite orders. The difference between the two products is the curvature commutator. Following one order and undoing the other gives a loop. Its difference from the identity is the **defect**. The commutator and the defect have the same range on the boundary (G013).
 
@@ -80,16 +90,60 @@ The Challenge assumes no measured physical constants. The Solution proposes ways
 
 If the sector operators $A_{j,c}$ (G031) share the spatial measurement basis (C028) and their joint eigenvalues distinguish its three directions, products of spectral projections recover those directions and their complement gives the temporal direction. Must this hold at every window, so that induction recovers all $4^k$ history projections after $k$ measurements? If so, would the recovered projections also determine the dynamics uniquely up to changes of coordinates, forcing **SM** and **GR** for every observer?
 
+<details>
+<summary>More technical details</summary>
+
+**Can the same window operators determine both the curvature and its source?** The [construction](Solution.lean) gives one such family for each scalar curvature $0<R\leq 4$. Transport around a loop determines the curvature. Comparing the two orders of the spatial operations determines the source. These independently calculated quantities satisfy the Einstein field equation at every represented frame ([G028, G029](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance), [N006, C047](Challenge.md#c33-charges-spectra-gauge-generators-and-conjugation)). For a spatial swap with phase $u+iv$, where $u,v>0$ and $u^2+v^2=1$, contracting the Ricci tensor gives the [scalar curvature](Solution/WindowGeometry.lean#L413) $R=8uv$. The identity $4-R=4(u-v)^2$ gives the [maximum for this family](Solution/WindowSectors.lean#L25) at $u=v$.
+
+**Does the choice of support change the result?** Any two [admissible support sequences](Solution/AdmissibleBootstrap.lean#L180) admit the same window families and event representations under the starting rules. A single family and representation can realize the same constant scalar curvature on every such sequence [exactly when](Solution/ConstantCurvature.lean#L84) $0<R\leq 4$.
+
+**How does the local frame perceive time?** Suppose the next measurement gives the outcome $\sigma_\mu\in\{\sigma_t,\sigma_x,\sigma_y,\sigma_z\}$. The Bures polar step compares the parent and child corners. Its range projector is $\Pi_\mu$ in the parent’s Pauli basis and $\Pi_t$ in the child’s basis ([G024(b)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance), [S.IV.4(ix)(b)](docs/Solution/PartIV.md#ix-charge-constraints-on-the-branch-decomposition-of-a-boundary-window)). The sequence of measurements defines the local arrow of time. The order-zero entropy of the history increases at each step, whichever outcome occurs ([C031](Challenge.md#c213-the-retained-history-and-its-entropy)).
+
+**Which feature of the construction resembles a Higgs coupling?** Under the spectral and balance hypotheses of [S.IV.4(ix)(b–c)](docs/Solution/PartIV.md#ix-charge-constraints-on-the-branch-decomposition-of-a-boundary-window), the map $\Phi$ takes columns $3$ and $4$ of the branch decomposition to columns $1$ and $2$, respectively. In the first row, for example, it pairs $\nu_R$ with $\nu_L$ and $e_R$ with $e_L$. Each pair within a row has the same comparison charge. The adjoint of $\Phi$ reverses the pairing. [S.IV.4(ix)(e)](docs/Solution/PartIV.md#ix-charge-constraints-on-the-branch-decomposition-of-a-boundary-window) establishes this analogy and leaves open which field would induce the pairing.
+
+**Can a defect change a transition even when the particle count is zero?** At the origin of the spatial swap example, the loop formed by the window operators for $\sigma_x$ and $\sigma_y$ changes the transition from $\sigma_t$ to $\sigma_z$ in at least one sector ([C041(j)](Challenge.md#c31-conditional-defect-states-and-regional-counts)). The count depends on the state. Here the only outcome with positive probability at each step is $\sigma_t$. The [projection onto the retained sectors](Solution/WindowSectors.lean#L429) sends the corresponding diagonal projector $\Pi_t$ to zero. Consequently none of the $m\geq 1$ factors contributes to the count ([D054–D058](Challenge.md#c31-conditional-defect-states-and-regional-counts)). At $R=4$, a [comparison at the origin](Solution/PreparedRecord.lean#L387) keeps the source fixed. For one occurrence in the sector contributing to $T_{tt}$, the prescribed input gives a count of zero and a separately prepared $\sigma_z$ input gives a count of one.
+
+**Why must an advancing measurement have four elementary outcomes?** The key condition is that applying any matrix of the old frame before the step gives the same result as applying its inherited action afterwards. Unitarity alone allows a two-dimensional support to grow to dimension three. [S.I.1(ii)](docs/Solution/PartI.md) exhibits a matrix unit for which the two actions then disagree.
+
+**Why does the support double when the frame advances?** Let $D$ be the component of the step from the old support into its orthogonal complement. When the step carries the full matrix action, $D^\dagger D$ commutes with every old matrix unit and hence equals $\lambda I$ on the old support. On an advancing step $\lambda>0$, so $D/\sqrt{\lambda}$ maps the whole support isometrically onto a second copy. The new operator factor $\mathcal B(\mathbb C^2)$ has dimension four. Every complete orthogonal resolution of the extended parent corner into rank-one corners therefore has [exactly four members](Solution/Original/part-i-lean-v2/BoundaryV2/WholeFrame.lean#L249) ([S.I.1(ii–vi)](docs/Solution/PartI.md)).
+
+**What determines a local state?** Two histories define the same [response state](Solution/ResponseHistory.lean#L342) when they give the same answer to every future sequence of inputs. Suppose matrices represent these states. An update extends to a [unique linear operator](Solution/TransitionLift.lean#L301) on the full matrix space precisely when it preserves all linear relations among the representing matrices and those matrices span the space.
+
+**Why does $U(4)$ appear?** A unitary comparison preserves every inherited matrix unit if and only if it acts as the identity on the inherited factor tensored with a [unique unitary on the four-dimensional window](Solution/WindowExhaustion.lean#L111). For a spanning family of inputs, the [response criterion](Solution/ResponseWindow.lean#L87) determines when a single such window carries all the inputs to their specified outputs.
+
+**The observer's snapshot is an expectation over an algebraically represented configuration space.** The configurations entering that expectation do not themselves occupy the observer's event space. At a further refinement of $\Delta k$ measurements, the $4^{\Delta k}$ possible continuations of the local history index the contributions to the snapshot. The joint density operator determines their weights and correlations ([S.V.1](docs/Solution/PartV.md), [S.V.4(ii)](docs/Solution/PartV.md)).
+
+**How are event intervals determined?** Two histories share their longest common prefix. Counting the edges from each history back to that prefix gives their distance in the tree. One measurement changes the distance to any fixed leaf by one edge in magnitude ([S.V.4(iv)](docs/Solution/PartV.md#iv-tree-distance-change-of-the-particles-selected-at-an-event)). The construction adapts the quantum history states of Boette and Rossignoli to represent successive steps in a single unitary operator ([S.II.1(iv)](docs/Solution/PartII.md#sii1-the-branch-flow-and-the-discrete-ray)). To determine the spacetime interval, the observer also needs the directions of the displacements and the comparisons that transport them between frames ([S.III.3(vi)](docs/Solution/PartIII.md#vi-the-event-metric-determined-by-the-local-path)).
+
+**How can paths of the same [tree length](CompanionChallenges/MixedStatePropagation/README.md#theorem-unit-change-of-tree-distance-upon-frame-update) give different intervals?** The observer expresses each successive displacement in the original frame and adds the displacements in order. The four components of the sum are the joint eigenvalues of the event observables. Their joint spectral projections group the histories that contribute to each event. The Pauli determinant applied to the separation in the local one-step basis gives the signed squared interval ([G025(a–b), G026(a), D062(e)](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance), [S.III.2(i), S.III.3(vi)](docs/Solution/PartIII.md)).
+
+**Does the order of two measurements affect the interval?** For the spatial swap with phase $(4+3i)/5$, the squared interval from the origin is $-4/5$ for the sequence $(\sigma_x,\sigma_y)$ and $-16/5$ for $(\sigma_y,\sigma_x)$. The first step determines how the second displacement is expressed in the original frame, so counting the outcomes alone loses information ([transport matrices](Solution/WindowGeometry.lean#L72), [event positions](Solution/JointBase.lean#L7167)).
+
+**Do the outcome probabilities determine every interval?** Each parent window in the spatial swap family fixes the $\sigma_t$ direction. With the initial state $\Pi_t$ of [D033](Challenge.md#c212-the-measurement-operators-supplied-by-unitary-dilation), the sequence $t^L$ of repeated $\sigma_t$ outcomes has probability one at every length $L$. Yet the squared interval from the origin for $(\sigma_x,\sigma_x)$, a sequence of probability zero in this state, changes from $-2/5$ to $-2/13$ when the phase changes from $(4+3i)/5$ to $(12+5i)/13$. The $xy$ loop distinguishes the two cases. For a phase $u+iv$, the [squared modulus of the change](Solution/WindowGeometry.lean#L314) in the $\sigma_t$ to $\sigma_z$ transition amplitude is $(4uv)^2=R^2/4$. On the [arc used in the proof](Solution/WindowSectors.lean#L169), $0<v\leq u$ and $u^2+v^2=1$, so this response fixes the phase and hence all the labelled intervals.
+
+</details>
+
+<details>
+<summary>Companion challenges</summary>
+
+- [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/) asks when the number of particles in each sector is conserved as the local frame advances.
+
+- [Passive circuit](CompanionChallenges/PassiveCircuit/) asks how to recover the circuit for every continuation of a local history from a single closed unitary evolution.
+
+</details>
+
 ## Check the Lean proof
 
 Use [Elan](https://github.com/leanprover/elan) and Git. Run the following from the extracted directory containing `lean-toolchain`. The first build needs internet access for Lean, Mathlib and the pinned dependencies. No external physics repository is required.
 
 ```sh
 lake exe cache get
-lake build Challenge Solution
+lake build
 ```
 
 The project pins Lean 4.36.0 and Mathlib in [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). The `sorry` warnings in `Challenge.lean` mark obligations. The solution is built independently and supplies their proofs and the two source definitions. Compare the modules separately because they declare the same names.
+
+The default build includes the [supplementary measurement proofs](Solution/RecordDetermination.lean#L34), [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/), [Passive circuit](CompanionChallenges/PassiveCircuit/) and the [common-root proofs](CompanionChallenges/RootRegularity/). The Palomar comparison below checks only the named main results.
 
 ## Check the Palomar targets
 
