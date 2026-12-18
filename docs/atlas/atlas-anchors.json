@@ -3,7 +3,7 @@
   "documents": {
     "introduction": {
       "title": "Introduction",
-      "sha256": "f1755fac96ced23c5c281a3311b6bb8f9ee23029ff0de2255dc97bb5bcd648f5",
+      "sha256": "4e000b7317b6f3247d06a23cd1fe8e3c9a0194e5cd7bac8e9f6d14e827125ec8",
       "source_path": "docs/Introduction.md",
       "headings": [
         {
@@ -17,6 +17,18 @@
           "title": "From measurement outcomes to events",
           "level": 2,
           "line": 11
+        },
+        {
+          "id": "reader-introduction--methodology",
+          "title": "Methodology",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "id": "reader-introduction--how-consistency-guides-discovery",
+          "title": "How consistency guides discovery",
+          "level": 3,
+          "line": 27
         }
       ],
       "topics": {},
