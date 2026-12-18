@@ -1,6 +1,6 @@
 name = "OperatorAlgebraicQuantumFrames"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "CompanionChallenges"]
+defaultTargets = ["Challenge", "Solution", "CompanionChallenges", "PassiveCircuitProblem", "PassiveCircuitProofs", "RootRegularityProofs"]
 
 [[lean_lib]]
 name = "Challenge"
@@ -10,6 +10,23 @@ name = "Solution"
 roots = [
   "Solution", "Solution.Parts", "Solution.JointBase",
   "Solution.WindowGeometry", "Solution.WindowSectors", "Solution.WindowSymmetry",
+  "Solution.AdjacentRetention", "Solution.ArcTypeCount", "Solution.AxisRotation",
+  "Solution.BranchEvaluation", "Solution.CoherentRecords", "Solution.ColumnBridge",
+  "Solution.ColumnReading", "Solution.CommonWindow", "Solution.ConditionedClass",
+  "Solution.CopyResponse", "Solution.CornerAlgebra", "Solution.DisjointRefinement",
+  "Solution.EdgeIntegration", "Solution.EffectReadout", "Solution.EmptyRecord",
+  "Solution.EventQuotient", "Solution.ExclusionChain", "Solution.Foundations",
+  "Solution.GramRecovery", "Solution.InheritedAction", "Solution.JointRecordSpectrum",
+  "Solution.MeasurementRecovery", "Solution.OrbitUniqueness", "Solution.OrderedReading",
+  "Solution.PairedPlanes", "Solution.ParentRecovery", "Solution.PartialInnovation",
+  "Solution.PassiveRetention", "Solution.PositiveProbe", "Solution.PreparedRecord",
+  "Solution.RecordGeometry", "Solution.ResidualSpan", "Solution.ResponseHistory",
+  "Solution.ResponseWindow", "Solution.RetentionBoundary", "Solution.RootVariation",
+  "Solution.SectorIdentity", "Solution.SharpPushforward", "Solution.SharpnessBoundary",
+  "Solution.SpanningResponses", "Solution.TransitionLift", "Solution.TwoHopCount",
+  "Solution.TwoStepRecovery", "Solution.WindowExhaustion", "Solution.WindowQuestions",
+  "Solution.ZeroCompression",
+  "Solution.WindowRigidity", "Solution.AdmissibleBootstrap", "Solution.ConstantCurvature", "Solution.RecordDetermination",
   "Solution.AtomicGreen", "Solution.BlackHole",
   "Solution.RayAge", "Solution.MassPreservation", "Solution.QuadraticCurvature",
 ]
@@ -467,6 +484,34 @@ roots = [
   "WindowRecordActions",
   "WindowSymmetryBound",
 ]
+
+[[lean_lib]]
+name = "PassiveCircuitProblem"
+srcDir = "CompanionChallenges/PassiveCircuit/Problem"
+roots = ["PassiveCircuitChallenge"]
+
+[[lean_lib]]
+name = "PassiveCircuitProofs"
+srcDir = "CompanionChallenges/PassiveCircuit/Proofs"
+roots = [
+  "AlignedShell", "Audit", "BranchNetwork", "BranchPath",
+  "BuresArrow", "CarrierBlocks", "CircuitSplit", "CoherentReadout",
+  "CoherentRestriction", "ConditionalPath", "ContinuousShell", "FourierLayer",
+  "FrameStep", "FutureMarginal", "GaugeShell", "LeafFlowCircuit",
+  "LeafHistory", "MaskAudit", "MaskedCircuit", "MixedReadout",
+  "NetworkTail", "ObserverInduction", "ObserverRecord", "PassiveBorn",
+  "PassiveCircuit", "PassiveCircuitSolution", "PassiveConditioning", "PassiveCut",
+  "PassiveDirection", "PassiveFlow", "PassiveInduction", "PassiveJoint",
+  "PassiveLayer", "PassivePerspective", "PassivePerspectiveSolution", "PathPartition",
+  "PauliRephase", "PauliShell", "PresentCircuit", "RadialShell",
+  "RecordBridge", "StateMass", "WindowBinaryShift", "WindowControl",
+  "WindowLeafEndpoint",
+]
+
+[[lean_lib]]
+name = "RootRegularityProofs"
+srcDir = "CompanionChallenges/RootRegularity"
+roots = ["Assembly", "Cut", "LocalFrame", "PrefixView", "Witness", "JuliaShell", "JuliaPrefix", "SpatialSection", "TemporalSection"]
 
 [[require]]
 name = "mathlib"
