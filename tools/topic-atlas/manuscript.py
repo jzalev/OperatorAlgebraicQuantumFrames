@@ -17,7 +17,7 @@ SUBTITLE = "Unifying particles and gravity with relational quantum frames from a
 AUTHOR = "Jason Zalev"
 DATE = "December 2026"
 BASENAME = "operator-algebraic-quantum-frames"
-ORDER = ("introduction", "challenge", "solution", "part-i", "part-ii", "part-iii", "part-iv", "part-v", "notation")
+ORDER = ("introduction", "challenge", "solution", "part-i", "part-ii", "part-iii", "part-iv", "part-v", "notation", "references")
 
 # The reader already resolved standalone delimiters, Markdown links, split
 # lines, and the exact equation counters. Use its original TeX annotations,
@@ -119,6 +119,13 @@ class Article(HTMLParser):
             if "id" in node.attrs:
                 return command("hypertarget",ident(node.attrs["id"]),value)
             ref=node.attrs.get("href","")
+            if ref.startswith("https://") and not ref.startswith(("https://github.com/","https://jzalev.github.io/")):
+                if re.search(r"[{}\\\s]",ref):raise ValueError("Invalid publication link")
+                return command("href",literal(ref),value)
+            if ref.startswith("../CompanionChallenges/CosmologicalConstant/README.md"):
+                slug=ref.partition("#")[2]
+                target="passage-cc-cosmology-"+slug if slug else "book-cc-cosmology"
+                return command("hyperlink",ident(target),value)
             if ref.startswith("#"):return command("hyperlink",ident(ref[1:]),value)
             return value
         if tag=="strong":return command("textbf",value)
@@ -176,9 +183,9 @@ class Article(HTMLParser):
                 if content.startswith(prefix+"{"):content=content[len(prefix)+1:-1]
         text=node.text()
         if key=="introduction" and depth==1 and text=="Introduction":
-            return command("hypertarget",ident(anchor),"")+r"\phantomsection\addcontentsline{toc}{section}{Introduction}"
+            return command("atlasHeading","section",ident(anchor),content,content)
         if key=="introduction" and text=="Abstract":
-            return (r"\phantomsection\addcontentsline{toc}{subsection}{Abstract}"+
+            return (r"\phantomsection\addcontentsline{toc}{section}{Abstract}"+
                     command("hypertarget",ident(anchor),"")+
                     r"\begin{center}\large\bfseries\color{Pine}Abstract\end{center}\smallskip")
         # Explicit decimal subheadings are part of the printed outline.
@@ -209,7 +216,7 @@ class Article(HTMLParser):
         for node in items:
             if isinstance(node,str):raise ValueError("Unexpected bare article text")
             if node.tag.startswith("h") and node.tag[1:].isdigit():
-                if in_abstract and node.tag=="h2":
+                if in_abstract and node.tag in ("h1", "h2"):
                     lines.append(r"\clearpage")
                     in_abstract=False
                 if key=="introduction" and node.tag=="h2" and node.text()=="Abstract":in_abstract=True

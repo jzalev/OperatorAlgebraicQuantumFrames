@@ -272,7 +272,7 @@ const readerNavigation=(()=>{
     if(tool!=='search')return;
     list.replaceChildren();
     $('#reading-down').disabled=$('#reading-up').disabled=!hits.length;
-    note.textContent=!query ? 'Search all nine documents. Try “boundary window” or “SI.0-1”.' :
+    note.textContent=!query ? 'Search the main text and all companions. Try “boundary window” or “SI.0-1”.' :
       !hits.length ? 'No matches. Try a shorter phrase.' :
       (hitIndex>=0 ? (hitIndex+1).toLocaleString()+' of ' : '')+
       hits.length.toLocaleString()+(hits.length===1?' match':' matches');

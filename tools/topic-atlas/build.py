@@ -16,16 +16,17 @@ TOOL = Path(__file__).resolve().parent
 if str(TOOL) not in sys.path:
     sys.path.insert(0, str(TOOL))
 import manuscript
+import companion_print
 from citation import citation_text, checked_tex
 
 SCHEMA = "operator-algebraic-quantum-frames/topic-atlas/v1"
-STYLES = ("app.css", "pane-vendor/dockview-splitview.css", "reader_panes.css", "reader.css", "document-tree.css", "reader_render.css", "graph-key.css", "graph-interaction.css", "constellations.css")
+STYLES = ("app.css", "pane-vendor/dockview-splitview.css", "reader_panes.css", "reader.css", "document-tree.css", "reader_render.css", "graph-key.css", "graph-interaction.css", "constellations.css", "companions.css")
 SCRIPTS = (
     "atlas_encoding.js", "proof-layout.js", "graph-routing.js", "app.js", "heading-map.js", "support-network.js", "network-layout.js",
     "figure-frame.js", "five-part-network.js", "mixed-graph-data.js", "heading-curves.js", "mixed-graph-render.js",
     "constellation-art.js", "constellations.js",
     "object-views.js", "graph-key.js", "graph-interaction.js", "reader_panes.js", "reader_lean.js", "document-tree.js", "reader.js",
-    "reader-search.js", "reader-highlights.js", "reader-navigation.js",
+    "reader-search.js", "reader-highlights.js", "companions.js", "reader-navigation.js",
 )
 LIBRARY = "pane-vendor/dockview-core.min.noStyle.js"
 LICENSE = "pane-vendor/LICENCE.md"
@@ -112,7 +113,13 @@ def render_html(snapshot, assets, output):
         element = "reader-article-" + key
         documents[key] = {name: value for name, value in full_document.items() if name not in ("html", "markdown")}
         documents[key]["articleElement"] = element
-        articles.append(f'<script type="application/json" id="{element}">{inline(full_document["html"])}</script>')
+        article=full_document["html"]
+        if key=="introduction":
+            def jump(match):
+                dest="cc-cosmology"+("-"+match[1] if match[1] else "")
+                return f'href="#{dest}" data-visit="{dest}"'
+            article=re.sub(r'href="\.\./CompanionChallenges/CosmologicalConstant/README\.md(?:#([^"]+))?"',jump,article)
+        articles.append(f'<script type="application/json" id="{element}">{inline(article)}</script>')
     replacements["READER_ARTICLES"] = "\n".join(articles)
     replacements["READER_DATA"] = inline({**snapshot["reader"], "documents": documents})
     artwork = {}
@@ -172,6 +179,10 @@ def build_anchor_index(snapshot):
             raise ValueError(f"Duplicate graph node {topic_id}")
         nodes[topic_id] = node
 
+    for book in reader.get("companions", []):
+        for item in book["items"]:
+            nodes[item["key"]] = dict(document=book["key"],kind="heading",title=item["title"],
+                                       number=book["number"],line=item["line"],end_line=item["line"])
     documents = {}
     indexed_topics = set()
     fragments = set()
@@ -309,7 +320,8 @@ def render_print_edition(snapshot, assets, output):
     """Assemble the full reading order using the same rendered articles and fragment targets."""
     documents = snapshot["reader"]["documents"]
     chapters, links, page_names = [], [], []
-    for key in manuscript.ORDER:
+    order=list(manuscript.ORDER)+[book["key"] for book in snapshot["reader"].get("companions",[])]
+    for key in order:
         if key not in documents:
             continue
         title = documents[key]["title"]
@@ -318,9 +330,14 @@ def render_print_edition(snapshot, assets, output):
         # The atlas embeds a Lean-source viewer. A standalone manuscript keeps
         # the printed citation, avoiding a PDF link to the builder's local disk.
         article = manuscript.print_body(key, documents[key]["html"])
+        if key=="introduction":
+            for label in (manuscript.SUBTITLE,manuscript.AUTHOR+" · "+manuscript.DATE):
+                article=article.replace("<p><strong>"+label+"</strong></p>","",1)
+            article=re.sub(r'href="\.\./CompanionChallenges/CosmologicalConstant/README\.md(?:#([^"]+))?"',
+                    lambda m: 'href="#'+("passage-cc-cosmology-"+m[1] if m[1] else "book-cc-cosmology")+'"',article)
         if key == "introduction":
             article = re.sub(r'^<h1 id="([^"]+)">Introduction</h1>', r'<span id="\1"></span>', article)
-        elif (key == "challenge" or (key == "part-i" and "solution" not in documents)) and article.startswith('<a id='):
+        elif (key == "challenge" or (key == "part-i" and "solution" not in documents)) and article.startswith(('<a id=', '<h2>')):
             article = "<h1>" + ("Challenge" if key == "challenge" else "Solution") + "</h1>" + article
         article = re.sub(r'(<a\b[^>]*?) href="(?!#|https?://|mailto:)[^"]*"', r'\1',
                          article, flags=re.IGNORECASE)
@@ -368,10 +385,11 @@ def write_site(snapshot, assets, output, *, tex_work=None, companions=None, befo
     page = render_html(snapshot, assets, output)
     printable = render_print_edition(snapshot, assets, output)
     index = json.dumps(build_anchor_index(snapshot), ensure_ascii=False, indent=2, allow_nan=False)
-    source = manuscript.latex_source(snapshot, assets)
+    source, figures = companion_print.full_source(snapshot, assets)
     work = tex_work or TOOL / "tmp/tex-local"
     if work.resolve() == output.parent.resolve():
         raise ValueError("Use a separate work directory for pdfLaTeX")
+    companion_print.prepare_figures(work, figures)
     data = manuscript.compile_pdf(source, work)
     files = {pdf_path(output): data,
              output.with_name(manuscript.BASENAME + ".tex"): checked_tex(source, data)}
@@ -380,6 +398,7 @@ def write_site(snapshot, assets, output, *, tex_work=None, companions=None, befo
         files[output.with_name("notation-guide.md")] = guide.encode("utf-8")
     files[index_path] = (index + "\n").encode("utf-8")
     files[output.with_name("print.html")] = printable
+    files.update({output.parent/name:data for name,data in figures.items()})
     files.update(companions or {})
     files[output] = page
     if before_publish:
@@ -429,7 +448,8 @@ def check_output(snapshot, assets, output):
     if not stamp:
         raise ValueError("Missing TeX edition date")
     pdf = pdf_path(output).read_bytes()
-    source = manuscript.latex_source(snapshot, assets, build_day=date.fromisoformat(stamp[1]))
+    source, figures = companion_print.full_source(snapshot, assets, build_day=date.fromisoformat(stamp[1]))
+    for name,data in figures.items():same(output.parent/name,data)
     same(tex, checked_tex(source, pdf))
     if not pdf.startswith(b"%PDF-") or not pdf.rstrip().endswith(b"%%EOF"):
         raise ValueError("Missing or incomplete manuscript PDF")
