@@ -1,12 +1,12 @@
-import Solution.WindowRigidity
-import Mathlib.Topology.Instances.Matrix
-/-!
-# Which boundary windows occur?
+module
+public import Solution.WindowRigidity
+public import Mathlib.Topology.Instances.Matrix
+@[expose] public section
+/-! # Which boundary windows occur?
 The family is defined in OAQF 058365e.
 The last-symbol classification concerns the submitted spatial-swap family.
 The trace exclusion uses positive curvature at every parent, independently
-of the choice of that family. The set includes zero-weight branch labels.
--/
+of the choice of that family. The set includes zero-weight branch labels. -/
 open PalomarChallenge PalomarChallenge.Part8Draft PalomarChallenge.Part9Draft
 open PalomarChallenge.GaugeStatements
 open scoped Matrix

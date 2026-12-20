@@ -1,11 +1,11 @@
-import Solution.JointBase
-/-!
-Boundary recursion and recovery for the endpoints of OAQF 058365e.
+module
+public import Solution.JointBase
+@[expose] public section
+/-! Boundary recursion and recovery for the endpoints of OAQF 058365e.
 S.II.2(i,iii), D039, G012. In twoBlock and recoverNext the previous
 grade is k+1 and the receiving grade is k+2, so both windows exist.
 The code uses the release's recursively constructed endpoints. It does
-not assume or prove their identification with a support advance.
--/
+not assume or prove their identification with a support advance. -/
 namespace LocalWindowCheck
 open PalomarChallenge
 open scoped Matrix Kronecker BigOperators
