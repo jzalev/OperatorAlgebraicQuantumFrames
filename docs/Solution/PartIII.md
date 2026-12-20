@@ -99,7 +99,7 @@ show the restriction identity
 \]
 Thus the local record state is a representation of the globally closed forward-step expectation, not an independently imposed reduction operation. No separate event-space probability distribution is introduced.
 
-For \(s,\eta\in\Lambda^{\Delta k}\), define the Pauli--Fourier kernel
+For \(s,\eta\in\Lambda^{\Delta k}\), define the Pauli–Fourier kernel
 \[
 \boxed{
 \widehat Q_{\Delta k}^{(s\cdot\eta)}
@@ -122,7 +122,7 @@ Show that it factors into the one-step Pauli commutation characters and satisfie
 }
 \]
 
-Let \(a_{s|j}^{\alpha}\) be the Pauli--Fourier coefficients of the established event observable. No second event-position map is supplied. For every
+Let \(a_{s|j}^{\alpha}\) be the Pauli–Fourier coefficients of the established event observable. No second event-position map is supplied. For every
 \[
 \ell=(j,\eta)\in J_{\Delta k|j},
 \]
@@ -361,7 +361,7 @@ Transport the curvature operator, not the future state, into the common \(j\)-co
 \right).
 }
 \]
-Retain the window-component indices \(\alpha,\beta\) established in S.II.4. Writing \(E_\alpha^{\mathrm{win}}\) and \(E_\beta^{\mathrm{win}}\) for the corresponding window matrix units, define the exact Hilbert--Schmidt component by
+Retain the window-component indices \(\alpha,\beta\) established in S.II.4. Writing \(E_\alpha^{\mathrm{win}}\) and \(E_\beta^{\mathrm{win}}\) for the corresponding window matrix units, define the exact Hilbert–Schmidt component by
 \[
 \mathcal R_{\alpha\beta;\ell|j}^{\mu\nu}
 :=
@@ -506,7 +506,7 @@ E_\beta^{\mathrm{win},j}.
 }
 \]
 
-Its Hilbert--Schmidt components therefore satisfy
+Its Hilbert–Schmidt components therefore satisfy
 \[
 \boxed{
 \operatorname{Tr}\!\left[
@@ -613,7 +613,7 @@ Define the reduced curvature from the already constructed finite probability and
 \,d\mathbb P_j^{\Delta k}(x).
 }
 \]
-Using the absolute continuity proved in S.III.2(v), show that the reduced curvature is the Radon--Nikodym derivative
+Using the absolute continuity proved in S.III.2(v), show that the reduced curvature is the Radon–Nikodym derivative
 \[
 \boxed{
 \overline R_{\alpha|j}^{\mu\nu;\Delta k}(x)
@@ -698,7 +698,7 @@ K_{\mu,W}^{(j)}[Q_k^{(j)}]
 \end{aligned}
 }
 \]
-Here \(Q_{k\uparrow}^{(j;W)}\) is the predecessor after its already derived stationary embedding into the child comparison grade; it is not an additional state. The Pauli-line projections are mutually Hilbert--Schmidt orthogonal. Consequently show
+Here \(Q_{k\uparrow}^{(j;W)}\) is the predecessor after its already derived stationary embedding into the child comparison grade; it is not an additional state. The Pauli-line projections are mutually Hilbert–Schmidt orthogonal. Consequently show
 \[
 \boxed{
 \begin{aligned}
@@ -899,6 +899,9 @@ e^\alpha{}_{\mu;\ell|j}
 :=
 D_\mu x_{\ell|j}^{\alpha}.
 \]
+
+The construction used to establish G029 makes two further identifications. First, the coordinate observables for a single measurement reproduce the four measurement effects of C028. Their orthogonality then fixes the local basis matrix to the identity. Second, the ordered spatial directions of the embedding \(\iota_j^{\mathrm{ev}}\) are obtained from the coherent recording operators in the fixed Pauli basis. Together these identifications determine the event coordinates and hence the squared intervals for every continuation of the local history. The existence statement of G029 alone does not imply this uniqueness. ([FrameReadings.lean](../../Solution/FrameReadings.lean#L412))
+
 The Bures polar step of S.III.3(i) fixes the temporal direction at each occurrence \(\ell\). In its own ordered Pauli basis this is the temporal column \(\delta^\beta_t\). Write \(L^\alpha{}_\beta(\ell\to j)\) for the matrix of the event-basis transformation induced by the shared-root alignment \(\mathcal T_{\ell\to j}\) of S.III.2(iii), with input components in the basis at \(\ell\) and output components in the \(j\)-conditioned event basis, as in S.IV.3(vii). Prove the component identities
 \[
 \boxed{
