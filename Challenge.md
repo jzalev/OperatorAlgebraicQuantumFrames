@@ -1,24 +1,3 @@
-# Unifying particles and gravity with relational quantum frames from algebraic first principles
-
-**Palomar challenge proposal**
-Jason Zalev 
-December 2026
-
-----
-
-## Outline and Methodology
-
-This work consists of two pieces, a Challenge and its Solution. The Challenge poses a mathematical test. The Solution proves that the construction satisfies the test. Both the statement of the test and its proof are written in Lean, a computer program for checking mathematical proofs. This method is useful because it is often easier to inspect the statement of a problem than to construct a solution or to check a long proof by hand. Reviewers can check that the formal statement expresses the intended question. Lean confirms that the proof establishes that statement from the specified assumptions.
-
-### Structure of the Challenge
-
-Section C1 establishes the foundational assumptions and the setup for local quantum frames. Section C2 describes how branching flows, curvature and non-closure defects arise from the local operations. Section C3 states how this gives rise to a dynamical system of conditional states, event geometry and propagating particles.
-
-The Challenge asks for a family of frames satisfying the requirements of C2 and C3 together. The proof must work for every infinite set of basis labels allowed by C1.
-
----
-
-
 ## C1. Foundational axioms and local frames
 
 ### C1.1. Initial symmetry on infinite dimensional space
@@ -2490,22 +2469,33 @@ The metric, curvature, temporal direction, holonomy and type-count observables u
 
 The following statements concern the same retained sectors and the same flow family as the preceding sections. Their charge and spectral operators are obtained from those defect operations.
 
-**[Theorem G030 — gauge action and hypercharge of the retained sectors.]** The left and right action of G017 is realized by the actual closed comparisons and defect transitions. The common neutral commutant supplies one differentiable normalized relative-phase action
+**[Theorem G030 — gauge action and hypercharge of the retained sectors.]** The left and right action of G017 is realized by the actual closed comparisons and defect transitions. Let \(L\) and \(R\) denote the two copies of the four-dimensional window space. The two off-diagonal embeddings of \(X\in M_4(\mathbb C)\) are
 \[
-G_Y^{(j)}:U(1)\longrightarrow U(\mathcal F_j^{(1)}).
+\iota_{LR}(X):=\begin{pmatrix}0&X\\0&0\end{pmatrix},
+\qquad
+\iota_{RL}(X):=\begin{pmatrix}0&0\\X&0\end{pmatrix}.
+\]
+For each retained sector \(c\), define \(\mathsf P_c^{\mathrm{link}}(j)\) by applying \(\mathsf P_c^{\mathrm{rec}}(j)\) to each off-diagonal block and setting both diagonal blocks to zero. Its range is the linked sector of type \(c\).
+
+The common neutral commutant supplies a differentiable unitary action \(G_Y^{(j)}\) of \(U(1)\) on \(M_8(\mathbb C)\) with its Hilbert–Schmidt inner product. The normalized relative phase acts on the two orientations by
+\[
+\begin{aligned}
+G_Y^{(j)}(u)[\iota_{LR}(X)]&=u\,\iota_{LR}(X),\\
+G_Y^{(j)}(u)[\iota_{RL}(X)]&=u^{-1}\,\iota_{RL}(X).
+\end{aligned}
 \]
 Define its generator by [Definition D065]
 \[
 Y_j:=-i\left.\frac{d}{d\theta}G_Y^{(j)}(e^{i\theta})\right|_{\theta=0}.
 \]
-This operator is Hermitian and preserves the retained sectors:
+The generator is Hermitian and commutes with each linked sector projection. Thus
 \[
 Y_j^\dagger=Y_j,\qquad
-Y_j\mathsf P_c^{\mathrm{rec}}(j)=\mathsf P_c^{\mathrm{rec}}(j)Y_j.
+Y_j\mathsf P_c^{\mathrm{link}}(j)=\mathsf P_c^{\mathrm{link}}(j)Y_j.
 \]
-Its restriction to each sector has the canonical decomposition into charge eigenspaces, with
+Its restriction to each linked sector has the canonical decomposition into charge eigenspaces, with
 \[
-Y_j[X_r]=y_rX_r.
+Y_j[Z_r]=y_r Z_r,\qquad Z_r\in\operatorname{Ran}\mathsf P_c^{\mathrm{link}}(j).
 \]
 The eigenvalues are its hypercharges in the normalization of the common relative action.
 
@@ -2560,12 +2550,16 @@ Conjugation is involutive:
 \[
 (c^\dagger)^\dagger=c.
 \]
-The gauge actions on these sectors are related by adjunction. In particular, for X in sector c,
+Adjunction interchanges the two off-diagonal blocks of G030. In particular,
 \[
-Y_j[X]=yX\quad\Longrightarrow\quad
-Y_j[X^\dagger]=-yX^\dagger,
-\qquad A_{j,c^\dagger}=A_{j,c}.
+\iota_{LR}(X)^\dagger=\iota_{RL}(X^\dagger).
 \]
+For \(Z\in\operatorname{Ran}\mathsf P_c^{\mathrm{link}}(j)\), the adjoint \(Z^\dagger\) belongs to \(\operatorname{Ran}\mathsf P_{c^\dagger}^{\mathrm{link}}(j)\). The charge reversal law is
+\[
+Y_j[Z]=yZ\quad\Longrightarrow\quad
+Y_j[Z^\dagger]=-yZ^\dagger,\qquad y\in\mathbb R.
+\]
+The sector quadratic operators satisfy \(A_{j,c^\dagger}=A_{j,c}\).
 Consequently, conjugate sectors have identical quadratic spectral polynomials.
 
 **[Corollary C048 — additional conclusions of G029.]** For every infinite set $I$ of basis labels, the unitary window directions $V_{k+1}^{(j)}$ in G029 can be chosen so that G030, G031, G033 and G034 also hold.
