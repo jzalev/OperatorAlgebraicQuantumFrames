@@ -8,6 +8,12 @@ name = "Challenge"
 [[lean_lib]]
 name = "Solution"
 roots = [
+  "Solution.FrameReadings",
+  "Solution.Arrival",
+  "Solution.ArrivalExample",
+  "Solution.ArrivalGreen",
+  "Solution.ArrivalLaw",
+  "Solution.ArrivalPrefix",
   "Solution", "Solution.Parts", "Solution.JointBase",
   "Solution.WindowGeometry", "Solution.WindowSectors", "Solution.WindowSymmetry",
   "Solution.AdjacentRetention", "Solution.ArcTypeCount", "Solution.AxisRotation",
@@ -33,7 +39,19 @@ roots = [
 
 [[lean_lib]]
 name = "CompanionChallenges"
-roots = ["CompanionChallenges.MixedStatePropagation.Challenge"]
+roots = [
+  "CompanionChallenges.RecursiveBoundary.BoundaryEnumeration",
+  "CompanionChallenges.RecursiveBoundary.ClosedRefinement",
+  "CompanionChallenges.RecursiveBoundary.CompactWindowCheck",
+  "CompanionChallenges.RecursiveBoundary.MeasurementAdvance",
+  "CompanionChallenges.RecursiveBoundary.SupportChart",
+  "CompanionChallenges.CosmologicalConstant.HistoryClock",
+  "CompanionChallenges.CosmologicalConstant.LambdaKChallenge",
+  "CompanionChallenges.CosmologicalConstant.LambdaKProof",
+  "CompanionChallenges.CosmologicalConstant.LengthRatio",
+  "CompanionChallenges.CosmologicalConstant.LocalFrame",
+  "CompanionChallenges.CosmologicalConstant.MetricTest",
+  "CompanionChallenges.MixedStatePropagation.Challenge"]
 
 [[lean_lib]]
 name = "JointSpectrum"
