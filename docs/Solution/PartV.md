@@ -5371,3 +5371,111 @@ i[C,Q\circ\widehat{\mathsf O}_{j,c}^{\alpha}\circ Q]
 }
 \]
 The pairing is evaluated at the corner \(C\). Its first argument is the window generator from (b); its second is determined by the event-selected momentum observable. For a weighted corner \(\rho=wC\), linearity gives the same expression multiplied by \(w\).
+
+### S.V.7. Multipath dispersion and first arrival at the local frame
+
+A snapshot assigns a location to a source event \(q\) relative to the present frame \(j\). How many more measurements will the observer make before a carrier from that event first contributes at the origin of the observer’s local frame? At every step the observer's accumulated history changes both the conditional description of the carrier and the frame in which incidence is tested [S.V.2]. The question therefore concerns all the compatible continuations of \(j\).
+
+#### (i) First arrival over the next \(\Delta k\) measurements
+
+Let \(j\in\Lambda^k\) be the present local history. After \(n\) further measurements along a continuation \(\eta\), the local history has length \(k+n\). Write
+\[
+\begin{gathered}\eta=(\eta_1,\ldots,\eta_{\Delta k})\in\Lambda^{\Delta k},\\
+j_{k+n}=(j,\eta_1,\ldots,\eta_n)\in\Lambda^{k+n},\qquad 0\le n\le\Delta k.\end{gathered}
+\]
+There are \(4^{\Delta k}\) such continuations. The next outcome \(\sigma_{\eta_{n+1}}\) specifies the child used in the recurrence of S.V.2(ii). For one carrier occurrence \(a\), write \(\tau_a(q,\eta)\) for the first supported arrival \(n_*^{q,a}\) of S.V.6(iii)(d), evaluated along \(\eta\). It is the first \(n\) for which compression of the carrier density by the zero-event projector \(\mathsf P_{j_{k+n}}^{J}(0)\) gives a positive trace [S.V.2(iii)]. A later return to the origin counts only as a return.
+
+**Theorem [Distribution of first supported arrival].** Fix a positive source-labelled contribution \(\rho_{\Delta k|j}^{q,a}\) of nonzero trace. Its continuation weights, with the source and occurrence held fixed, are
+\[
+p^{q,a}_{(j,\eta)|j}
+=\frac{\operatorname{Tr}\!\left[\rho_{\Delta k|j}^{q,a}
+ (E^J_{(j,\eta),(j,\eta)}\otimes I)\right]}
+ {\operatorname{Tr}\rho_{\Delta k|j}^{q,a}}.
+\]
+Group the continuations in \(J_{\Delta k|j}\) by their first supported arrival index \(\tau_a(q,\eta)\). For \(0\le n\le\Delta k\), the distribution and its first moment are
+\[
+\boxed{\begin{aligned}
+\mathbb P_{q,a|j}^{\Delta k}(n)
+ &=\sum_{\substack{\eta\in\Lambda^{\Delta k}\\ \tau_a(q,\eta)=n}}
+      p^{q,a}_{(j,\eta)|j},\\
+\mathbb E_{q,a|j}^{\Delta k}[\tau_a]
+ &=\sum_{\substack{\eta\in\Lambda^{\Delta k}\\p^{q,a}_{(j,\eta)|j}>0}}
+     p^{q,a}_{(j,\eta)|j}\,\tau_a(q,\eta).
+\end{aligned}}
+\]
+In the uniform case the probability is the number of continuations with \(\tau_a(q,\eta)=n\) divided by \(4^{\Delta k}\). The variance is positive precisely when two different arrival-time level sets have positive weight.
+
+**Proof.** At each prefix the four child traces sum to the parent trace [S.V.2(v)]. Iterating gives the displayed terminal weights, since each selected comparison is unitary. They sum to one. On a continuation of positive weight, at \(n=\Delta k\) the only remaining suffix is empty and \(x_{j_{k+n}|j_{k+n}}=0\). The zero-event projector then acts as the identity. Thus every such continuation has a first supported arrival in the finite representation. Grouping by its unique first index proves the formulas. The variance is a sum of nonnegative weighted squares, which vanishes precisely when the index is constant on the positive support. \(\square\)
+
+#### (ii) Linear propagation and the zero-event projector
+
+The incidence at a given step and the distribution of first arrival answer different questions. A carrier present at the origin on three occasions contributes to three incidence snapshots and to one first arrival.
+
+For a prefix \(u=(\eta_1,\ldots,\eta_n)\), write \(j_{k+n}=(j,u)\). The total incident weight for that prefix, relative to the initial trace, is
+\[
+\boxed{
+\frac{\operatorname{Tr}\!\left[
+\mathsf P^J_{j_{k+n}}(0)\rho_{\Delta k-n|j_{k+n}}^{q,a}
+\mathsf P^J_{j_{k+n}}(0)\right]}
+{\operatorname{Tr}\rho_{\Delta k|j}^{q,a}}
+=\sum_{\substack{\xi\in\Lambda^{\Delta k-n}\\ x_{(j_{k+n},\xi)|j_{k+n}}=0}}
+p^{q,a}_{(j,u,\xi)|j}.}
+\]
+Indeed the prefix selects a diagonal block of the joint density operator. The frame comparison acts unitarily on its accompanying factors and the zero-event projector selects the indicated suffixes. Taking the trace gives the sum. This calculation uses the full density operator and requires no independent-leaf assumption.
+
+This is the response to one source, expressed in the successive receiving frames. For fixed comparisons and projectors, the unnormalized response is linear in the incident source density. The first positive response is a condition on its support.
+
+**Corollary [A contribution localized at one initial event].** Suppose the contribution is initially supported on the single event \(q\) in the frame \(j\). Such a contribution can be examined by compressing the joint density with \(\mathsf P_j^J(\{q\})\otimes I\) and retaining the entire resulting block. This localization is an additional condition. In S.V.2 the source label by itself only identifies the origin of the information.
+
+For every positive-weight continuation of that block,
+\[
+\boxed{\tau_a(q,\eta)=\min\{n:x_{j_{k+n}|j}=q\}.}
+\]
+In particular one can compute the first arrival using the successive prefixes expressed in the initial frame.
+
+**Proof.** The affine update in G025 subtracts the same one-step origin from both positions and applies the same invertible real transport. Equality of the two positions is therefore preserved in either direction. Applying this comparison along \(u\) gives
+\[
+ x_{(j_{k+n},\xi)|j_{k+n}}=0
+ \quad\Longleftrightarrow\quad
+ x_{(j_{k+n},\xi)|j}=x_{j_{k+n}|j}.
+\]
+For the selected contribution every suffix of positive weight on the right has \(x_{(j_{k+n},\xi)|j}=q\). Hence either all its positive weight is incident at this prefix or none is. The earliest such prefix proves the assertion. \(\square\)
+
+**Green response for first arrival.** In the localized case one can evaluate all the first-arrival weights from the original joint density. For a fixed event \(q\), define the following refinement of the fixed-step response in §13.1 of the Technical Review. Retain the histories in the initial event fiber only on their first visit to \(q\).
+\[
+\mathsf G_{q|j}^{J;\Delta k}(n)
+=\sum_{\substack{\eta\in\Lambda^{\Delta k}\\
+ x_{(j,\eta)|j}=q,\ x_{j_{k+n}|j}=q\\
+ x_{j_{k+m}|j}\ne q\ \text{for all }m<n}}
+ E^J_{(j,\eta),(j,\eta)}\otimes I .
+\]
+The summands for different \(n\) are disjoint. Their sum over \(n\) is precisely the initial event projector extended by the identity. For the source contribution before event selection, define
+\[
+G_{q,a|j}^{\Delta k}(n)=
+\operatorname{Tr}\!\left[\rho_{\Delta k|j}^{q,a}\,
+\mathsf G_{q|j}^{J;\Delta k}(n)\right].
+\]
+The conditional mean for this event is therefore
+\[
+\boxed{\displaystyle
+\frac{\sum_{n=0}^{\Delta k}n\,G_{q,a|j}^{\Delta k}(n)}
+     {\sum_{n=0}^{\Delta k}G_{q,a|j}^{\Delta k}(n)}}
+\]
+whenever the denominator is positive. This expression weights each history once. No further factor of \(4^{-\Delta k}\) multiplies the trace.
+
+The one-step evolution is linear for fixed operators. The position \(x_{j_{k+n}|j}\) is obtained by accumulating the one-hop basis columns [D062(d), S.III.3(ii)] after transport into the initial frame [S.III.3(vi)]. The transport used for the next column depends on the preceding outcomes. In Planck units the accumulated length assigned to \(n\) elementary steps is \(n\ell_P\). The spatial separation in an event snapshot is a different quantity.
+
+At fixed geometry and fixed event fiber the first-arrival mean is linear in the normalized path weights. As the event varies, the paths entering the expectation, their first arrivals and the normalization can all change. The conditional mean need not scale in proportion to the initial spatial separation.
+
+#### (iii) Scope of the finite comparison
+
+A finite suffix eventually empties. For a question about arrival over *all* future measurements, the choice of final grade must not set the arrival time. In a consistent family, each prefix has the same probability and incidence test under every further extension of the comparison. Let \(F_n\) be the set of length-\(n\) prefixes at which the first supported arrival occurs. Their continuation sets are disjoint. With consistent prefix weights \(p(u)\),
+\[
+f_n=\sum_{u\in F_n}p(u),\qquad
+P(\tau=\infty)=1-\sum_{n\ge0} f_n,\qquad
+\mathbb E[\tau\mid\tau<\infty]
+=\frac{\sum_{n\ge0}n f_n}{\sum_{n\ge0} f_n}
+\]
+when the denominator is positive, with a finite mean if the numerator converges. In the uniform case \(f_n=4^{-n}|F_n|\). Each first-arrival prefix contributes once regardless of how many longer continuations it has.
+
+This last extension is conditional. S.V.2(v) establishes consistency down a fixed finite comparison. Extending the final grade can move the factors representing the carrier in D055. Consistency for the same physical source across such comparisons requires its own proof. A supported incidence also needs a measurement rule to give the probability of a first recorded detection.
