@@ -2,7 +2,7 @@
 
 **Jason Zalev · December 2026**
 
-**How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the Solution’s spatial swap example with phase $(4+3i)/5$, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
+**How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the example below, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
 
 ## Why this matters
 
@@ -129,6 +129,10 @@ If the sector operators $A_{j,c}$ (G031) share the spatial measurement basis (C0
 - [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/) asks when the number of particles in each sector is conserved as the local frame advances.
 
 - [Passive circuit](CompanionChallenges/PassiveCircuit/) asks how to recover the circuit for every continuation of a local history from a single closed unitary evolution.
+
+- [Recursive boundary alignment and recovery](CompanionChallenges/RecursiveBoundary/) asks how to recover the next boundary window from the preceding window and the action on two consecutive windows.
+
+- [A common history coefficient and the cosmological constant](CompanionChallenges/CosmologicalConstant/) derives an inverse-square coefficient from the history operators and examines the conditions for identifying it with the cosmological constant.
 
 </details>
 
