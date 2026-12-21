@@ -3,7 +3,7 @@
   "documents": {
     "introduction": {
       "title": "Introduction",
-      "sha256": "ba16f8fbbb1eaf21e08946a4b5859223e1f7328e19d08aa65806780c2b3abb1c",
+      "sha256": "01c304d5662182cac3ddadd906ebc5bb7d807bdbdfb3761185c34c77d96f0fd9",
       "source_path": "docs/Introduction.md",
       "headings": [
         {
@@ -136,19 +136,19 @@
           "id": "reader-introduction--3-a-common-origin-for-particle-symmetries-and-gravitation",
           "title": "3. A common origin for particle symmetries and gravitation",
           "level": 3,
-          "line": 237
+          "line": 253
         },
         {
           "id": "reader-introduction--4-what-the-algebra-requires-and-what-remains-free",
           "title": "4. What the algebra requires and what remains free",
           "level": 3,
-          "line": 245
+          "line": 261
         },
         {
           "id": "reader-introduction--about-the-author",
           "title": "About the author",
           "level": 2,
-          "line": 253
+          "line": 269
         }
       ],
       "topics": {},
@@ -168,6 +168,14 @@
           "end_line": 230,
           "topic": null,
           "legacy_number": "Intro.6.2-1"
+        },
+        {
+          "fragment": "eq-Intro.6.2-m747a064fc6a989cd513c",
+          "number": "Intro.6-3",
+          "line": 234,
+          "end_line": 241,
+          "topic": null,
+          "legacy_number": "Intro.6.2-2"
         }
       ]
     },
@@ -2236,7 +2244,7 @@
     },
     "part-iii": {
       "title": "Solution · Part III",
-      "sha256": "654acc3f8567883bb0e2361b7adeb48b58d1305dcd708b4b4bf3b8c0e491c729",
+      "sha256": "8c69e8671455d855666a7cd4d61880df42de0117ed45f09ecc5398202c7638e0",
       "source_path": "docs/Solution/PartIII.md",
       "topics": {
         "s:III:part": {
@@ -2362,7 +2370,7 @@
           "kind": "subsection",
           "fragment": "topic-czpJSUkuMyhpdik6c3Vic2VjdGlvbg",
           "line": 1041,
-          "end_line": 1098,
+          "end_line": 1111,
           "column_utf16": 0
         },
         "s:III.3(v):subsection": {
@@ -2370,8 +2378,8 @@
           "number": "III.3(v)",
           "kind": "subsection",
           "fragment": "topic-czpJSUkuMyh2KTpzdWJzZWN0aW9u",
-          "line": 1099,
-          "end_line": 1153,
+          "line": 1112,
+          "end_line": 1166,
           "column_utf16": 0
         },
         "s:III.3(vi):subsection": {
@@ -2379,8 +2387,8 @@
           "number": "III.3(vi)",
           "kind": "subsection",
           "fragment": "topic-czpJSUkuMyh2aSk6c3Vic2VjdGlvbg",
-          "line": 1154,
-          "end_line": 1165,
+          "line": 1167,
+          "end_line": 1178,
           "column_utf16": 0
         },
         "s:III.3(vi)(a):subitem": {
@@ -2388,8 +2396,8 @@
           "number": "III.3(vi)(a)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYSk6c3ViaXRlbQ",
-          "line": 1166,
-          "end_line": 1221,
+          "line": 1179,
+          "end_line": 1241,
           "column_utf16": 0
         },
         "s:III.3(vi)(b):subitem": {
@@ -2397,8 +2405,8 @@
           "number": "III.3(vi)(b)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYik6c3ViaXRlbQ",
-          "line": 1222,
-          "end_line": 1289,
+          "line": 1242,
+          "end_line": 1309,
           "column_utf16": 0
         },
         "s:III.3(vi)(c):subitem": {
@@ -2406,8 +2414,8 @@
           "number": "III.3(vi)(c)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYyk6c3ViaXRlbQ",
-          "line": 1290,
-          "end_line": 1322,
+          "line": 1310,
+          "end_line": 1342,
           "column_utf16": 0
         },
         "s:III.3(vi)(d):subitem": {
@@ -2415,8 +2423,8 @@
           "number": "III.3(vi)(d)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoZCk6c3ViaXRlbQ",
-          "line": 1323,
-          "end_line": 1399,
+          "line": 1343,
+          "end_line": 1419,
           "column_utf16": 0
         },
         "s:III.3(vii):subsection": {
@@ -2424,8 +2432,8 @@
           "number": "III.3(vii)",
           "kind": "subsection",
           "fragment": "topic-czpJSUkuMyh2aWkpOnN1YnNlY3Rpb24",
-          "line": 1400,
-          "end_line": 1403,
+          "line": 1420,
+          "end_line": 1423,
           "column_utf16": 0
         },
         "s:III.3(vii)(a):subitem": {
@@ -2433,8 +2441,8 @@
           "number": "III.3(vii)(a)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aWkpKGEpOnN1Yml0ZW0",
-          "line": 1404,
-          "end_line": 1439,
+          "line": 1424,
+          "end_line": 1459,
           "column_utf16": 0
         },
         "s:III.3(vii)(b):subitem": {
@@ -2442,8 +2450,8 @@
           "number": "III.3(vii)(b)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aWkpKGIpOnN1Yml0ZW0",
-          "line": 1440,
-          "end_line": 1480,
+          "line": 1460,
+          "end_line": 1500,
           "column_utf16": 0
         }
       },
@@ -3209,314 +3217,338 @@
           "legacy_number": "S.III.3(iii)-6"
         },
         {
-          "fragment": "eq-S.III.3(iv)-m35ffb5b80d81049ce001",
+          "fragment": "eq-S.III.3(iv)-m6a7be6bffcd6179240b5",
           "number": "SIII.3-29",
           "line": 1044,
-          "end_line": 1046,
+          "end_line": 1052,
           "topic": "s:III.3(iv):subsection",
           "legacy_number": "S.III.3(iv)-1"
         },
         {
-          "fragment": "eq-S.III.3(iv)-md7e771846bf4386fc603",
+          "fragment": "eq-S.III.3(iv)-m35ffb5b80d81049ce001",
           "number": "SIII.3-30",
-          "line": 1048,
-          "end_line": 1055,
+          "line": 1057,
+          "end_line": 1059,
           "topic": "s:III.3(iv):subsection",
           "legacy_number": "S.III.3(iv)-2"
         },
         {
-          "fragment": "eq-S.III.3(iv)-m298e25422f5a978647dd",
+          "fragment": "eq-S.III.3(iv)-md7e771846bf4386fc603",
           "number": "SIII.3-31",
-          "line": 1059,
-          "end_line": 1078,
+          "line": 1061,
+          "end_line": 1068,
           "topic": "s:III.3(iv):subsection",
           "legacy_number": "S.III.3(iv)-3"
         },
         {
-          "fragment": "eq-S.III.3(iv)-mefd33a0919d4c2c504cf",
+          "fragment": "eq-S.III.3(iv)-m298e25422f5a978647dd",
           "number": "SIII.3-32",
-          "line": 1080,
-          "end_line": 1087,
+          "line": 1072,
+          "end_line": 1091,
           "topic": "s:III.3(iv):subsection",
           "legacy_number": "S.III.3(iv)-4"
         },
         {
-          "fragment": "eq-S.III.3(iv)-mab192f9ec7de62ec7e40",
+          "fragment": "eq-S.III.3(iv)-mefd33a0919d4c2c504cf",
           "number": "SIII.3-33",
-          "line": 1089,
-          "end_line": 1096,
+          "line": 1093,
+          "end_line": 1100,
           "topic": "s:III.3(iv):subsection",
           "legacy_number": "S.III.3(iv)-5"
         },
         {
-          "fragment": "eq-S.III.3(v)-m30bb2598cdd278c6a530",
+          "fragment": "eq-S.III.3(iv)-mab192f9ec7de62ec7e40",
           "number": "SIII.3-34",
           "line": 1102,
-          "end_line": 1104,
+          "end_line": 1109,
+          "topic": "s:III.3(iv):subsection",
+          "legacy_number": "S.III.3(iv)-6"
+        },
+        {
+          "fragment": "eq-S.III.3(v)-m30bb2598cdd278c6a530",
+          "number": "SIII.3-35",
+          "line": 1115,
+          "end_line": 1117,
           "topic": "s:III.3(v):subsection",
           "legacy_number": "S.III.3(v)-1"
         },
         {
           "fragment": "eq-S.III.3(v)-m1cb6976b3836d122beea",
-          "number": "SIII.3-35",
-          "line": 1108,
-          "end_line": 1120,
+          "number": "SIII.3-36",
+          "line": 1121,
+          "end_line": 1133,
           "topic": "s:III.3(v):subsection",
           "legacy_number": "S.III.3(v)-2"
         },
         {
           "fragment": "eq-S.III.3(v)-m0cac33879f0926ad8244",
-          "number": "SIII.3-36",
-          "line": 1124,
-          "end_line": 1139,
+          "number": "SIII.3-37",
+          "line": 1137,
+          "end_line": 1152,
           "topic": "s:III.3(v):subsection",
           "legacy_number": "S.III.3(v)-3"
         },
         {
           "fragment": "eq-S.III.3(v)-m72db39aef86225642ea5",
-          "number": "SIII.3-37",
-          "line": 1141,
-          "end_line": 1151,
+          "number": "SIII.3-38",
+          "line": 1154,
+          "end_line": 1164,
           "topic": "s:III.3(v):subsection",
           "legacy_number": "S.III.3(v)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)-mccd3ae95373149b7e0f2",
-          "number": "SIII.3-38",
-          "line": 1159,
-          "end_line": 1163,
+          "number": "SIII.3-39",
+          "line": 1172,
+          "end_line": 1176,
           "topic": "s:III.3(vi):subsection",
           "legacy_number": "S.III.3(vi)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(a)-md6c72e2cd74e9551d53d",
-          "number": "SIII.3-39",
-          "line": 1169,
-          "end_line": 1171,
+          "number": "SIII.3-40",
+          "line": 1182,
+          "end_line": 1184,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(a)-mdda9ac7680629f9b752d",
-          "number": "SIII.3-40",
-          "line": 1173,
-          "end_line": 1178,
+          "number": "SIII.3-41",
+          "line": 1186,
+          "end_line": 1191,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(a)-m787d0b062019a5298a76",
-          "number": "SIII.3-41",
-          "line": 1182,
-          "end_line": 1188,
+          "number": "SIII.3-42",
+          "line": 1195,
+          "end_line": 1201,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-3"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m272311a055fb41b6d38f",
-          "number": "SIII.3-42",
-          "line": 1192,
-          "end_line": 1194,
+          "fragment": "eq-S.III.3(vi)(a)-m4e56edff03e8190e079e",
+          "number": "SIII.3-43",
+          "line": 1203,
+          "end_line": 1205,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-4"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m9edd8ecb8da7f14400f6",
-          "number": "SIII.3-43",
-          "line": 1196,
-          "end_line": 1208,
+          "fragment": "eq-S.III.3(vi)(a)-m3889df1fbc47419ba087",
+          "number": "SIII.3-44",
+          "line": 1207,
+          "end_line": 1209,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-5"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m1846f96b579332d5f48b",
-          "number": "SIII.3-44",
+          "fragment": "eq-S.III.3(vi)(a)-m272311a055fb41b6d38f",
+          "number": "SIII.3-45",
           "line": 1212,
-          "end_line": 1219,
+          "end_line": 1214,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-6"
         },
         {
+          "fragment": "eq-S.III.3(vi)(a)-m9edd8ecb8da7f14400f6",
+          "number": "SIII.3-46",
+          "line": 1216,
+          "end_line": 1228,
+          "topic": "s:III.3(vi)(a):subitem",
+          "legacy_number": "S.III.3(vi)(a)-7"
+        },
+        {
+          "fragment": "eq-S.III.3(vi)(a)-m1846f96b579332d5f48b",
+          "number": "SIII.3-47",
+          "line": 1232,
+          "end_line": 1239,
+          "topic": "s:III.3(vi)(a):subitem",
+          "legacy_number": "S.III.3(vi)(a)-8"
+        },
+        {
           "fragment": "eq-S.III.3(vi)(b)-mb1b35207ddabc891e6f4",
-          "number": "SIII.3-45",
-          "line": 1225,
-          "end_line": 1232,
+          "number": "SIII.3-48",
+          "line": 1245,
+          "end_line": 1252,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-me4d9512628c25f8c8a46",
-          "number": "SIII.3-46",
-          "line": 1236,
-          "end_line": 1252,
+          "number": "SIII.3-49",
+          "line": 1256,
+          "end_line": 1272,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-mc8fa29b904cb2a7ae40a",
-          "number": "SIII.3-47",
-          "line": 1255,
-          "end_line": 1266,
+          "number": "SIII.3-50",
+          "line": 1275,
+          "end_line": 1286,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-m8b2ad8400d82bde2adbf",
-          "number": "SIII.3-48",
-          "line": 1270,
-          "end_line": 1280,
+          "number": "SIII.3-51",
+          "line": 1290,
+          "end_line": 1300,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-m843f7aacaf7d2d60aa05",
-          "number": "SIII.3-49",
-          "line": 1282,
-          "end_line": 1288,
+          "number": "SIII.3-52",
+          "line": 1302,
+          "end_line": 1308,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-5"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-maf56758983220e039b2d",
-          "number": "SIII.3-50",
-          "line": 1293,
-          "end_line": 1295,
+          "number": "SIII.3-53",
+          "line": 1313,
+          "end_line": 1315,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m1aa667f829e202b22108",
-          "number": "SIII.3-51",
-          "line": 1297,
-          "end_line": 1300,
+          "number": "SIII.3-54",
+          "line": 1317,
+          "end_line": 1320,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m66b3dadac11875f9b972",
-          "number": "SIII.3-52",
-          "line": 1302,
-          "end_line": 1308,
+          "number": "SIII.3-55",
+          "line": 1322,
+          "end_line": 1328,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m7b622a22b474d8987ad4",
-          "number": "SIII.3-53",
-          "line": 1311,
-          "end_line": 1320,
+          "number": "SIII.3-56",
+          "line": 1331,
+          "end_line": 1340,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-md97270ffbc3c6ac9da78",
-          "number": "SIII.3-54",
-          "line": 1326,
-          "end_line": 1331,
+          "number": "SIII.3-57",
+          "line": 1346,
+          "end_line": 1351,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m3dde44c22ee5ea12e253",
-          "number": "SIII.3-55",
-          "line": 1333,
-          "end_line": 1356,
+          "number": "SIII.3-58",
+          "line": 1353,
+          "end_line": 1376,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m44e404742746aca4db24",
-          "number": "SIII.3-56",
-          "line": 1359,
-          "end_line": 1365,
+          "number": "SIII.3-59",
+          "line": 1379,
+          "end_line": 1385,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-mfb33decdf95c81eb733b",
-          "number": "SIII.3-57",
-          "line": 1369,
-          "end_line": 1379,
+          "number": "SIII.3-60",
+          "line": 1389,
+          "end_line": 1399,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m00cefa663e39516e7000",
-          "number": "SIII.3-58",
-          "line": 1383,
-          "end_line": 1385,
+          "number": "SIII.3-61",
+          "line": 1403,
+          "end_line": 1405,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-5"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m8158d3a9f2f7cdc58a17",
-          "number": "SIII.3-59",
-          "line": 1387,
-          "end_line": 1389,
+          "number": "SIII.3-62",
+          "line": 1407,
+          "end_line": 1409,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-6"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m1e06453a11c00dc417c9",
-          "number": "SIII.3-60",
-          "line": 1391,
-          "end_line": 1397,
+          "number": "SIII.3-63",
+          "line": 1411,
+          "end_line": 1417,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-7"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-mf5164da8d157df45f45c",
-          "number": "SIII.3-61",
-          "line": 1407,
-          "end_line": 1416,
+          "number": "SIII.3-64",
+          "line": 1427,
+          "end_line": 1436,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-1"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m39682b6f8c158958f9df",
-          "number": "SIII.3-62",
-          "line": 1420,
-          "end_line": 1427,
+          "number": "SIII.3-65",
+          "line": 1440,
+          "end_line": 1447,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-2"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m137dd7b29bd409830546",
-          "number": "SIII.3-63",
-          "line": 1431,
-          "end_line": 1433,
+          "number": "SIII.3-66",
+          "line": 1451,
+          "end_line": 1453,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-3"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m797a809b219d5e8ef258",
-          "number": "SIII.3-64",
-          "line": 1435,
-          "end_line": 1437,
+          "number": "SIII.3-67",
+          "line": 1455,
+          "end_line": 1457,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-4"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-mca65f2725cfc0aad4a37",
-          "number": "SIII.3-65",
-          "line": 1445,
-          "end_line": 1453,
+          "number": "SIII.3-68",
+          "line": 1465,
+          "end_line": 1473,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-1"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-m3e4eb208f6a3080cd907",
-          "number": "SIII.3-66",
-          "line": 1455,
-          "end_line": 1464,
+          "number": "SIII.3-69",
+          "line": 1475,
+          "end_line": 1484,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-2"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-m8ddd17bdb7a1dbcf5940",
-          "number": "SIII.3-67",
-          "line": 1468,
-          "end_line": 1474,
+          "number": "SIII.3-70",
+          "line": 1488,
+          "end_line": 1494,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-3"
         }
@@ -13602,7 +13634,7 @@
     },
     "challenge": {
       "title": "Challenge",
-      "sha256": "670b5f6d9bd9cb3629fb3c94e3e763d66ab08ccd8982340e1480f392d79a44be",
+      "sha256": "e24a99451df248c0bec12b3c86fb0944067675da88c464b7371e505f64c29934",
       "source_path": "Challenge.md",
       "topics": {
         "c:C1": {
@@ -14790,7 +14822,7 @@
           "kind": "heading",
           "fragment": "topic-YzpDMw",
           "line": 1193,
-          "end_line": 2593,
+          "end_line": 2595,
           "column_utf16": 0
         },
         "c:C3.1": {
@@ -15042,7 +15074,7 @@
           "kind": "heading",
           "fragment": "topic-YzpDMy4y",
           "line": 1582,
-          "end_line": 2467,
+          "end_line": 2469,
           "column_utf16": 0
         },
         "c:D061(a)": {
@@ -15239,8 +15271,8 @@
           "number": "D064(a)",
           "kind": "definition",
           "fragment": "topic-YzpEMDY0KGEp",
-          "line": 2112,
-          "end_line": 2220,
+          "line": 2114,
+          "end_line": 2222,
           "column_utf16": 2
         },
         "c:G028(c)": {
@@ -15248,8 +15280,8 @@
           "number": "G028(c)",
           "kind": "proof obligation",
           "fragment": "topic-YzpHMDI4KGMp",
-          "line": 2221,
-          "end_line": 2316,
+          "line": 2223,
+          "end_line": 2318,
           "column_utf16": 2
         },
         "c:G029": {
@@ -15257,8 +15289,8 @@
           "number": "G029",
           "kind": "theorem",
           "fragment": "topic-YzpHMDI5",
-          "line": 2317,
-          "end_line": 2430,
+          "line": 2319,
+          "end_line": 2432,
           "column_utf16": 2
         },
         "c:C044": {
@@ -15266,8 +15298,8 @@
           "number": "C044",
           "kind": "corollary",
           "fragment": "topic-YzpDMDQ0",
-          "line": 2431,
-          "end_line": 2462,
+          "line": 2433,
+          "end_line": 2464,
           "column_utf16": 2
         },
         "c:D064(b)": {
@@ -15275,8 +15307,8 @@
           "number": "D064(b)",
           "kind": "definition",
           "fragment": "topic-YzpEMDY0KGIp",
-          "line": 2463,
-          "end_line": 2467,
+          "line": 2465,
+          "end_line": 2469,
           "column_utf16": 2
         },
         "c:C3.3": {
@@ -15284,8 +15316,8 @@
           "number": "C3.3",
           "kind": "heading",
           "fragment": "topic-YzpDMy4z",
-          "line": 2468,
-          "end_line": 2593,
+          "line": 2470,
+          "end_line": 2595,
           "column_utf16": 0
         },
         "c:G030": {
@@ -15293,8 +15325,8 @@
           "number": "G030",
           "kind": "theorem",
           "fragment": "topic-YzpHMDMw",
-          "line": 2472,
-          "end_line": 2515,
+          "line": 2474,
+          "end_line": 2517,
           "column_utf16": 2
         },
         "c:G031": {
@@ -15302,8 +15334,8 @@
           "number": "G031",
           "kind": "theorem",
           "fragment": "topic-YzpHMDMx",
-          "line": 2516,
-          "end_line": 2531,
+          "line": 2518,
+          "end_line": 2533,
           "column_utf16": 2
         },
         "c:G033": {
@@ -15311,8 +15343,8 @@
           "number": "G033",
           "kind": "theorem",
           "fragment": "topic-YzpHMDMz",
-          "line": 2532,
-          "end_line": 2542,
+          "line": 2534,
+          "end_line": 2544,
           "column_utf16": 2
         },
         "c:G034": {
@@ -15320,8 +15352,8 @@
           "number": "G034",
           "kind": "theorem",
           "fragment": "topic-YzpHMDM0",
-          "line": 2543,
-          "end_line": 2564,
+          "line": 2545,
+          "end_line": 2566,
           "column_utf16": 2
         },
         "c:C048": {
@@ -15329,8 +15361,8 @@
           "number": "C048",
           "kind": "corollary",
           "fragment": "topic-YzpDMDQ4",
-          "line": 2565,
-          "end_line": 2584,
+          "line": 2567,
+          "end_line": 2586,
           "column_utf16": 2
         },
         "c:C047": {
@@ -15338,8 +15370,8 @@
           "number": "C047",
           "kind": "corollary",
           "fragment": "topic-YzpDMDQ3",
-          "line": 2585,
-          "end_line": 2593,
+          "line": 2587,
+          "end_line": 2595,
           "column_utf16": 2
         }
       },
@@ -16820,386 +16852,386 @@
         {
           "fragment": "eq-C3.2-m7a1ebad1df5c57b8693d",
           "number": "C3.2-55",
-          "line": 2113,
-          "end_line": 2119,
+          "line": 2115,
+          "end_line": 2121,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mc2f1ce18e1bf7d8755a7",
           "number": "C3.2-56",
-          "line": 2122,
-          "end_line": 2127,
+          "line": 2124,
+          "end_line": 2129,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m8029dcabed13ca17303b",
           "number": "C3.2-57",
-          "line": 2131,
-          "end_line": 2135,
+          "line": 2133,
+          "end_line": 2137,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m39dfb66ad898e797d306",
           "number": "C3.2-58",
-          "line": 2142,
-          "end_line": 2147,
+          "line": 2144,
+          "end_line": 2149,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m0c86905b89450d7a28d8",
           "number": "C3.2-59",
-          "line": 2149,
-          "end_line": 2155,
+          "line": 2151,
+          "end_line": 2157,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-md2c6935a73164d49a0fa",
           "number": "C3.2-60",
-          "line": 2158,
-          "end_line": 2169,
+          "line": 2160,
+          "end_line": 2171,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-me4083fc2ec2f8875f6d0",
           "number": "C3.2-61",
-          "line": 2171,
-          "end_line": 2171,
+          "line": 2173,
+          "end_line": 2173,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m869527c9c7c9cbf9444d",
           "number": "C3.2-62",
-          "line": 2175,
-          "end_line": 2181,
+          "line": 2177,
+          "end_line": 2183,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m17369d1b4502111602f0",
           "number": "C3.2-63",
-          "line": 2185,
-          "end_line": 2189,
+          "line": 2187,
+          "end_line": 2191,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-medd17d36e6d6e77a2e05",
           "number": "C3.2-64",
-          "line": 2193,
-          "end_line": 2208,
+          "line": 2195,
+          "end_line": 2210,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m006429cbf90c2458946c",
           "number": "C3.2-65",
-          "line": 2212,
-          "end_line": 2219,
+          "line": 2214,
+          "end_line": 2221,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mebcc07b0bfa6f6d1ebb8",
           "number": "C3.2-66",
-          "line": 2224,
-          "end_line": 2226,
+          "line": 2226,
+          "end_line": 2228,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m72c90e7a0b958956fa57",
           "number": "C3.2-67",
-          "line": 2228,
-          "end_line": 2233,
+          "line": 2230,
+          "end_line": 2235,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mdb35ebce83dcdbd6c466",
           "number": "C3.2-68",
-          "line": 2235,
-          "end_line": 2242,
+          "line": 2237,
+          "end_line": 2244,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m374a5b91919ba0291aab",
           "number": "C3.2-69",
-          "line": 2246,
-          "end_line": 2250,
+          "line": 2248,
+          "end_line": 2252,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m019b6831c9d5a1e70948",
           "number": "C3.2-70",
-          "line": 2252,
-          "end_line": 2259,
+          "line": 2254,
+          "end_line": 2261,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m7a1e912693311c8cfb5b",
           "number": "C3.2-71",
-          "line": 2261,
-          "end_line": 2270,
+          "line": 2263,
+          "end_line": 2272,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m3407ad975db4e7fbc8b6",
           "number": "C3.2-72",
-          "line": 2272,
-          "end_line": 2279,
+          "line": 2274,
+          "end_line": 2281,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mfbfe8ecc4032c9008112",
           "number": "C3.2-73",
-          "line": 2282,
-          "end_line": 2291,
+          "line": 2284,
+          "end_line": 2293,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-ma8c801a3e31497d846ba",
           "number": "C3.2-74",
-          "line": 2300,
-          "end_line": 2305,
+          "line": 2302,
+          "end_line": 2307,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-md2fd76997e7848f6b07a",
           "number": "C3.2-75",
-          "line": 2309,
-          "end_line": 2311,
+          "line": 2311,
+          "end_line": 2313,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-maa9c544ff21ff479f338",
           "number": "C3.2-76",
-          "line": 2320,
-          "end_line": 2324,
+          "line": 2322,
+          "end_line": 2326,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-md4e8f67d6bd064cb172e",
           "number": "C3.2-77",
-          "line": 2327,
-          "end_line": 2331,
+          "line": 2329,
+          "end_line": 2333,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m0b4a57adc522d6bd6540",
           "number": "C3.2-78",
-          "line": 2334,
-          "end_line": 2337,
+          "line": 2336,
+          "end_line": 2339,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m187af08a712802bc13f4",
           "number": "C3.2-79",
-          "line": 2339,
-          "end_line": 2344,
+          "line": 2341,
+          "end_line": 2346,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mea4361f6352d66473c35",
           "number": "C3.2-80",
-          "line": 2348,
-          "end_line": 2353,
+          "line": 2350,
+          "end_line": 2355,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-med527ae0ed17f6ffe0ef",
           "number": "C3.2-81",
-          "line": 2354,
-          "end_line": 2362,
+          "line": 2356,
+          "end_line": 2364,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m1458c006ac4e10df188c",
           "number": "C3.2-82",
-          "line": 2363,
-          "end_line": 2373,
+          "line": 2365,
+          "end_line": 2375,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m8579d92cda8e0af2deef",
           "number": "C3.2-83",
-          "line": 2374,
-          "end_line": 2378,
+          "line": 2376,
+          "end_line": 2380,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m06c1ab98168e59aa809f",
           "number": "C3.2-84",
-          "line": 2382,
-          "end_line": 2389,
+          "line": 2384,
+          "end_line": 2391,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m64441fb70836240de413",
           "number": "C3.2-85",
-          "line": 2392,
-          "end_line": 2399,
+          "line": 2394,
+          "end_line": 2401,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m6360559ced39e1f6a88b",
           "number": "C3.2-86",
-          "line": 2401,
-          "end_line": 2407,
+          "line": 2403,
+          "end_line": 2409,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-ma168575ea47352f8d9b9",
           "number": "C3.2-87",
-          "line": 2411,
-          "end_line": 2415,
+          "line": 2413,
+          "end_line": 2417,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-me275e7a639938710c78a",
           "number": "C3.2-88",
-          "line": 2419,
-          "end_line": 2425,
+          "line": 2421,
+          "end_line": 2427,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-m3bc5dac6e378ae2875e8",
           "number": "C3.2-89",
-          "line": 2434,
-          "end_line": 2455,
+          "line": 2436,
+          "end_line": 2457,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.2-mdf256f1e031a914ecdfa",
           "number": "C3.2-90",
-          "line": 2457,
-          "end_line": 2462,
+          "line": 2459,
+          "end_line": 2464,
           "topic": "c:C3.2"
         },
         {
           "fragment": "eq-C3.3-mc805838010fe6290489b",
           "number": "C3.3-1",
-          "line": 2473,
-          "end_line": 2477,
+          "line": 2475,
+          "end_line": 2479,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m974db80fd10bc1dbbf27",
           "number": "C3.3-2",
-          "line": 2481,
-          "end_line": 2486,
+          "line": 2483,
+          "end_line": 2488,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m82fa4d755772cd226ef9",
           "number": "C3.3-3",
-          "line": 2488,
-          "end_line": 2490,
+          "line": 2490,
+          "end_line": 2492,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-md946c3673a2c7a842233",
           "number": "C3.3-4",
-          "line": 2492,
-          "end_line": 2495,
+          "line": 2494,
+          "end_line": 2497,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-maf439dd121eb18800a3a",
           "number": "C3.3-5",
-          "line": 2497,
-          "end_line": 2499,
+          "line": 2499,
+          "end_line": 2501,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-mf39e7d798f9ad1f4c0c5",
           "number": "C3.3-6",
-          "line": 2503,
-          "end_line": 2505,
+          "line": 2505,
+          "end_line": 2507,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m8e1a587b499f4b098635",
           "number": "C3.3-7",
-          "line": 2508,
-          "end_line": 2514,
+          "line": 2510,
+          "end_line": 2516,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m58b7125069cc7c61d132",
           "number": "C3.3-8",
-          "line": 2517,
-          "end_line": 2522,
+          "line": 2519,
+          "end_line": 2524,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-md16c02c7de0eb9b13246",
           "number": "C3.3-9",
-          "line": 2524,
-          "end_line": 2527,
+          "line": 2526,
+          "end_line": 2529,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m3eb40978c322532eab90",
           "number": "C3.3-10",
-          "line": 2533,
-          "end_line": 2535,
+          "line": 2535,
+          "end_line": 2537,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-mbd20e9ed4c038b0f5607",
           "number": "C3.3-11",
-          "line": 2537,
-          "end_line": 2540,
+          "line": 2539,
+          "end_line": 2542,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m5382baf4c85612ef8fed",
           "number": "C3.3-12",
-          "line": 2544,
-          "end_line": 2548,
+          "line": 2546,
+          "end_line": 2550,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m461932befaf9c5c3d840",
           "number": "C3.3-13",
-          "line": 2550,
-          "end_line": 2552,
+          "line": 2552,
+          "end_line": 2554,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-mb46185ed07428e8fb1ce",
           "number": "C3.3-14",
-          "line": 2554,
-          "end_line": 2556,
+          "line": 2556,
+          "end_line": 2558,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m2718e4661b0f6bcad152",
           "number": "C3.3-15",
-          "line": 2558,
-          "end_line": 2561,
+          "line": 2560,
+          "end_line": 2563,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m481d13b40a0d7f8c2402",
           "number": "C3.3-16",
-          "line": 2570,
-          "end_line": 2572,
+          "line": 2572,
+          "end_line": 2574,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-m5ee4e0bb16db4189ceaa",
           "number": "C3.3-17",
-          "line": 2576,
-          "end_line": 2580,
+          "line": 2578,
+          "end_line": 2582,
           "topic": "c:C3.3"
         },
         {
           "fragment": "eq-C3.3-me02181ccac85044bfb03",
           "number": "C3.3-18",
-          "line": 2586,
-          "end_line": 2591,
+          "line": 2588,
+          "end_line": 2593,
           "topic": "c:C3.3"
         }
       ]
     },
     "solution": {
       "title": "Solution",
-      "sha256": "12e67f68c2f2245446f7c567fe7895a9b4f9016c130546c2f6114203828d45ef",
+      "sha256": "363c99381d9fd2a5713770db56d4f46924ffe6afe9e9a44697b39a4db54fdce0",
       "source_path": "Solution.md",
       "topics": {},
       "equations": []
@@ -22672,11 +22704,11 @@
         "c:G034"
       ],
       "source": {
-        "sha256": "499c1ec6d05e180cdb768c71875dea883e0bb53d8499956d2fc91d58d4c5c28d",
+        "sha256": "501fb848a171415d170189fce9f3503f7df60dd70a4755fe184740b8938f764c",
         "paths": [
           "Solution.lean"
         ],
-        "line": 20
+        "line": 25
       }
     },
     "solution:PalomarChallenge.GaugeStatements.phase": {

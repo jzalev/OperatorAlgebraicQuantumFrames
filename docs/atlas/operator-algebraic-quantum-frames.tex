@@ -18,8 +18,8 @@
 \definecolor{Jade}{HTML}{2C6059}
 \definecolor{Quiet}{HTML}{49645F}
 \definecolor{Mist}{HTML}{B0C5BF}
-\newcommand{\atlasBuildDay}{2026-12-20}
-\newcommand{\atlasVersion}{32FF6C42}
+\newcommand{\atlasBuildDay}{2026-12-21}
+\newcommand{\atlasVersion}{CD124C50}
 \hypersetup{pdftitle={Operator-Algebraic Quantum Frames},pdfauthor={Jason Zalev},pdfsubject={Unifying particles and gravity with relational quantum frames from algebraic first principles},
  pdfkeywords={Built \atlasBuildDay, Version \atlasVersion},
  colorlinks=true,linkcolor=Jade,urlcolor=Jade,bookmarksdepth=4}
@@ -399,7 +399,7 @@ We prove that a single family of quantum frames can realize an action of the Sta
 
 We begin with a mathematical space having an infinite set of independent directions. These directions, which form its basis, have no preferred order. A forward step of a local frame corresponds to one quantum measurement. We prove that there are four distinct outcomes. Each extends the history to specify a new local frame. All four outcomes arise from a single operation that leaves the net action on the global system unchanged. The frames evolve by reversible unitary operations on the global system. From the internal perspective of each local frame, this constitutes a projective measurement. The history of a frame, together with its window operators, local bases and transport matrices, determines the positions and times it assigns to events, providing a link between quantum information and spacetime.
 
-The mathematics reveals how particles arise as local non-closure defects when outgoing directions are traversed in different orders. The number of possible histories grows by a factor of four with each step. Using induction, we construct operators that distinguish the reachable frame states and describe the transitions between them, forming a closed algebra. Curvature measures the difference between performing two local operations in opposite orders. We show that the nontrivial action of the defect and curvature operators is confined to the same four-dimensional boundary window, on which the unitary group U(4) acts. The algebra separates the defects into a finite set of orthogonal sectors, each corresponding to a distinct type of defect. A class of these defects exhibits the \(SU(3)\times SU(2) \times U(1)\) gauge symmetry of the Standard Model. In particular, on a marked complex \(3\times2\) block \(X\) of a defect operator, \(U(3)\) acts on the left and \(U(2)\) on the right by \(X\mapsto G_L X G_R^\dagger\). Only a common scalar phase acts trivially. The faithful group is \((U(3)\times U(2))/U(1)_{\mathrm{diag}}\cong (SU(3)\times SU(2)\times U(1))/\mathbb Z_6\). Defect transitions are covariant when the window operators and measurement records transform together. Event coordinates are obtained from observables relative to each local frame, mapping the frame onto 4-dimensional spacetime. The four one-step displacement vectors expressed in these coordinates determine the local metric tensor, which assigns a signed squared interval to each displacement. We calculate the real source matrix that plays the role of the energy–momentum tensor from the boundary defects and show that, for this family of frames, it is related to the curvature by a local field equation of the Einstein form at every represented event. The proof of the main theorem has been checked in Lean, a computer program for verifying mathematical proofs.
+The mathematics reveals how particle types arise as orthogonal sectors of local non-closure defects when outgoing directions are traversed in different orders. The number of possible histories grows by a factor of four with each step. Using induction, we construct operators that distinguish the reachable frame states and describe the transitions between them, forming a closed algebra. Curvature measures the difference between performing two local operations in opposite orders. We show that the nontrivial action of the defect and curvature operators is confined to the same four-dimensional boundary window, on which the unitary group U(4) acts. The algebra separates the defects into a finite set of orthogonal sectors, each corresponding to a distinct type of defect. A class of these defects exhibits the \(SU(3)\times SU(2) \times U(1)\) gauge symmetry of the Standard Model. In particular, on a marked complex \(3\times2\) block \(X\) of a defect operator, \(U(3)\) acts on the left and \(U(2)\) on the right by \(X\mapsto G_L X G_R^\dagger\). Only a common scalar phase acts trivially. The faithful group is \((U(3)\times U(2))/U(1)_{\mathrm{diag}}\cong (SU(3)\times SU(2)\times U(1))/\mathbb Z_6\). Defect transitions are covariant when the window operators and measurement records transform together. Event coordinates are obtained from observables relative to each local frame, mapping the frame onto 4-dimensional spacetime. The mapping from the exponentially growing configuration space of \(4^k\) possible histories to four-dimensional event space can be many-to-one, and we prove that the coordinate observables and quantum state uniquely determine how the contributions of distinct histories combine at each event mapped onto the continuous \(\mathbb R^4\) coordinates of the local frame. The four one-step displacement vectors expressed in these coordinates determine the local metric tensor, which assigns a signed squared interval to each displacement. We calculate the real source matrix that plays the role of the energy–momentum tensor from the boundary defects and show that, for this family of frames, it is related to the curvature by a local field equation of the Einstein form at every represented event. The proof of the main theorem has been checked in Lean, a computer program for verifying mathematical proofs.
 
 \par\endgroup\vfill
 \noindent\begin{minipage}{\linewidth}
@@ -633,7 +633,21 @@ Our \textbf{Pauli–Fourier construction} represents the four spacetime coordina
 \atlasDisplay{acfe68158b44755f62fd53e}{Intro.6-2}{x_{(j,\eta)|j}^{\alpha}=\sum_{s\in\Lambda^{\Delta k}}a_{s|j}^{\alpha}\widehat Q_{\Delta k}^{(s\cdot\eta)},\qquad a_{s|j}^{\alpha}=4^{-\Delta k}\sum_{\eta\in\Lambda^{\Delta k}}x_{(j,\eta)|j}^{\alpha}\widehat Q_{\Delta k}^{(s\cdot\eta)}.}
  Histories that give the same four values contribute to the same event. The elementary displacements expressed in those coordinates determine the metric used to measure spacetime intervals (S.III.3(vi)).
 
+The configuration space grows exponentially, with \(4^k\) possible histories after \(k\) measurements. For a local frame with history \(j\), let \(J_{\Delta k|j}\) denote the set of its \(4^{\Delta k}\) continuations \(\ell=(j,\eta)\) over the next \(\Delta k\) measurements. The map \(\ell\mapsto x_{\ell|j}\) from this set into the frame’s event space \(\mathbb R^4\) can be many-to-one. We prove that the four coordinate observables uniquely determine the projector that selects all histories contributing to a region \(M\subseteq\mathbb R^4\) (S.III.2(i)). Writing \(E_{\ell\ell}^{J}\) for the projection onto the basis vector labelled by \(\ell\), we obtain
+\atlasDisplay{a7a25da1d1a3b69d6a0e402}{Intro.6-3}{\boxed{
+\mathsf P_j^J(M)
+=
+\sum_{\substack{\ell\in J_{\Delta k|j}\\ x_{\ell|j}\in M}}
+E_{\ell\ell}^{J}.
+}}
+
+The quantum state assigns a weight to each continuation. Summing the weights selected by \(\mathsf P_j^J(M)\) gives the probability of the region \(M\). The resulting probability distribution on event space is the \textbf{pushforward} of the configuration probability under \(\ell\mapsto x_{\ell|j}\) (S.III.2(ii)).
+
+We prove that the \textbf{reduction of curvature to event space} is forced by this pushforward. For each curvature component expressed in frame \(j\), we multiply the value for each history by its weight and sum over the histories selected by the projector. At an event of positive weight, dividing this sum by the event weight gives the unique conditional value consistent with the curvature expectations over all regions (S.III.2(v–vi)). Applying the same weights to the Einstein tensor and to the source calculated independently from the defects carries the field equation to every region and to each event of positive weight (S.III.3(iii–iv)).
+
 We use \textbf{event projectors} to pass from the quantum state on the space of possible histories to a snapshot of spacetime. Each projector selects all the contributions to an event and preserves their mutual correlations. From the joint density operator of S.V.4 we obtain the geometry at events of positive weight and the expected number of particles of each type in any region (S.III.2, S.V.4(ii)).
+
+\textbf{From special to general relativity.} In the observer’s snapshot of spacetime, the squared interval expressed in the local displacement basis has the Minkowski form of special relativity (S.III.3(vi)(c–d)). With each measurement, the observer’s history grows by one outcome and the snapshot is recomputed in the new local frame. The transport used to express each successive displacement in a common frame depends on the preceding outcomes (S.V.6(i)(b–c), S.V.7(ii)). For each continuation, we calculate the local boundary curvature as the commutator of two branch actions (S.II.4(i)). We transport each curvature operator back along its continuation into the common basis of frame \(j\). After restriction to the local record algebra, the \textbf{marginal curvature} observable on configuration space retains a separate value for each of the \(4^{\Delta k}\) continuations of \(j\) (S.III.2(iii–iv)). The spectral pushforward then determines the \textbf{reduced curvature} at each event of positive weight in the observer’s event space \(\mathbb R^4\) (S.III.2(v–vi)). In the family we construct, observers with different measurement histories recover the same general relativistic relation between curvature and source. Einstein’s field equation holds in each observer’s own event coordinates (S.III.3(iii–iv)).
 
 We show that the orthogonal particle sectors propagate with the state. The unitary comparison through the shared root transports the sector projectors from one frame to another and preserves their mutual orthogonality (S.V.3(i)). We can therefore compare particle counts in successive snapshots and determine which combinations of counts are conserved even when interactions change individual particle types (S.V.5(iv), S.V.6(iii)(h)).
 
@@ -2020,7 +2034,7 @@ To identify the geometry of these event coordinates, we use the Pauli algebra al
 \det X(v)
 =(v^t)^2-(v^x)^2-(v^y)^2-(v^z)^2
 =v^{\mathsf T}\mathbf Mv.}
- Thus the Lorentzian signature is a consequence of the Pauli determinant. G025(a) and G026(a) identify the branch-generated event displacements and their transport with these Pauli components. Together, those two statements give the relativistic signed interval for the constructed event geometry, without a separate Minkowski-metric assumption.
+ Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029 we choose the unit Pauli coordinate vector \(e_\mu\) as the displacement for outcome \(\sigma_\mu\) in each local frame. This is the unique assignment that reproduces the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)].
 
 The forward temporal direction is determined by the relation between a local frame and its next realized frame. Both operators must first be expressed in the same space.
 
@@ -2372,6 +2386,8 @@ The same defects also supply the proposed energy–momentum operator. Its indepe
 
 Write \(T_\ell=(T_{\alpha\beta;\ell})_{\alpha,\beta}\) for the source coefficients in the intrinsic Pauli basis, before their conversion into the event coordinates of j [Notation N005 — intrinsic source coefficients].
 
+For the spatial pairs \(xy,xz,yz\), take the magnitudes of the \(tz,ty,tx\) entries of the defect samples \(X_{xy;tz}^{(\ell)},X_{xz;ty}^{(\ell)},X_{yz;tx}^{(\ell)}\), respectively [D052(a)]. These magnitudes give \(T_{zz;\ell},T_{yy;\ell},T_{xx;\ell}\) in that order. Their negative sum gives \(T_{tt;\ell}\). All off-diagonal entries vanish [S.III.3(iv)].
+
 \textbf{\hypertarget{a4252e3c65fb667f7a1a7b3}{[Definition D064(a)} — represented source operator.]} Define the source components in the event-coordinate basis by
 \atlasDisplay{a8fadd9f6ac4f7fd48c53fb}{C3.2-55}{T_{\ell|j}
 :=
@@ -2518,7 +2534,7 @@ p_j^L(\{x\})\,\overline T_{\alpha\beta|j}^{L}(x)
 
 \atlasLead{\textbf{[Construction obligation G028(d) — uniqueness of the curvature coefficients and source normalization.]}}
 
-The relative coefficients of the Ricci and scalar curvature terms can be determined by comparison with the independently constructed energy–momentum operator of G028(a).
+With the source rule of G028(a) fixed, comparison with the curvature determines the two coefficients \(a\) and \(\kappa\).
 
 For the family constructed in G029, the unique pair of real coefficients satisfying
 
@@ -2790,15 +2806,15 @@ The Solution develops an algebra of local frames. From this algebra we obtain th
 
 \end{enumerate}
 
-The section numbers and mathematical notation in these documents are retained throughout the solution. \hyperlink{a427c33f3ee6d49cbcc088f}{Challenge.md} states the resulting existence claim and distinguishes its starting assumptions, definitions and proof obligations.
+The section numbers and mathematical notation in these documents are retained throughout the solution. \hyperlink{aaa1fd261ce92ca04722619}{Challenge.md} states the resulting existence claim and distinguishes its starting assumptions, definitions and proof obligations.
 
 \atlasHeading{subsection}{a34f31fe662997884ab3278}{The formal proof}{The formal proof}
 
 Solution.lean proves \texttt{PalomarChallenge.GaugeStatements.palomar\_challenge}. It gives an infinite label set and proves the existence result for every such set. The support advances, defect sectors, trace identities, and geometric identity all use the same family. The projection theorem \texttt{PalomarChallenge.Part8Draft.central\_resolution\_unique} determines the finite set from which the active sectors are selected.
 
-Lean checks each proof against its formal statement. The comparison described in the README checks that the two selected theorems in the Solution have the statements specified in the Challenge.
+Lean checks each proof against its formal statement. The Palomar comparison checks four theorem statements and two supplied definitions. The third theorem shows that the active sector projections are mutually orthogonal and that their sum preserves every defect [C041(a)]. The fourth shows that whenever the tangent curvature on a face is nonzero, at least one retained sector detects the defect on that face [G026(d)]. The two definitions specify how to calculate the source coefficients and their normalization [G028(a)].
 
-Solution/Parts.lean imports supporting results from the original proofs and the extensions. These include results used in the exposition beyond the two theorems selected for comparison. Each Lean declaration specifies the assumptions under which it applies.
+Solution/Parts.lean imports supporting results from the original proofs and the extensions. These include results used in the exposition beyond the declarations selected for comparison. Each Lean declaration specifies the assumptions under which it applies.
 
 See the verification instructions to build the two modules separately and compare their statements.
 
@@ -4983,10 +4999,21 @@ Apply the same conditional reduction to \(R^{\alpha}{}_{\beta\gamma\delta;\ell|j
 
 \atlasMinor{aad73afc19e3e38cd9af331}{(iv) The operator identity and its forced pointwise pushforward}
 
-Construct from the same closed one-hop algebra a source observable
-\atlasDisplay{ad6d2d5ae9e4606039c5655}{SIII.3-29}{\mathsf T_{\alpha\beta|j}^{J;\Delta k}}
- that is defined independently of \(\overline G_{\alpha\beta|j}^{\Delta k}\). Derive the normalization \(\kappa\) from the operator construction and prove at the forward-record level
-\atlasDisplay{a18c8d34e605b2019209539}{SIII.3-30}{\boxed{
+For the spatial pairs \(\mu\nu=xy,xz,yz\), the remaining direction \(c\) is \(z,y,x\), respectively. In the intrinsic Pauli basis, apply the defect for each pair to the matrix unit \(E_{tc}^{\mathrm{win}}\) and take the magnitude of the \(tc\) entry of the result [D052(a)]. Writing this magnitude as \(d_{\mu\nu;\ell}\), we obtain the following source in the order \(t,x,y,z\) [G028(a)].
+\atlasDisplay{a6456e37e5b2f962b71aa25}{SIII.3-29}{\begin{gathered}
+d_{\mu\nu;\ell}:=\left|\bigl(X_{\mu\nu;tc}^{(\ell)}\bigr)_{tc}\right|,\\[3pt]
+T_\ell=\operatorname{diag}\!\left(
+-d_{xy;\ell}-d_{xz;\ell}-d_{yz;\ell},\,
+d_{yz;\ell},\,d_{xz;\ell},\,d_{xy;\ell}
+\right).
+\end{gathered}}
+
+To normalize the source, use the reference window at the root with \(u=(3+4i)/5\). It sends \(\sigma_x\) to \(u\sigma_y\) and \(\sigma_y\) to \(\sigma_x\), fixing \(\sigma_t\) and \(\sigma_z\). We divide the \(xy\) magnitude at the root by the positive square root of the \(tz\) sector weight for this window. Both equal \(\lvert u^4-1\rvert=48/25\), so \(\kappa=1\) [G028(a)].
+
+Apply D064(a) to express this source in the coordinates of frame \(j\) and form the observable
+\atlasDisplay{ad6d2d5ae9e4606039c5655}{SIII.3-30}{\mathsf T_{\alpha\beta|j}^{J;\Delta k}}
+ that is defined independently of \(\overline G_{\alpha\beta|j}^{\Delta k}\). With this normalization, prove at the forward-record level
+\atlasDisplay{a18c8d34e605b2019209539}{SIII.3-31}{\boxed{
 \mathsf G_{\alpha\beta|j}^{J;\Delta k}
 =
 \kappa
@@ -4995,7 +5022,7 @@ Construct from the same closed one-hop algebra a source observable
  The source is not defined by rearranging this equation. No cosmological term is inserted; a central identity term may be added only if the finite operator construction produces it and determines its coefficient.
 
 For every event region \(M\subseteq\mathbb R^4\), define
-\atlasDisplay{af1fdaafb800acd1172ca22}{SIII.3-31}{\begin{aligned}
+\atlasDisplay{af1fdaafb800acd1172ca22}{SIII.3-32}{\begin{aligned}
 \mathbb G_{\alpha\beta|j}^{\Delta k}(M)
 &:=
 \operatorname{Tr}
@@ -5014,14 +5041,14 @@ For every event region \(M\subseteq\mathbb R^4\), define
 \right].
 \end{aligned}}
  By linearity of the already forced pushforward, show
-\atlasDisplay{ad80f061cd269ceb00a92ad}{SIII.3-32}{\boxed{
+\atlasDisplay{ad80f061cd269ceb00a92ad}{SIII.3-33}{\boxed{
 \mathbb G_{\alpha\beta|j}^{\Delta k}(M)
 =
 \kappa
 \mathbb T_{\alpha\beta|j}^{\Delta k}(M)
 }}
  for every \(M\), and hence, at every positive-probability event,
-\atlasDisplay{ac424bd1b1f209f15c75302}{SIII.3-33}{\boxed{
+\atlasDisplay{ac424bd1b1f209f15c75302}{SIII.3-34}{\boxed{
 \overline G_{\alpha\beta|j}^{\Delta k}(x)
 =
 \kappa
@@ -5032,11 +5059,11 @@ For every event region \(M\subseteq\mathbb R^4\), define
 \atlasMinor{af831395d837494c05a92f6}{(v) Continuous discretization of the one-hop bases}
 
 A continuous discretization about \(x\) is a continuous basis field
-\atlasDisplay{a0ade0b5756aa5457223cd7}{SIII.3-34}{e^\alpha{}_{\mu|j}(y)}
+\atlasDisplay{a0ade0b5756aa5457223cd7}{SIII.3-35}{e^\alpha{}_{\mu|j}(y)}
  on a neighborhood of \(M_{1,x|j}^{\Delta k}\) that agrees with the exact one-hop bases at the event points and reproduces their six finite plaquette holonomies. It must preserve the rooted orientation: the endpoint remains the center, the prefix chain remains the historical tail, and the four successors remain the forward incidences. It introduces no new physical state, no additional averaging, and no limit \(\Delta k\to\infty\).
 
 For two one-hop regions with nonempty event-space overlap, use the shared-root frame transformation already derived in S.II as the transition between their rooted basis fields. Writing its induced action on the four Pauli basis lines as \(\mathcal T_{x\to y}\), show on every overlap that
-\atlasDisplay{ab8df07037b34582e3393f5}{SIII.3-35}{\boxed{
+\atlasDisplay{ab8df07037b34582e3393f5}{SIII.3-36}{\boxed{
 e_{|y}
 =
 \mathcal T_{x\to y}\!\cdot e_{|x},
@@ -5050,7 +5077,7 @@ e_{|y}
  Here \(\mathcal T_{x\to y}\!\cdot e_{|x}\) means the basis obtained by applying the already established shared-root transformation to each of the four Pauli basis directions; it is not a newly selected coordinate transformation. Prove that nondegeneracy of the one-hop basis, continuous interpolation inside each one-hop region, and these overlap identities give a compatible continuous four-dimensional atlas of rooted local gauges. This is the continuum structure required here.
 
 Let \(L^\alpha{}_{\beta}(x\to y)\) be the \(4\times4\) matrix of the induced shared-root action on the Pauli basis. Show that the reduced Einstein and source tensors use the same covariant rank-two transformation on an overlap:
-\atlasDisplay{a0c54552fe476b39597edbb}{SIII.3-36}{\boxed{
+\atlasDisplay{a0c54552fe476b39597edbb}{SIII.3-37}{\boxed{
 \begin{aligned}
 \overline G_{\alpha\beta|y}^{\Delta k}
 &=
@@ -5065,7 +5092,7 @@ Let \(L^\alpha{}_{\beta}(x\to y)\) be the \(4\times4\) matrix of the induced sha
 \end{aligned}
 }}
  Consequently,
-\atlasDisplay{a4d382709da50730a319166}{SIII.3-37}{\boxed{
+\atlasDisplay{a4d382709da50730a319166}{SIII.3-38}{\boxed{
 \overline G_{\alpha\beta|x}^{\Delta k}
 =
 \kappa\overline T_{\alpha\beta|x}^{\Delta k}
@@ -5081,7 +5108,7 @@ Let \(L^\alpha{}_{\beta}(x\to y)\) be the \(4\times4\) matrix of the induced sha
 The local path \(j\in\Lambda^k\) determines the rank-one local corner \(\mathcal C_k^{(j)}\). This subsection establishes how the closed refinement of its compatible ensemble determines the event observable, its Pauli–Fourier coefficients, and the metric relative to \(j\).
 
 Fix a finite represented horizon \(L\geq0\), with
-\atlasDisplay{a0addeb7cba50aee9dcd215}{SIII.3-38}{\Lambda=\{t,x,y,z\},
+\atlasDisplay{a0addeb7cba50aee9dcd215}{SIII.3-39}{\Lambda=\{t,x,y,z\},
 \qquad
 J_{L|j}=\{(j,\eta):\eta\in\Lambda^L\}.}
  The weights \(p_{\ell|j}\) are the restrictions of the closed forward-step state to the record projections, as in S.III.1. The temporal directions are fixed by the Bures polar comparisons of S.III.3(i).
@@ -5089,25 +5116,28 @@ J_{L|j}=\{(j,\eta):\eta\in\Lambda^L\}.}
 \atlasLead{\textbf{\hypertarget{a81f730cca2529374cd917f}{(a) The event observable obtained from the closed refinement}}}
 
 For a continuation
-\atlasDisplay{a2ccfc964f3afaf32f79fa2}{SIII.3-39}{\eta=(\eta_1,\ldots,\eta_L)\in\Lambda^L,}
+\atlasDisplay{a2ccfc964f3afaf32f79fa2}{SIII.3-40}{\eta=(\eta_1,\ldots,\eta_L)\in\Lambda^L,}
  write its successive prefixes as
-\atlasDisplay{ae90f6c418b5ea6bc4db24d}{SIII.3-40}{\ell_0=j,
+\atlasDisplay{ae90f6c418b5ea6bc4db24d}{SIII.3-41}{\ell_0=j,
 \qquad
 \ell_n=(j,\eta_1,\ldots,\eta_n)
 \quad(1\leq n\leq L).}
 
 From the stationary frame recursion and the shared-root comparisons \(\mathcal T_{\ell_n\to j}\) of S.III.2(iii), derive the real event-basis matrices \(L(\ell_n\to j)\) of S.III.3(ii). Show that
-\atlasDisplay{a9346d55ccdc426c3a6757f}{SIII.3-41}{\boxed{
+\atlasDisplay{a9346d55ccdc426c3a6757f}{SIII.3-42}{\boxed{
 L(j\to j)=I_4,
 \qquad
 L(\ell_n\to j)\in GL_4(\mathbb R).
 }}
- Their construction must use the frame comparisons and the ordered Bures–Pauli bases. Their identification with event-coordinate differences is the equality to be established below.
+ Use the ordered Bures–Pauli bases of S.III.3(ii) for the frame comparisons. To see what fixes the unit displacement in each frame, let \(F_{\mu|j}\) be the measurement effect of C028 for outcome \(\sigma_\mu\). We require the one-step coordinates to reproduce these effects for every \(\alpha\in\Lambda\) [S.III.3(ii)].
+\atlasDisplay{aaabb576383c8aa75efff66}{SIII.3-43}{\sum_{\mu\in\Lambda}x^\alpha_{(j,\mu)|j}F_{\mu|j}=F_{\alpha|j}.}
+ By the orthogonality of the effects, multiplication by \(F_{\nu|j}\) gives \(x^\alpha_{(j,\nu)|j}F_{\nu|j}=\delta_{\alpha\nu}F_{\nu|j}\). Since each projection is nonzero, the unique solution is \(x_{(j,\nu)|j}=e_\nu\), the corresponding unit Pauli coordinate vector. For a continuation \(\eta=(\mu,\xi)\) and \(j'=(j,\mu)\), the update of G025(a) then gives
+\atlasDisplay{abbeb4e447fe9315afe19c1}{SIII.3-44}{x_{(j,\eta)|j}=e_\mu+\Lambda_{\mu|j}^{-1}x_{(j',\xi)|j'}.}
 
 The origin of the event coordinates relative to \(j\) is
-\atlasDisplay{a5f761131c031bbd91d3cbc}{SIII.3-42}{x_{j|j}=0.}
- Show that the event observable of S.III.1 is obtained from those same comparisons by
-\atlasDisplay{ae4a378b904c5a79680e120}{SIII.3-43}{\boxed{
+\atlasDisplay{a5f761131c031bbd91d3cbc}{SIII.3-45}{x_{j|j}=0.}
+ Iterating this update expresses each displacement in frame \(j\). Show that their sum gives the event observable of S.III.1 in the form
+\atlasDisplay{ae4a378b904c5a79680e120}{SIII.3-46}{\boxed{
 A_{k+L}^{(j|\alpha)}
 =
 \sum_{\eta\in\Lambda^L}
@@ -5121,7 +5151,7 @@ E^J_{(j,\eta),(j,\eta)},
  At \(L=0\), the inner sum is zero.
 
 In particular, prove that its joint spectral coordinates satisfy
-\atlasDisplay{a204bf427710ad1f25d190f}{SIII.3-44}{\boxed{
+\atlasDisplay{a204bf427710ad1f25d190f}{SIII.3-47}{\boxed{
 x^\alpha_{(j,\eta)|j}
 =
 \sum_{n=0}^{L-1}
@@ -5132,7 +5162,7 @@ L^\alpha{}_{\eta_{n+1}}(\ell_n\to j).
 \atlasLead{\textbf{\hypertarget{a76e149cc27e07cd5508dfc}{(b) Pauli–Fourier reconstruction of those same coordinates}}}
 
 On the record space \(\ell^2(J_{L|j})\), define
-\atlasDisplay{a80fe9e786d1ab91d84ca9b}{SIII.3-45}{Z_s^{(j)}
+\atlasDisplay{a80fe9e786d1ab91d84ca9b}{SIII.3-48}{Z_s^{(j)}
 :=
 \sum_{\eta\in\Lambda^L}
 \widehat Q_L^{(s\cdot\eta)}
@@ -5141,7 +5171,7 @@ E^J_{(j,\eta),(j,\eta)},
  using the kernel of S.III.1. Write \(\operatorname{Tr}_J\) for the trace on this record space.
 
 Show that the coefficients of the derived event observable are
-\atlasDisplay{a2b9b48b5f58d9a515dcce4}{SIII.3-46}{\boxed{
+\atlasDisplay{a2b9b48b5f58d9a515dcce4}{SIII.3-49}{\boxed{
 \begin{aligned}
 a_{s|j}^{\alpha}
 &=
@@ -5158,7 +5188,7 @@ L^\alpha{}_{\eta_{n+1}}(\ell_n\to j)
 }}
 
 Using Pauli–Fourier orthogonality, prove
-\atlasDisplay{a164da1856f3d45199ba735}{SIII.3-47}{\boxed{
+\atlasDisplay{a164da1856f3d45199ba735}{SIII.3-50}{\boxed{
 A_{k+L}^{(j|\alpha)}
 =
 \sum_{s\in\Lambda^L}a_{s|j}^{\alpha}Z_s^{(j)},
@@ -5171,7 +5201,7 @@ a_{s|j}^{\alpha}\widehat Q_L^{(s\cdot\eta)}.
  Show that these coefficients are unique for the derived observable.
 
 Apply the same construction at horizons \(L\) and \(L+1\). For every \(\ell=(j,\eta)\in J_{L|j}\) and \(\nu\in\Lambda\), prove
-\atlasDisplay{ad1f7351598beaedf7fb0dc}{SIII.3-48}{\boxed{
+\atlasDisplay{ad1f7351598beaedf7fb0dc}{SIII.3-51}{\boxed{
 \begin{aligned}
 D_\nu x^\alpha_{\ell|j}
 &=
@@ -5181,7 +5211,7 @@ L^\alpha{}_\nu(\ell\to j).
 \end{aligned}
 }}
  Consequently, the basis constructed from the Pauli–Fourier coordinates is the basis induced by the stationary frame comparison:
-\atlasDisplay{a6c8dabf3b96700deccab1a}{SIII.3-49}{\boxed{
+\atlasDisplay{a6c8dabf3b96700deccab1a}{SIII.3-52}{\boxed{
 e_{\ell|j}=L(\ell\to j),
 \qquad
 \det e_{\ell|j}\ne0.
@@ -5190,19 +5220,19 @@ e_{\ell|j}=L(\ell\to j),
 \atlasLead{\textbf{\hypertarget{a662475cc709da3efbc537b}{(c) The metric fixed by the derived displacement basis}}}
 
 The Pauli determinant of S.III.3(ii) gives the quadratic form
-\atlasDisplay{ad152030d059c66fc9727a1}{SIII.3-50}{\mathfrak m=\operatorname{diag}(1,-1,-1,-1).}
+\atlasDisplay{ad152030d059c66fc9727a1}{SIII.3-53}{\mathfrak m=\operatorname{diag}(1,-1,-1,-1).}
  Show that the derived event basis determines a unique real symmetric metric satisfying
-\atlasDisplay{a42af3aed19f504a5a0a0c6}{SIII.3-51}{e_{\ell|j}^{\mathsf T}g_{\ell|j}e_{\ell|j}
+\atlasDisplay{a42af3aed19f504a5a0a0c6}{SIII.3-54}{e_{\ell|j}^{\mathsf T}g_{\ell|j}e_{\ell|j}
 =\mathfrak m.}
  Its value is
-\atlasDisplay{a58948a75e8061a9f753ab1}{SIII.3-52}{\boxed{
+\atlasDisplay{a58948a75e8061a9f753ab1}{SIII.3-55}{\boxed{
 g_{\ell|j}
 =
 e_{\ell|j}^{-\mathsf T}\mathfrak m\,e_{\ell|j}^{-1}.
 }}
 
 For every event-coordinate displacement \(v\in\mathbb R^4\), prove the interval identity
-\atlasDisplay{a1d5d78d1f40c978f1cd9ba}{SIII.3-53}{\boxed{
+\atlasDisplay{a1d5d78d1f40c978f1cd9ba}{SIII.3-56}{\boxed{
 v^{\mathsf T}g_{\ell|j}v
 =
 \det\left(
@@ -5215,12 +5245,12 @@ v^{\mathsf T}g_{\ell|j}v
 \atlasLead{\textbf{\hypertarget{a598907bf8332cbd3aa32c7}{(d) The reduced metric and its dependence on \(j\)}}}
 
 Represent each metric component on the same forward-record algebra by
-\atlasDisplay{a5184caf3c22db00b81a168}{SIII.3-54}{\mathsf g_{\alpha\beta|j}^{J;L}
+\atlasDisplay{a5184caf3c22db00b81a168}{SIII.3-57}{\mathsf g_{\alpha\beta|j}^{J;L}
 :=
 \sum_{\ell\in J_{L|j}}
 g_{\alpha\beta;\ell|j}E_{\ell\ell}^{J}.}
  For every event \(x\) of positive weight, show that its conditional value is
-\atlasDisplay{ac0217285003c93c0b4d5a6}{SIII.3-55}{\boxed{
+\atlasDisplay{ac0217285003c93c0b4d5a6}{SIII.3-58}{\boxed{
 \overline g_{\alpha\beta|j}^{L}(x)
 =
 \frac{
@@ -5244,7 +5274,7 @@ p_{\ell|j}g_{\alpha\beta;\ell|j}
 }}
 
 Prove from the derived event-fiber compatibility that this reduced matrix is Lorentzian. In precise terms, show that
-\atlasDisplay{aab24f77cd3635afa652f6e}{SIII.3-56}{\boxed{
+\atlasDisplay{aab24f77cd3635afa652f6e}{SIII.3-59}{\boxed{
 \exists B\in GL_4(\mathbb R),
 \qquad
 \overline g_{|j}^{L}(x)=B^{\mathsf T}\mathfrak m B.
@@ -5252,7 +5282,7 @@ Prove from the derived event-fiber compatibility that this reduced matrix is Lor
  This property must be established for the conditional metric itself.
 
 Finally, prove independence from the coordinate representatives used for the full compatible ensemble. If two representations have the same definite local path \(j\), represent the same complete compatible ensemble, and are expressed in the same ordered local event basis, denote their results by primes and show
-\atlasDisplay{a4243f6f18c05f0b725f8e9}{SIII.3-57}{\boxed{
+\atlasDisplay{a4243f6f18c05f0b725f8e9}{SIII.3-60}{\boxed{
 A_{k+L}^{\prime\,(j|\alpha)}
 =
 A_{k+L}^{(j|\alpha)},
@@ -5264,11 +5294,11 @@ A_{k+L}^{(j|\alpha)},
  The weights in this comparison must be derived from the corresponding representations of the same closed ensemble through S.III.1.
 
 For the selected advance
-\atlasDisplay{afd78a19366772d5c1e6955}{SIII.3-58}{j'=(j,\mu)\in\Lambda^{k+1},}
+\atlasDisplay{afd78a19366772d5c1e6955}{SIII.3-61}{j'=(j,\mu)\in\Lambda^{k+1},}
  apply this construction to the incoming and receiving representations of S.V.4(iii), at the common total grade
-\atlasDisplay{ad85783eadf8c9410d4e628}{SIII.3-59}{k+L=(k+1)+(L-1).}
+\atlasDisplay{ad85783eadf8c9410d4e628}{SIII.3-62}{k+L=(k+1)+(L-1).}
  The resulting metric fields are
-\atlasDisplay{a6b33a645d5eb8905a0964f}{SIII.3-60}{\boxed{
+\atlasDisplay{a6b33a645d5eb8905a0964f}{SIII.3-63}{\boxed{
 \overline g_{|j}^{L}(x),
 \qquad
 \overline g_{|j'}^{L-1}(x),
@@ -5282,7 +5312,7 @@ The discrete ray \((C_{k,r}^{(j)})_{r=0}^{k}\) and its orthogonal history projec
 \atlasLead{\textbf{\hypertarget{a8eaf06c6fdf22fbb27cdfe}{(a) The interpolation uses the already derived history subspace.}}}
 
 For \(j=(j_1,\ldots,j_k)\in\Lambda^k\), the projectors \(C_{k,r}^{(j)}\) and \(\pi_{k,k}^{(j)}\), and the cumulative maps \(\mathcal U_{k,0\to r}^{(j)}\), are those of S.II.1(ii–iii). Define
-\atlasDisplay{a0c260e487b9058c08c8e95}{SIII.3-61}{\boxed{
+\atlasDisplay{a0c260e487b9058c08c8e95}{SIII.3-64}{\boxed{
 \begin{aligned}
 \mathcal S_{\mathrm{ray},k}^{(j)}:={}&
 \sum_{r=0}^{k-1}U_r^{(j_1,\ldots,j_{r+1})}\circ C_{k,r}^{(j)}\\
@@ -5293,7 +5323,7 @@ For \(j=(j_1,\ldots,j_k)\in\Lambda^k\), the projectors \(C_{k,r}^{(j)}\) and \(\
  Each term advances one of the existing orthogonal history directions. The second term completes the finite cycle, and the last term is the identity on the orthogonal complement.
 
 Show that this is a unitary superoperator on \(B(\mathcal H_k)\), and that
-\atlasDisplay{aa1ed253701b1fe0b2a26e1}{SIII.3-62}{\boxed{
+\atlasDisplay{aa1ed253701b1fe0b2a26e1}{SIII.3-65}{\boxed{
 \overline{\left(\mathcal S_{\mathrm{ray},k}^{(j)}\right)^r}[C_{k,0}^{(j)}]
 =\overline{\mathcal U}_{k,0\to r}^{(j)}[C_{k,0}^{(j)}]
 =C_{k,r}^{(j)},
@@ -5302,9 +5332,9 @@ Show that this is a unitary superoperator on \(B(\mathcal H_k)\), and that
  The proof uses the orthogonal initial and final supports of the displayed summands and the corner-transport identities of S.II.1(ii).
 
 Let \(\mathsf H_{\mathrm{ray},k}^{(j)}\) be the Hermitian generator obtained by the spectral construction of S.II.1(iv)(c). Define
-\atlasDisplay{a32792f43c1fd09d8aea1fa}{SIII.3-63}{C_k^{(j)}(t):=\overline{e^{-it\mathsf H_{\mathrm{ray},k}^{(j)}}}[C_{k,0}^{(j)}].}
+\atlasDisplay{a32792f43c1fd09d8aea1fa}{SIII.3-66}{C_k^{(j)}(t):=\overline{e^{-it\mathsf H_{\mathrm{ray},k}^{(j)}}}[C_{k,0}^{(j)}].}
  Show that
-\atlasDisplay{a06eef5419272bd5497a3f5}{SIII.3-64}{\boxed{C_k^{(j)}(r)=C_{k,r}^{(j)},\qquad 0\leq r\leq k.}}
+\atlasDisplay{a06eef5419272bd5497a3f5}{SIII.3-67}{\boxed{C_k^{(j)}(r)=C_{k,r}^{(j)},\qquad 0\leq r\leq k.}}
  This is a continuous interpolation through the ordered discrete ray. The equality concerns those ray corners; the actual complete forward maps remain the ordered maps of S.II.1(iii).
 
 \atlasLead{\textbf{\hypertarget{a559c899a17df20aca682e9}{(b) The actual forward step fixes the Bures direction used for the curvature.}}}
@@ -5312,7 +5342,7 @@ Let \(\mathsf H_{\mathrm{ray},k}^{(j)}\) be the Hermitian generator obtained by 
 The temporal direction at a realized hop is obtained from its actual predecessor and child, rather than from the orthogonal history increments used in a).
 
 For \(j\in\Lambda^k\), \((j,\mu)\in\Lambda^{k+1}\), and \(W\in U(2)\), the common-grade predecessor corner \(\mathcal C_{k\uparrow}^{(j;W)}\) and selected child corner \(\mathcal C_{k+1}^{(j,\mu;W)}\) are defined in S.III.3(i). Their ordered polar comparison is
-\atlasDisplay{a5ccfae03424de88e97c4e0}{SIII.3-65}{\boxed{
+\atlasDisplay{a5ccfae03424de88e97c4e0}{SIII.3-68}{\boxed{
 T_t^{(j,\mu;W)}
 =\operatorname{Pol}\!\left(
 \sqrt{\mathcal C_{k+1}^{(j,\mu;W)}}
@@ -5320,7 +5350,7 @@ T_t^{(j,\mu;W)}
 \right).
 }}
  Using the positive overlap proved there, show that its initial and final supports are
-\atlasDisplay{ab4d3eedd5df80d07feb715}{SIII.3-66}{\boxed{
+\atlasDisplay{ab4d3eedd5df80d07feb715}{SIII.3-69}{\boxed{
 \begin{aligned}
 \left(T_t^{(j,\mu;W)}\right)^\dagger T_t^{(j,\mu;W)}
 &=\operatorname{supp}\mathcal C_{k\uparrow}^{(j;W)},\\
@@ -5331,7 +5361,7 @@ T_t^{(j,\mu;W)}\left(T_t^{(j,\mu;W)}\right)^\dagger
  As established in S.III.3(i), the final support becomes \(\Pi_t\) in the child's own ordered Pauli basis.
 
 The boundary curvature of S.II.4(i),
-\atlasDisplay{aa168e08aac33b41d980f83}{SIII.3-67}{\boxed{
+\atlasDisplay{aa168e08aac33b41d980f83}{SIII.3-70}{\boxed{
 \overline{\mathfrak R}_{\Pi}^{(j)\mu\nu}
 =\overline U_\Pi^\mu\circ\overline U_\Pi^\nu
 -\overline U_\Pi^\nu\circ\overline U_\Pi^\mu,
@@ -15779,4 +15809,4 @@ The formal challenge uses the history operators in \texttt{\small Solution.\allo
 
 \end{itemize}
 \end{document}
-% PDF SHA-256: 99175f27c65747cbf72a0d5fdcaaac5c2255d1bf83d945ed1b06ab00e32bff97
+% PDF SHA-256: 904513bc3d371a33c3cb99a7b4a0b23b86d14ee593e6a82114901b1b63affdde
