@@ -23,12 +23,12 @@ use the same family. The projection theorem
 `PalomarChallenge.Part8Draft.central_resolution_unique` determines the
 finite set from which the active sectors are selected.
 
-Lean checks each proof against its formal statement. The comparison described in the README checks that the two selected theorems in the Solution have the statements specified in the Challenge.
+Lean checks each proof against its formal statement. The [Palomar comparison](comparator.json) checks four theorem statements and two supplied definitions. The third theorem shows that the active sector projections are mutually orthogonal and that their sum preserves every defect [C041(a)]. The fourth shows that whenever the tangent curvature on a face is nonzero, at least one retained sector detects the defect on that face [G026(d)]. The two definitions specify how to calculate the source coefficients and their normalization [G028(a)].
 
 [Solution/Parts.lean](Solution/Parts.lean) imports supporting results from
 [the original proofs](Solution/Original/) and
 [the extensions](SolutionExtensions/). These include results used in the
-exposition beyond the two theorems selected for comparison. Each Lean
+exposition beyond the declarations selected for comparison. Each Lean
 declaration specifies the assumptions under which it applies.
 
 See [the verification instructions](README.md#check-the-lean-proof) to
