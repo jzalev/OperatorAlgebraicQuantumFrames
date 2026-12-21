@@ -1,12 +1,17 @@
 module
 public import Solution.WindowSymmetry
+public import Solution.EventDetermination
 @[expose] public section
 
 /-!
 A prescribed scalar curvature fixes the parameter of the parent window.
 The same parent determines its four child actions at every history.
 The intrinsic source entry distinguishes different values of the parameter.
-A nonzero source entry alone gives no lower bound on a regional particle count.
+The same family realizes the unit Pauli readings, transport and conditional
+event equation of S.III. For the prescribed D033 input, the joint carrier
+operator vanishes for m ≥ 1. Every regional count is zero, including at
+m = 0 where the number operator is the empty sum. The nonzero source
+entry and these counts are evaluated on the same windows.
 -/
 
 namespace PalomarChallenge.GaugeStatements
@@ -22,6 +27,9 @@ theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infin
       (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
       RealizesStartingRules I S r V g ∧ CanonicalDefectDecomposition V ∧ Matched.AllRecordUnitaries I S ∧
       (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧
+      DeterminesEvents V g ∧
+      (∀ h ell k j L m, 0 < m → jointState V h ell k j L m = 0) ∧
+      (∀ h ell (c : TypeAt V h ell) k j L m x M, regionalValue V h ell c k j L m x M = 0) ∧
       ∀ s : Fin 4, s ≠ 0 → ∃ M : Matched.MarkedComparison V s, Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M := by
   refine ⟨⟨ℕ, inferInstance⟩, ?_⟩
   intro I hI
@@ -32,7 +40,9 @@ theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infin
     phase_challenge (atLevel c) I
   subst V
   subst g
-  refine ⟨S, r, parent (atLevel c), geometry (atLevel c), invariant c, ?_, hr, hdec, ha, hd, hfaith, hm⟩
+  refine ⟨S, r, parent (atLevel c), geometry (atLevel c), invariant c, ?_, hr, hdec, ha, hd, hfaith,
+    determination_for_arc (atLevel c) hr.2.2.2.2.2.2.1,
+    EmptyCompression.joint_zero (atLevel c), EmptyCompression.regional_zero_all (atLevel c), hm⟩
   intro k j
   unfold intrinsicSource sourceCoefficients
   rw [ArcFamily.source_value]
