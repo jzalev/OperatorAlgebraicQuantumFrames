@@ -1665,7 +1665,7 @@ X(v)^\dagger=X(v),\qquad
 =(v^t)^2-(v^x)^2-(v^y)^2-(v^z)^2
 =v^{\mathsf T}\mathbf Mv.
 $$
-Thus the Lorentzian signature is a consequence of the Pauli determinant. G025(a) and G026(a) identify the branch-generated event displacements and their transport with these Pauli components. Together, those two statements give the relativistic signed interval for the constructed event geometry, without a separate Minkowski-metric assumption.
+Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029 we choose the unit Pauli coordinate vector $e_\mu$ as the displacement for outcome $\sigma_\mu$ in each local frame. This is the unique assignment that reproduces the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)].
 
 The forward temporal direction is determined by the relation between a local frame and its next realized frame. Both operators must first be expressed in the same space.
 

@@ -1186,13 +1186,20 @@ L(j\to j)=I_4,
 L(\ell_n\to j)\in GL_4(\mathbb R).
 }
 \]
-Their construction must use the frame comparisons and the ordered Bures–Pauli bases. Their identification with event-coordinate differences is the equality to be established below.
+Use the ordered Bures–Pauli bases of S.III.3(ii) for the frame comparisons. To see what fixes the unit displacement in each frame, let \(F_{\mu|j}\) be the measurement effect of C028 for outcome \(\sigma_\mu\). We require the one-step coordinates to reproduce these effects for every \(\alpha\in\Lambda\) [S.III.3(ii)].
+\[
+\sum_{\mu\in\Lambda}x^\alpha_{(j,\mu)|j}F_{\mu|j}=F_{\alpha|j}.
+\]
+By the orthogonality of the effects, multiplication by \(F_{\nu|j}\) gives \(x^\alpha_{(j,\nu)|j}F_{\nu|j}=\delta_{\alpha\nu}F_{\nu|j}\). Since each projection is nonzero, the unique solution is \(x_{(j,\nu)|j}=e_\nu\), the corresponding unit Pauli coordinate vector. For a continuation \(\eta=(\mu,\xi)\) and \(j'=(j,\mu)\), the update of G025(a) then gives
+\[
+x_{(j,\eta)|j}=e_\mu+\Lambda_{\mu|j}^{-1}x_{(j',\xi)|j'}.
+\]
 
 The origin of the event coordinates relative to \(j\) is
 \[
 x_{j|j}=0.
 \]
-Show that the event observable of S.III.1 is obtained from those same comparisons by
+Iterating this update expresses each displacement in frame \(j\). Show that their sum gives the event observable of S.III.1 in the form
 \[
 \boxed{
 A_{k+L}^{(j|\alpha)}
