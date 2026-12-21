@@ -1040,11 +1040,24 @@ and show that the final line agrees with the conditional value of \(\mathsf G_{\
 
 #### (iv) The operator identity and its forced pointwise pushforward
 
-Construct from the same closed one-hop algebra a source observable
+For the spatial pairs \(\mu\nu=xy,xz,yz\), the remaining direction \(c\) is \(z,y,x\), respectively. In the intrinsic Pauli basis, apply the defect for each pair to the matrix unit \(E_{tc}^{\mathrm{win}}\) and take the magnitude of the \(tc\) entry of the result [D052(a)]. Writing this magnitude as \(d_{\mu\nu;\ell}\), we obtain the following source in the order \(t,x,y,z\) [G028(a)].
+\[
+\begin{gathered}
+d_{\mu\nu;\ell}:=\left|\bigl(X_{\mu\nu;tc}^{(\ell)}\bigr)_{tc}\right|,\\[3pt]
+T_\ell=\operatorname{diag}\!\left(
+-d_{xy;\ell}-d_{xz;\ell}-d_{yz;\ell},\,
+d_{yz;\ell},\,d_{xz;\ell},\,d_{xy;\ell}
+\right).
+\end{gathered}
+\]
+
+To normalize the source, use the reference window at the root with \(u=(3+4i)/5\). It sends \(\sigma_x\) to \(u\sigma_y\) and \(\sigma_y\) to \(\sigma_x\), fixing \(\sigma_t\) and \(\sigma_z\). We divide the \(xy\) magnitude at the root by the positive square root of the \(tz\) sector weight for this window. Both equal \(\lvert u^4-1\rvert=48/25\), so \(\kappa=1\) [G028(a)].
+
+Apply D064(a) to express this source in the coordinates of frame \(j\) and form the observable
 \[
 \mathsf T_{\alpha\beta|j}^{J;\Delta k}
 \]
-that is defined independently of \(\overline G_{\alpha\beta|j}^{\Delta k}\). Derive the normalization \(\kappa\) from the operator construction and prove at the forward-record level
+that is defined independently of \(\overline G_{\alpha\beta|j}^{\Delta k}\). With this normalization, prove at the forward-record level
 \[
 \boxed{
 \mathsf G_{\alpha\beta|j}^{J;\Delta k}

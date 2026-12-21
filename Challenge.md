@@ -2109,6 +2109,8 @@ and a derived normalization $\kappa\ne0$. These source coefficients are construc
 
 Write $T_\ell=(T_{\alpha\beta;\ell})_{\alpha,\beta}$ for the source coefficients in the intrinsic Pauli basis, before their conversion into the event coordinates of j [Notation N005 — intrinsic source coefficients].
 
+For the spatial pairs $xy,xz,yz$, take the magnitudes of the $tz,ty,tx$ entries of the defect samples $X_{xy;tz}^{(\ell)},X_{xz;ty}^{(\ell)},X_{yz;tx}^{(\ell)}$, respectively [D052(a)]. These magnitudes give $T_{zz;\ell},T_{yy;\ell},T_{xx;\ell}$ in that order. Their negative sum gives $T_{tt;\ell}$. All off-diagonal entries vanish [S.III.3(iv)].
+
 **[Definition D064(a) — represented source operator.]** Define the source components in the event-coordinate basis by
 $$
 T_{\ell|j}
@@ -2293,7 +2295,7 @@ The second identity holds for every event region \(M\subseteq\mathbb R^4\); the 
 
 **[Construction obligation G028(d) — uniqueness of the curvature coefficients and source normalization.]**
 
-The relative coefficients of the Ricci and scalar curvature terms can be determined by comparison with the independently constructed energy–momentum operator of G028(a).
+With the source rule of G028(a) fixed, comparison with the curvature determines the two coefficients $a$ and $\kappa$.
 
 For the family constructed in G029, the unique pair of real coefficients satisfying
 
