@@ -965,9 +965,9 @@ representatives, read the ordered tangent axes from the parent matrix entry (y,x
 def EventReading (V : ParentDirections) (g : EventRepresentation) : Prop :=
   (∀ k j i, (∑ μ, (g.events k j 1 ((),μ) i : ℂ) • measurementEffect (V k j) μ) = measurementEffect (V k j) i) ∧
   ∀ k j v, let P := fun i l => ((windowLeft i)ᴴ * pauliLine i)ᴴ * ((windowLeft l)ᴴ * pauliLine l)
-           let z := Matrix.trace (P 1 2 * V k j)
-           let B := ![pauliLine 0, P 0 3 + P 3 0, (-Complex.I) • P 0 3 + Complex.I • P 3 0,
-             (-1/(z.im : ℂ)) • pauliLine 0 + ((z.re : ℂ)/z.im) • pauliLine 3]
+           let z := Matrix.trace (P ⟨1,by decide⟩ ⟨2,by decide⟩ * V k j)
+           let B := ![pauliLine ⟨0,by decide⟩, P ⟨0,by decide⟩ ⟨3,by decide⟩ + P ⟨3,by decide⟩ ⟨0,by decide⟩, (-Complex.I) • P ⟨0,by decide⟩ ⟨3,by decide⟩ + Complex.I • P ⟨3,by decide⟩ ⟨0,by decide⟩,
+             (-1/(z.im : ℂ)) • pauliLine ⟨0,by decide⟩ + ((z.re : ℂ)/z.im) • pauliLine ⟨3,by decide⟩]
            g.tangent k j v = ∑ i, (v i : ℂ) • B i
 /-- G025–G029. The same coherent columns determine the labelled intervals under EventReading.
 The event map identifies distinct labels. Its pushforward uses the given state, including at zero weight. -/
@@ -977,14 +977,14 @@ def DeterminesEvents (V : ParentDirections) (g : EventRepresentation) : Prop :=
   (∀ k j n μ (η : Word n), g.events k j (n+1) (firstWord n μ η) = Pi.single μ 1 + (g.transport k j μ)⁻¹ *ᵥ g.events (k+1) (j,μ) n η) ∧
   (∀ W h, UnitaryDirections W → (∀ k j, closedColumn (W k j) = closedColumn (V k j)) → RealizesGeometry W h → EventReading W h →
     W = V ∧ h = g ∧ geometricIntervalComponents h = geometricIntervalComponents g) ∧
-  (g.events 0 () 2 (((),0),3) = g.events 0 () 2 (((),3),0)) ∧
+  (g.events 0 () 2 (((),⟨0,by decide⟩),⟨3,by decide⟩) = g.events 0 () 2 (((),⟨3,by decide⟩),⟨0,by decide⟩)) ∧
   ∀ k j L m (ρ : Operator (Word L × Copies SourceIndex m)),
     let x := g.events k j L
     (∀ M, eventProjection L x M = ∑ η : Word L, if x η ∈ M then E η η else 0) ∧
     (∀ o M, eventNumerator L m ρ x o M = eventPushforward L x (fun η => Matrix.trace (ρ * Part9Draft.recordLift L m (E η η)) * o η) M) ∧
     ∀ p, ρ.PosSemidef → 0 < (eventWeight L m ρ x {p}).re →
       (∀ o, ∃! z : ℂ, eventWeight L m ρ x {p} * z = eventNumerator L m ρ x o {p}) ∧
-      ∀ α β, reducedRicci g k j L m ρ p α β - reducedScalar g k j L m ρ p / 2 * reducedMetric g k j L m ρ p α β =
+      ∀ α β, reducedRicci g k j L m ρ p α β - reducedScalar g k j L m ρ p / ((2 : ℕ) : ℝ) * reducedMetric g k j L m ρ p α β =
         ((sourceNormalization : ℂ) * snapshotValue L m ρ x (fun η => (leafSource V g k j L η α β : ℂ)) p).re
 /-- MD C045; G029; G030; G031; G033; G034. For each scalar curvature R in (0,4], a single family of parent windows realizes the geometry and marked symmetry with intrinsic source entry tt equal to -R/2. -/
 theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infinite I], ¬ FiniteDimensional ℂ (positionHilbert I) ∧
