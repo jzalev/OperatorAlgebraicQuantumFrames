@@ -900,7 +900,7 @@ e^\alpha{}_{\mu;\ell|j}
 D_\mu x_{\ell|j}^{\alpha}.
 \]
 
-The construction used to establish G029 makes two further identifications. First, the coordinate observables for a single measurement reproduce the four measurement effects of C028. Their orthogonality then fixes the local basis matrix to the identity. Second, the ordered spatial directions of the embedding \(\iota_j^{\mathrm{ev}}\) are obtained from the coherent recording operators in the fixed Pauli basis. Together these identifications determine the event coordinates and hence the squared intervals for every continuation of the local history. The existence statement of G029 alone does not imply this uniqueness. ([FrameReadings.lean](../../Solution/FrameReadings.lean#L412))
+Two steps determine the event coordinates in the construction of G029. First, the Pauli components of the child operators [D032] give the columns of the local basis matrix. This matrix is the identity by orthogonality [C026]. Second, the ordered spatial directions of the embedding \(\iota_j^{\mathrm{ev}}\) are obtained from the coherent recording operators in the fixed Pauli basis. With these axes fixed, the same coherent recording columns give the same signed squared intervals for every continuation of the local history [G025(a), G026(a)]. The existence statement of G029 alone does not imply this uniqueness. ([FrameReadings.lean](../../Solution/FrameReadings.lean#L412))
 
 The Bures polar step of S.III.3(i) fixes the temporal direction at each occurrence \(\ell\). In its own ordered Pauli basis this is the temporal column \(\delta^\beta_t\). Write \(L^\alpha{}_\beta(\ell\to j)\) for the matrix of the event-basis transformation induced by the shared-root alignment \(\mathcal T_{\ell\to j}\) of S.III.2(iii), with input components in the basis at \(\ell\) and output components in the \(j\)-conditioned event basis, as in S.IV.3(vii). Prove the component identities
 \[
@@ -1199,11 +1199,17 @@ L(j\to j)=I_4,
 L(\ell_n\to j)\in GL_4(\mathbb R).
 }
 \]
-Use the ordered Bures–Pauli bases of S.III.3(ii) for the frame comparisons. To see what fixes the unit displacement in each frame, let \(F_{\mu|j}\) be the measurement effect of C028 for outcome \(\sigma_\mu\). We require the one-step coordinates to reproduce these effects for every \(\alpha\in\Lambda\) [S.III.3(ii)].
+Use the ordered Bures–Pauli bases of S.III.3(ii) for the frame comparisons. To see what fixes the unit displacement in each frame, let \(F_{\mu|j}\) be the measurement effect of C028 for outcome \(\sigma_\mu\). In the local frame \(j\), the four extensions of \(Q_k^{(j)}\) in D032 are orthogonal and have squared Hilbert–Schmidt norm \(2^{k+1}\) [D008, C026–C027]. Expanding the child operator in this basis gives
+\[
+x^\alpha_{(j,\mu)|j}
+=\frac{\operatorname{Tr}\!\left[(Q_{k+1}^{(j,\alpha)})^\dagger Q_{k+1}^{(j,\mu)}\right]}{2^{k+1}}
+=\delta_{\alpha\mu}.
+\]
+Consequently the one-step coordinate observables reproduce the four measurement effects [C028, S.III.3(ii)]. For each \(\alpha\in\Lambda\), we obtain
 \[
 \sum_{\mu\in\Lambda}x^\alpha_{(j,\mu)|j}F_{\mu|j}=F_{\alpha|j}.
 \]
-By the orthogonality of the effects, multiplication by \(F_{\nu|j}\) gives \(x^\alpha_{(j,\nu)|j}F_{\nu|j}=\delta_{\alpha\nu}F_{\nu|j}\). Since each projection is nonzero, the unique solution is \(x_{(j,\nu)|j}=e_\nu\), the corresponding unit Pauli coordinate vector. For a continuation \(\eta=(\mu,\xi)\) and \(j'=(j,\mu)\), the update of G025(a) then gives
+Conversely, by the orthogonality of the effects, multiplication by \(F_{\nu|j}\) gives \(x^\alpha_{(j,\nu)|j}F_{\nu|j}=\delta_{\alpha\nu}F_{\nu|j}\). Since each projection is nonzero, the unique solution is \(x_{(j,\nu)|j}=e_\nu\), the corresponding unit Pauli coordinate vector. For a continuation \(\eta=(\mu,\xi)\) and \(j'=(j,\mu)\), the update of G025(a) then gives
 \[
 x_{(j,\eta)|j}=e_\mu+\Lambda_{\mu|j}^{-1}x_{(j',\xi)|j'}.
 \]

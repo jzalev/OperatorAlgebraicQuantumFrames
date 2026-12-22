@@ -1665,7 +1665,7 @@ X(v)^\dagger=X(v),\qquad
 =(v^t)^2-(v^x)^2-(v^y)^2-(v^z)^2
 =v^{\mathsf T}\mathbf Mv.
 $$
-Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029 we choose the unit Pauli coordinate vector $e_\mu$ as the displacement for outcome $\sigma_\mu$ in each local frame. This is the unique assignment that reproduces the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)]. The relationship between tree distance in configuration space and the particle contributions selected in event space is developed in S.V.4(iv–v), with the propagation of the joint density operator and the distribution of first arrival treated in S.V.5 and S.V.7, respectively.
+Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029, we can arrive at the one-step displacement for outcome $\sigma_\mu$ directly from the child frame operator [D032]. In the fixed Pauli basis, the unique vector $v$ satisfying $Q_k^{(j)}\otimes X(v)=Q_{k+1}^{(j,\mu)}$ is $e_\mu$. Reconstructing the four child operators in this way is equivalent to reproducing the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. Among the event representations satisfying G025–G027 with the same window operators and ordered tangent axes, this is the unique representation that reconstructs the recorded child operator at every step. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)]. The relationship between tree distance in configuration space and the particle contributions selected in event space is developed in S.V.4(iv–v), with the propagation of the joint density operator and the distribution of first arrival treated in S.V.5 and S.V.7, respectively.
 
 The forward temporal direction is determined by the relation between a local frame and its next realized frame. Both operators must first be expressed in the same space.
 
@@ -2250,7 +2250,7 @@ The coefficient on the right is the D045 component with its two window-component
 =
 \sum_{\substack{\ell\in J_{L|j}\\x_{\ell|j}\in M}}E_{\ell\ell}^J.
 \]
-For the record operator \(\mathsf O_{|j}^{J;L}\) of D061(a), the state evaluation satisfies
+For the record operator \(\mathsf O_{|j}^{J;L}\) of D061(a), the regional trace is the pushforward of the values \(p_{\ell|j}O_{\ell|j}\) under the event map \(\ell\mapsto x_{\ell|j}\). In the notation of D064(a.iii), this identity reads
 \[
 \operatorname{Tr}\!\left[
 \boldsymbol\rho_{L|j}
