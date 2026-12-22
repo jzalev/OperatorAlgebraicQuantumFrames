@@ -23,7 +23,9 @@ use the same family. The projection theorem
 `PalomarChallenge.Part8Draft.central_resolution_unique` determines the
 finite set from which the active sectors are selected.
 
-Lean checks each proof against its formal statement. The [Palomar comparison](comparator.json) checks four theorem statements and two supplied definitions. The third theorem shows that the active sector projections are mutually orthogonal and that their sum preserves every defect [C041(a)]. The fourth shows that whenever the tangent curvature on a face is nonzero, at least one retained sector detects the defect on that face [G026(d)]. The two definitions specify how to calculate the source coefficients and their normalization [G028(a)].
+Lean checks each proof against its formal statement. The [Palomar comparison](comparator.json) checks these two theorems and two supplied definitions. Each selected declaration in [Challenge.lean](Challenge.lean) cites the relevant section of the Solution. The two definitions specify how to calculate the source coefficients and their normalization [G028(a)].
+
+The Lean build also proves two related results outside this comparison. The active sector projections are mutually orthogonal and their sum preserves every defect image [C041(a)]. Whenever the tangent curvature on a face is nonzero, at least one retained sector detects the defect on that face [G026(d)].
 
 [Solution/Parts.lean](Solution/Parts.lean) imports supporting results from
 [the original proofs](Solution/Original/) and

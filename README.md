@@ -149,7 +149,7 @@ lake build
 
 The project pins Lean 4.36.0 and Mathlib in [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). The `sorry` warnings in `Challenge.lean` mark obligations. The solution is built independently and supplies their proofs and the two source definitions. Compare the modules separately because they declare the same names.
 
-The default build includes the [supplementary measurement proofs](Solution/RecordDetermination.lean#L34), [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/), [Passive circuit](CompanionChallenges/PassiveCircuit/) and the [common-root proofs](CompanionChallenges/RootRegularity/). The Palomar comparison below checks only the named main results.
+The default build includes the [supplementary measurement proofs](Solution/RecordDetermination.lean#L34), [Mixed-state propagation](CompanionChallenges/MixedStatePropagation/), [Passive circuit](CompanionChallenges/PassiveCircuit/) and the [common-root proofs](CompanionChallenges/RootRegularity/). The Palomar comparison checks the declarations listed in its configuration.
 
 ## Check the Palomar targets
 
@@ -159,7 +159,9 @@ On Linux with [Bubblewrap](https://github.com/containers/bubblewrap) available, 
 lake comparator --config comparator.json
 ```
 
-[comparator.json](comparator.json) selects the joint theorem, uniqueness of the central decomposition (G018), preservation of every defect by the sum of the active projections (C041(a)) and detection of nonzero tangent curvature by an active sector on the same face (G026(d)). The two definitions to be supplied are `PalomarChallenge.Part9Draft.sourceCoefficients` and `PalomarChallenge.Part9Draft.sourceNormalization`. The former takes the four-by-four family of defect operators as input. [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance) requires the resulting source and normalization to satisfy the curvature identity for the same family.
+[comparator.json](comparator.json) selects the joint construction (Theorem G029, C3.2) and the uniqueness of the set of minimal central projections (Lemma G018, C3.1). The comparison also checks the two supplied definitions `PalomarChallenge.Part9Draft.sourceCoefficients` and `PalomarChallenge.Part9Draft.sourceNormalization`. The former takes the four-by-four family of defect operators as input. [Challenge §C3.2](Challenge.md#c32-event-space-snapshots-and-geometry-under-frame-advance) requires the resulting source and normalization to satisfy the curvature identity for the same family.
+
+The Lean build separately checks the orthogonality of the active sectors, preservation of every defect image by their sum (C041(a)) and detection of nonzero tangent curvature by an active sector on the same face (G026(d)).
 
 The comparison checks the selected declarations against the challenge and permits only `propext`, `Classical.choice` and `Quot.sound`. It does not certify every statement of the exposition. For the registry procedure and independent kernel checks, see the [Palomar submission guide](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) and [verification script](https://github.com/PalomarRegistry/PalomarTemplate/blob/main/scripts/verify-comparator.sh).
 

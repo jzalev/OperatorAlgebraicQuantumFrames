@@ -62,14 +62,6 @@ alignment:
       lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
       module: "Solution"
       note: "This declaration proves the existence and uniqueness of the finite set of all minimal central projections."
-    - source: "Challenge.md, C041(a)"
-      lean: "PalomarChallenge.Part8Draft.derived_type_resolution"
-      module: "Solution"
-      note: "For unitary window directions, the sum of the retained projections fixes every defect image."
-    - source: "Challenge.md, G026(d)"
-      lean: "PalomarChallenge.Part9Draft.defect_type_detects_geometry"
-      module: "Solution"
-      note: "In a realized geometry, nonzero tangent curvature on a face implies that a retained sector detects a defect on that face."
 automation:
   methods:
     - method: manual
@@ -84,10 +76,10 @@ review:
     No independent peer review is claimed.
 status:
   scope: >-
-    The joint existence theorem, uniqueness of the central decomposition,
-    resolution of the defect support and detection of nonzero tangent curvature
-    by a retained sector, with source coefficients and normalization supplied
-    by the solution. Supporting lemmas have their individual hypotheses.
+    The Palomar comparison checks the joint construction (G029), the
+    uniqueness of the set of minimal central projections (G018) and the
+    two source definitions supplied by the Solution (G028(a)). The Lean
+    build also checks the supporting results under their stated hypotheses.
   limitations: >-
     The formal claims concern the specified algebraic event representation.
     For every member of the constructed family with 0 < R ≤ 4, the intrinsic
