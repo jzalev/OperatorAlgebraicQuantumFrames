@@ -1665,7 +1665,7 @@ X(v)^\dagger=X(v),\qquad
 =(v^t)^2-(v^x)^2-(v^y)^2-(v^z)^2
 =v^{\mathsf T}\mathbf Mv.
 $$
-Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029 we choose the unit Pauli coordinate vector $e_\mu$ as the displacement for outcome $\sigma_\mu$ in each local frame. This is the unique assignment that reproduces the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)].
+Thus the Lorentzian signature is a consequence of the Pauli determinant. In the construction of G029 we choose the unit Pauli coordinate vector $e_\mu$ as the displacement for outcome $\sigma_\mu$ in each local frame. This is the unique assignment that reproduces the four measurement effects of C028 [S.III.3(ii, vi)]. We obtain the event coordinates by transporting the successive displacements into the initial frame and adding them in order [G025(a), G026(a)]. The Pauli determinant then gives the signed interval without a separate metric assumption [D062(e)]. The relationship between tree distance in configuration space and the particle contributions selected in event space is developed in S.V.4(iv–v), with the propagation of the joint density operator and the distribution of first arrival treated in S.V.5 and S.V.7, respectively.
 
 The forward temporal direction is determined by the relation between a local frame and its next realized frame. Both operators must first be expressed in the same space.
 
