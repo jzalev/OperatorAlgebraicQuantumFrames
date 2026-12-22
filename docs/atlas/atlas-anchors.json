@@ -3,7 +3,7 @@
   "documents": {
     "introduction": {
       "title": "Introduction",
-      "sha256": "01c304d5662182cac3ddadd906ebc5bb7d807bdbdfb3761185c34c77d96f0fd9",
+      "sha256": "7e8634df7f4442d394fe383e3e325eae822f82175d56f9964c256edd0ea40a70",
       "source_path": "docs/Introduction.md",
       "headings": [
         {
@@ -106,49 +106,49 @@
           "id": "reader-introduction--gauge-generators-on-the-defect-bimodule",
           "title": "Gauge generators on the defect bimodule",
           "level": 3,
-          "line": 171
+          "line": 165
         },
         {
           "id": "reader-introduction--initial-entropy-and-inverse-square-cosmological-scaling",
           "title": "Initial entropy and inverse-square cosmological scaling",
           "level": 3,
-          "line": 185
+          "line": 179
         },
         {
           "id": "reader-introduction--significance-and-contributions",
           "title": "Significance and contributions",
           "level": 2,
-          "line": 197
+          "line": 191
         },
         {
           "id": "reader-introduction--1-quantum-measurement-within-an-isolated-system",
           "title": "1. Quantum measurement within an isolated system",
           "level": 3,
-          "line": 201
+          "line": 195
         },
         {
           "id": "reader-introduction--2-constructing-spacetime-from-local-measurement-histories",
           "title": "2. Constructing spacetime from local measurement histories",
           "level": 3,
-          "line": 223
+          "line": 217
         },
         {
           "id": "reader-introduction--3-a-common-origin-for-particle-symmetries-and-gravitation",
           "title": "3. A common origin for particle symmetries and gravitation",
           "level": 3,
-          "line": 253
+          "line": 247
         },
         {
           "id": "reader-introduction--4-what-the-algebra-requires-and-what-remains-free",
           "title": "4. What the algebra requires and what remains free",
           "level": 3,
-          "line": 261
+          "line": 255
         },
         {
           "id": "reader-introduction--about-the-author",
           "title": "About the author",
           "level": 2,
-          "line": 269
+          "line": 263
         }
       ],
       "topics": {},
@@ -156,24 +156,24 @@
         {
           "fragment": "eq-Intro.6.1-m8ee88ec75eec8a5053d0",
           "number": "Intro.6-1",
-          "line": 208,
-          "end_line": 220,
+          "line": 202,
+          "end_line": 214,
           "topic": null,
           "legacy_number": "Intro.6.1-1"
         },
         {
           "fragment": "eq-Intro.6.2-mbec58fea9c6be819bf07",
           "number": "Intro.6-2",
-          "line": 228,
-          "end_line": 230,
+          "line": 222,
+          "end_line": 224,
           "topic": null,
           "legacy_number": "Intro.6.2-1"
         },
         {
           "fragment": "eq-Intro.6.2-m747a064fc6a989cd513c",
           "number": "Intro.6-3",
-          "line": 234,
-          "end_line": 241,
+          "line": 228,
+          "end_line": 235,
           "topic": null,
           "legacy_number": "Intro.6.2-2"
         }
@@ -2244,7 +2244,7 @@
     },
     "part-iii": {
       "title": "Solution · Part III",
-      "sha256": "8c69e8671455d855666a7cd4d61880df42de0117ed45f09ecc5398202c7638e0",
+      "sha256": "0a2226dc31794c0ba7129527628c5470792bd3c3dad492a9d3424e6b882c0eaa",
       "source_path": "docs/Solution/PartIII.md",
       "topics": {
         "s:III:part": {
@@ -2397,7 +2397,7 @@
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYSk6c3ViaXRlbQ",
           "line": 1179,
-          "end_line": 1241,
+          "end_line": 1247,
           "column_utf16": 0
         },
         "s:III.3(vi)(b):subitem": {
@@ -2405,8 +2405,8 @@
           "number": "III.3(vi)(b)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYik6c3ViaXRlbQ",
-          "line": 1242,
-          "end_line": 1309,
+          "line": 1248,
+          "end_line": 1315,
           "column_utf16": 0
         },
         "s:III.3(vi)(c):subitem": {
@@ -2414,8 +2414,8 @@
           "number": "III.3(vi)(c)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoYyk6c3ViaXRlbQ",
-          "line": 1310,
-          "end_line": 1342,
+          "line": 1316,
+          "end_line": 1348,
           "column_utf16": 0
         },
         "s:III.3(vi)(d):subitem": {
@@ -2423,8 +2423,8 @@
           "number": "III.3(vi)(d)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aSkoZCk6c3ViaXRlbQ",
-          "line": 1343,
-          "end_line": 1419,
+          "line": 1349,
+          "end_line": 1425,
           "column_utf16": 0
         },
         "s:III.3(vii):subsection": {
@@ -2432,8 +2432,8 @@
           "number": "III.3(vii)",
           "kind": "subsection",
           "fragment": "topic-czpJSUkuMyh2aWkpOnN1YnNlY3Rpb24",
-          "line": 1420,
-          "end_line": 1423,
+          "line": 1426,
+          "end_line": 1429,
           "column_utf16": 0
         },
         "s:III.3(vii)(a):subitem": {
@@ -2441,8 +2441,8 @@
           "number": "III.3(vii)(a)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aWkpKGEpOnN1Yml0ZW0",
-          "line": 1424,
-          "end_line": 1459,
+          "line": 1430,
+          "end_line": 1465,
           "column_utf16": 0
         },
         "s:III.3(vii)(b):subitem": {
@@ -2450,8 +2450,8 @@
           "number": "III.3(vii)(b)",
           "kind": "subitem",
           "fragment": "topic-czpJSUkuMyh2aWkpKGIpOnN1Yml0ZW0",
-          "line": 1460,
-          "end_line": 1500,
+          "line": 1466,
+          "end_line": 1506,
           "column_utf16": 0
         }
       },
@@ -3329,226 +3329,234 @@
           "legacy_number": "S.III.3(vi)(a)-3"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m4e56edff03e8190e079e",
+          "fragment": "eq-S.III.3(vi)(a)-mc651e971a9caa00d8b94",
           "number": "SIII.3-43",
           "line": 1203,
-          "end_line": 1205,
+          "end_line": 1207,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-4"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m3889df1fbc47419ba087",
+          "fragment": "eq-S.III.3(vi)(a)-m4e56edff03e8190e079e",
           "number": "SIII.3-44",
-          "line": 1207,
-          "end_line": 1209,
+          "line": 1209,
+          "end_line": 1211,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-5"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m272311a055fb41b6d38f",
+          "fragment": "eq-S.III.3(vi)(a)-m3889df1fbc47419ba087",
           "number": "SIII.3-45",
-          "line": 1212,
-          "end_line": 1214,
+          "line": 1213,
+          "end_line": 1215,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-6"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m9edd8ecb8da7f14400f6",
+          "fragment": "eq-S.III.3(vi)(a)-m272311a055fb41b6d38f",
           "number": "SIII.3-46",
-          "line": 1216,
-          "end_line": 1228,
+          "line": 1218,
+          "end_line": 1220,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-7"
         },
         {
-          "fragment": "eq-S.III.3(vi)(a)-m1846f96b579332d5f48b",
+          "fragment": "eq-S.III.3(vi)(a)-m9edd8ecb8da7f14400f6",
           "number": "SIII.3-47",
-          "line": 1232,
-          "end_line": 1239,
+          "line": 1222,
+          "end_line": 1234,
           "topic": "s:III.3(vi)(a):subitem",
           "legacy_number": "S.III.3(vi)(a)-8"
         },
         {
-          "fragment": "eq-S.III.3(vi)(b)-mb1b35207ddabc891e6f4",
+          "fragment": "eq-S.III.3(vi)(a)-m1846f96b579332d5f48b",
           "number": "SIII.3-48",
-          "line": 1245,
-          "end_line": 1252,
+          "line": 1238,
+          "end_line": 1245,
+          "topic": "s:III.3(vi)(a):subitem",
+          "legacy_number": "S.III.3(vi)(a)-9"
+        },
+        {
+          "fragment": "eq-S.III.3(vi)(b)-mb1b35207ddabc891e6f4",
+          "number": "SIII.3-49",
+          "line": 1251,
+          "end_line": 1258,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-me4d9512628c25f8c8a46",
-          "number": "SIII.3-49",
-          "line": 1256,
-          "end_line": 1272,
+          "number": "SIII.3-50",
+          "line": 1262,
+          "end_line": 1278,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-mc8fa29b904cb2a7ae40a",
-          "number": "SIII.3-50",
-          "line": 1275,
-          "end_line": 1286,
+          "number": "SIII.3-51",
+          "line": 1281,
+          "end_line": 1292,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-m8b2ad8400d82bde2adbf",
-          "number": "SIII.3-51",
-          "line": 1290,
-          "end_line": 1300,
+          "number": "SIII.3-52",
+          "line": 1296,
+          "end_line": 1306,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(b)-m843f7aacaf7d2d60aa05",
-          "number": "SIII.3-52",
-          "line": 1302,
-          "end_line": 1308,
+          "number": "SIII.3-53",
+          "line": 1308,
+          "end_line": 1314,
           "topic": "s:III.3(vi)(b):subitem",
           "legacy_number": "S.III.3(vi)(b)-5"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-maf56758983220e039b2d",
-          "number": "SIII.3-53",
-          "line": 1313,
-          "end_line": 1315,
+          "number": "SIII.3-54",
+          "line": 1319,
+          "end_line": 1321,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m1aa667f829e202b22108",
-          "number": "SIII.3-54",
-          "line": 1317,
-          "end_line": 1320,
+          "number": "SIII.3-55",
+          "line": 1323,
+          "end_line": 1326,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m66b3dadac11875f9b972",
-          "number": "SIII.3-55",
-          "line": 1322,
-          "end_line": 1328,
+          "number": "SIII.3-56",
+          "line": 1328,
+          "end_line": 1334,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(c)-m7b622a22b474d8987ad4",
-          "number": "SIII.3-56",
-          "line": 1331,
-          "end_line": 1340,
+          "number": "SIII.3-57",
+          "line": 1337,
+          "end_line": 1346,
           "topic": "s:III.3(vi)(c):subitem",
           "legacy_number": "S.III.3(vi)(c)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-md97270ffbc3c6ac9da78",
-          "number": "SIII.3-57",
-          "line": 1346,
-          "end_line": 1351,
+          "number": "SIII.3-58",
+          "line": 1352,
+          "end_line": 1357,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-1"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m3dde44c22ee5ea12e253",
-          "number": "SIII.3-58",
-          "line": 1353,
-          "end_line": 1376,
+          "number": "SIII.3-59",
+          "line": 1359,
+          "end_line": 1382,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-2"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m44e404742746aca4db24",
-          "number": "SIII.3-59",
-          "line": 1379,
-          "end_line": 1385,
+          "number": "SIII.3-60",
+          "line": 1385,
+          "end_line": 1391,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-3"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-mfb33decdf95c81eb733b",
-          "number": "SIII.3-60",
-          "line": 1389,
-          "end_line": 1399,
+          "number": "SIII.3-61",
+          "line": 1395,
+          "end_line": 1405,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-4"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m00cefa663e39516e7000",
-          "number": "SIII.3-61",
-          "line": 1403,
-          "end_line": 1405,
+          "number": "SIII.3-62",
+          "line": 1409,
+          "end_line": 1411,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-5"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m8158d3a9f2f7cdc58a17",
-          "number": "SIII.3-62",
-          "line": 1407,
-          "end_line": 1409,
+          "number": "SIII.3-63",
+          "line": 1413,
+          "end_line": 1415,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-6"
         },
         {
           "fragment": "eq-S.III.3(vi)(d)-m1e06453a11c00dc417c9",
-          "number": "SIII.3-63",
-          "line": 1411,
-          "end_line": 1417,
+          "number": "SIII.3-64",
+          "line": 1417,
+          "end_line": 1423,
           "topic": "s:III.3(vi)(d):subitem",
           "legacy_number": "S.III.3(vi)(d)-7"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-mf5164da8d157df45f45c",
-          "number": "SIII.3-64",
-          "line": 1427,
-          "end_line": 1436,
+          "number": "SIII.3-65",
+          "line": 1433,
+          "end_line": 1442,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-1"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m39682b6f8c158958f9df",
-          "number": "SIII.3-65",
-          "line": 1440,
-          "end_line": 1447,
+          "number": "SIII.3-66",
+          "line": 1446,
+          "end_line": 1453,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-2"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m137dd7b29bd409830546",
-          "number": "SIII.3-66",
-          "line": 1451,
-          "end_line": 1453,
+          "number": "SIII.3-67",
+          "line": 1457,
+          "end_line": 1459,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-3"
         },
         {
           "fragment": "eq-S.III.3(vii)(a)-m797a809b219d5e8ef258",
-          "number": "SIII.3-67",
-          "line": 1455,
-          "end_line": 1457,
+          "number": "SIII.3-68",
+          "line": 1461,
+          "end_line": 1463,
           "topic": "s:III.3(vii)(a):subitem",
           "legacy_number": "S.III.3(vii)(a)-4"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-mca65f2725cfc0aad4a37",
-          "number": "SIII.3-68",
-          "line": 1465,
-          "end_line": 1473,
+          "number": "SIII.3-69",
+          "line": 1471,
+          "end_line": 1479,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-1"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-m3e4eb208f6a3080cd907",
-          "number": "SIII.3-69",
-          "line": 1475,
-          "end_line": 1484,
+          "number": "SIII.3-70",
+          "line": 1481,
+          "end_line": 1490,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-2"
         },
         {
           "fragment": "eq-S.III.3(vii)(b)-m8ddd17bdb7a1dbcf5940",
-          "number": "SIII.3-70",
-          "line": 1488,
-          "end_line": 1494,
+          "number": "SIII.3-71",
+          "line": 1494,
+          "end_line": 1500,
           "topic": "s:III.3(vii)(b):subitem",
           "legacy_number": "S.III.3(vii)(b)-3"
         }
@@ -13634,7 +13642,7 @@
     },
     "challenge": {
       "title": "Challenge",
-      "sha256": "c45e8e3869bcab325212ca4f7386bf80c6668558c865bad9387de2c09cdcdb2e",
+      "sha256": "3fb1bc99f697d5d039d9623a295895593df3c78d09593df54b256a3569bad681",
       "source_path": "Challenge.md",
       "topics": {
         "c:C1": {
@@ -17231,7 +17239,7 @@
     },
     "solution": {
       "title": "Solution",
-      "sha256": "571a9a378d639048cff17be05727901997377e15b2e2446e650712c4f4a16a7b",
+      "sha256": "30dee31d93d36c89dfe5094f009211db60e4361738294be25582f1b60e7346f7",
       "source_path": "Solution.md",
       "topics": {},
       "equations": []
@@ -22704,11 +22712,11 @@
         "c:G034"
       ],
       "source": {
-        "sha256": "1716ffbc52ff3d1cbff7a71b9c78a9078e7ed222a19af6208076d6d423dd88a5",
+        "sha256": "ae0f18383f34d204af33095da325a1d0c3011f06bff05010f047dd712efcc3b6",
         "paths": [
           "Solution.lean"
         ],
-        "line": 67
+        "line": 69
       }
     },
     "solution:PalomarChallenge.GaugeStatements.phase": {
