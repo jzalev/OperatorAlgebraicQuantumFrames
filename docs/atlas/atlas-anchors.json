@@ -13634,7 +13634,7 @@
     },
     "challenge": {
       "title": "Challenge",
-      "sha256": "e24a99451df248c0bec12b3c86fb0944067675da88c464b7371e505f64c29934",
+      "sha256": "c45e8e3869bcab325212ca4f7386bf80c6668558c865bad9387de2c09cdcdb2e",
       "source_path": "Challenge.md",
       "topics": {
         "c:C1": {
@@ -17231,7 +17231,7 @@
     },
     "solution": {
       "title": "Solution",
-      "sha256": "363c99381d9fd2a5713770db56d4f46924ffe6afe9e9a44697b39a4db54fdce0",
+      "sha256": "571a9a378d639048cff17be05727901997377e15b2e2446e650712c4f4a16a7b",
       "source_path": "Solution.md",
       "topics": {},
       "equations": []
@@ -22704,11 +22704,11 @@
         "c:G034"
       ],
       "source": {
-        "sha256": "501fb848a171415d170189fce9f3503f7df60dd70a4755fe184740b8938f764c",
+        "sha256": "1716ffbc52ff3d1cbff7a71b9c78a9078e7ed222a19af6208076d6d423dd88a5",
         "paths": [
           "Solution.lean"
         ],
-        "line": 25
+        "line": 67
       }
     },
     "solution:PalomarChallenge.GaugeStatements.phase": {
