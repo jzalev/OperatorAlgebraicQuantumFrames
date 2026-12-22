@@ -3,7 +3,13 @@
   "solution_module": "Solution",
   "theorem_names": [
     "PalomarChallenge.GaugeStatements.palomar_challenge",
-    "PalomarChallenge.Part8Draft.central_resolution_unique"
+    "PalomarChallenge.Part8Draft.central_resolution_unique",
+    "PalomarChallenge.boundary_window",
+    "PalomarChallenge.Part9Draft.defect_type_detects_geometry",
+    "PalomarChallenge.Part9Draft.reduced_geometry",
+    "PalomarChallenge.Part9Draft.event_projector",
+    "PalomarChallenge.Part9Draft.event_pushforward",
+    "PalomarChallenge.Part9Draft.snapshot_unique"
   ],
   "definition_names": [
     "PalomarChallenge.Part9Draft.sourceCoefficients",

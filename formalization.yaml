@@ -62,6 +62,30 @@ alignment:
       lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
       module: "Solution"
       note: "This declaration proves the existence and uniqueness of the finite set of all minimal central projections."
+    - source: "Challenge.md, C033. Solution, S.II.2(iv)"
+      lean: "PalomarChallenge.boundary_window"
+      module: "Solution.JointBase"
+      note: "The four child corners sum to the parent support tensored with the window identity. The range is the parent line tensored with the two-by-two matrix space and has dimension four."
+    - source: "Challenge.md, G026(d). Solution, S.III.3(iii), S.IV.2(i)"
+      lean: "PalomarChallenge.Part9Draft.defect_type_detects_geometry"
+      module: "Solution.JointBase"
+      note: "If the commutator of the two represented transports acts nontrivially on a vector, a retained type detects the window defect on that same ordered face."
+    - source: "Challenge.md, G027(b). Solution, S.III.3(iii, vi)"
+      lean: "PalomarChallenge.Part9Draft.reduced_geometry"
+      module: "Solution.JointBase"
+      note: "For a realized geometry and a positive semidefinite state, the reduced metric at positive event weight is Lorentzian and reduction agrees with the Einstein contraction."
+    - source: "Challenge.md, G028(c)(ii). Solution, S.III.2(i)"
+      lean: "PalomarChallenge.Part9Draft.event_projector"
+      module: "Solution.JointBase"
+      note: "The joint spectral projector is the sum of the record projections in the region. Its action on every record projection determines it uniquely."
+    - source: "Challenge.md, G028(c)(ii), C043(a). Solution, S.III.2(v)"
+      lean: "PalomarChallenge.Part9Draft.event_pushforward"
+      module: "Solution.JointBase"
+      note: "For a given event map, the trace over a region sums the contributions of all histories mapped into it, with their state weights."
+    - source: "Challenge.md, C043(a), G028(c)(ii). Solution, S.III.2(vi)"
+      lean: "PalomarChallenge.Part9Draft.snapshot_unique"
+      module: "Solution.JointBase"
+      note: "At positive event weight there is exactly one value whose product with that weight is the event numerator."
 automation:
   methods:
     - method: manual
@@ -76,10 +100,17 @@ review:
     No independent peer review is claimed.
 status:
   scope: >-
-    The Palomar comparison checks the joint construction (G029), the
-    uniqueness of the set of minimal central projections (G018) and the
-    two source definitions supplied by the Solution (G028(a)). The Lean
-    build also checks the supporting results under their stated hypotheses.
+    The comparison checks the existence construction (G029), uniqueness
+    of the central resolution (G018), boundary support (C033), detection
+    of a defect type (G026(d)), reduction of the metric and Einstein
+    contraction (G027(b)), event reduction (G028(c)(ii), C043(a)) and
+    the two source definitions (G028(a)). Interval recovery is supplementary.
+    With the windows and ordered tangent axes fixed, joint_child_recovery
+    characterizes the event representation by reconstruction of the labelled
+    children (D032). The equivalent measurement condition is proved in
+    child_reading_iff. For the phase family, measured_event_recovery proves
+    equality of intervals for equal coherent columns under both the
+    measurement and ordered-axis conditions of EventReading.
   limitations: >-
     The formal claims concern the specified algebraic event representation.
     For every member of the constructed family with 0 < R ≤ 4, the intrinsic

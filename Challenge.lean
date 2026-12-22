@@ -876,13 +876,18 @@ theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infin
       RealizesStartingRules I S r V g ∧ CanonicalDefectDecomposition V ∧ Matched.AllRecordUnitaries I S ∧
       (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧
       ∀ s : Fin 4, s ≠ 0 → ∃ M : Matched.MarkedComparison V s, Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M := by sorry
+/-- G029, D032, S.III.3(ii,vi). With the same windows and ordered axes, reconstructing the labelled children characterizes the joint event map. -/
+theorem joint_child_recovery (I : Type) [Infinite I] (R : ℝ) (hR : 0 < R) (hmax : R ≤ 4) :
+    ∃ (S : ℕ → FiniteSupport I) (r : ∀ k, SupportAdvance (S k)) (V : ParentDirections) (g : EventRepresentation),
+      (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
+      RealizesStartingRules I S r V g ∧ CanonicalDefectDecomposition V ∧ Matched.AllRecordUnitaries I S ∧ (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧
+      (∀ s : Fin 4, s ≠ 0 → ∃ M : Matched.MarkedComparison V s, Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M) ∧
+      ∀ h : EventRepresentation, RealizesGeometry V h → h.tangent = g.tangent → ((∀ k j μ, Q k j ⊗ₖ pauliCarrier (h.events k j 1 ((),μ)) = Q (k+1) (j,μ)) ↔ h = g) := by sorry
 end
 end PalomarChallenge.GaugeStatements
-/-!
-## Additional results established in the Solution
+/-! ## Additional results established in the Solution
 
-The following declarations record additional mathematical consequences established in the Solution. They are included here for ease of inspection and reference.
--/
+The following declarations record additional mathematical consequences established in the Solution. They are included here for ease of inspection and reference. -/
 noncomputable section
 open scoped Matrix BigOperators
 namespace BoundaryV2
@@ -918,8 +923,7 @@ variable {ι α:Type} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α
   | n+1,q => (P (n+1)).proj q.1*U n*component P U n q.2
 /-- S.V.5(vi). Sum over all sector paths to recover the product. -/ theorem reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) :
     (∑ q:Copies α n,component P U n q)=chronological U n:= by sorry
-/-- S.V.5(vi). Density reconstruction retains all cross terms. -/
-theorem density_reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) (R:Operator ι): adjointAction (chronological U n) R=
+/-- S.V.5(vi). Density reconstruction retains all cross terms. -/ theorem density_reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) (R:Operator ι): adjointAction (chronological U n) R=
       ∑ q:Copies α n,∑ r:Copies α n,component P U n q*R*(component P U n r)ᴴ:= by sorry
 /-- S.V.5(vi). Event counts include interference between paths. -/ theorem event_count_reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) (R N E:Operator ι) :
     (E*adjointAction (chronological U n) R*Eᴴ*N).trace= ∑ q:Copies α n,∑ r:Copies α n, (E*component P U n q*R*(component P U n r)ᴴ*Eᴴ*N).trace:= by sorry
@@ -929,8 +933,7 @@ open ChallengeIV
 variable {ι α β:Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 /-- S.V.5(iv). Transition from a to b. -/ def block (P:ProjectionResolution α ι) (Q:ProjectionResolution β ι) (U:Operator ι) (b:β) (a:α): Operator ι:= Q.proj b*U*P.proj a
 /-- S.V.5(iv). Weighted sum of projections. -/ def weighted (P:ProjectionResolution α ι) (n:α → ℂ): Operator ι:= ∑ a,n a • P.proj a
-/-- S.V.5(iv). Conservation iff weights agree on each nonzero block. -/
-theorem conserved_iff_block_selection (P:ProjectionResolution α ι) (Q:ProjectionResolution β ι) (hP:P.support=1) (hQ:Q.support=1) (U:Matrix.unitaryGroup ι ℂ)
+/-- S.V.5(iv). Conservation iff weights agree on each nonzero block. -/ theorem conserved_iff_block_selection (P:ProjectionResolution α ι) (Q:ProjectionResolution β ι) (hP:P.support=1) (hQ:Q.support=1) (U:Matrix.unitaryGroup ι ℂ)
     (nMinus:α → ℂ) (nPlus:β → ℂ): adjointAction (U:Operator ι)ᴴ (weighted Q nPlus)=weighted P nMinus ↔
       ∀ b a,(nPlus b-nMinus a) • block P Q (U:Operator ι) b a=0:= by sorry
 end PartVInteractionBalance
@@ -946,14 +949,12 @@ end
 namespace PalomarChallenge.WindowExhaustion
 /-- S.II.2. Matrix-unit index. -/ abbrev Address (k:ℕ):= FrameIndex k × FrameIndex k
 /-- S.II.2. Commutes with inherited transitions. -/ def Preserves (k:ℕ) (M:Superoperator (FrameIndex (k+1))): Prop:= ∀ i j:Address k, M * extendComparison k (T i j) = extendComparison k (T i j) * M
-/-- S.II.2, Significance §4. A unitary preserving inherited transitions has a unique unitary window, and conversely. -/
-theorem unique_window_iff (k:ℕ) (M:Superoperator (FrameIndex (k+1))): IsMatrixUnitary M ∧ Preserves k M ↔
+/-- S.II.2, Significance §4. A unitary preserving inherited transitions has a unique unitary window, and conversely. -/ theorem unique_window_iff (k:ℕ) (M:Superoperator (FrameIndex (k+1))): IsMatrixUnitary M ∧ Preserves k M ↔
       ∃! W:WindowOperator, IsMatrixUnitary W ∧ M = liftWindow k W:= by sorry
 end PalomarChallenge.WindowExhaustion
 namespace PalomarChallenge.AdmissionAudit
 open Part8Draft Part9Draft Part10Draft GaugeStatements
-/-- S.I.1. Fixed windows and geometry for all admissible chains. -/
-def OnEveryChain (V:ParentDirections) (g:EventRepresentation) (R:ℝ): Prop:= (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
+/-- S.I.1. Fixed windows and geometry for all admissible chains. -/ def OnEveryChain (V:ParentDirections) (g:EventRepresentation) (R:ℝ): Prop:= (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
   (∀ (I:Type) [Infinite I] (S:ℕ → FiniteSupport I) (r:∀ k, SupportAdvance (S k)), (S 0).space = initialSupport I →
     (∀ k, (S (k+1)).space = forwardSupport (S k).space (r k).direction) → RealizesStartingRules I S r V g ∧ Matched.AllRecordUnitaries I S) ∧
   CanonicalDefectDecomposition V ∧ (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧ ∀ s:Fin 4, s ≠ 0 → ∃ M:Matched.MarkedComparison V s,
