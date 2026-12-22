@@ -378,76 +378,76 @@ theorem derived_type_resolution (V:ParentDirections) (hV:UnitaryDirections V) (h
 /-- D053(c). Finite coordinate structure on tensor-power indices. -/ instance copiesFinite (ι:Type) [Fintype ι]: (m:ℕ) → Fintype (Copies ι m)
   | 0 => inferInstanceAs (Fintype Unit)
   | m+1 => letI:= copiesFinite ι m; inferInstanceAs (Fintype (ι × Copies ι m))
-/-- D053(c). Decidable equality of tensor-power indices. -/ instance copiesEq (ι:Type) [DecidableEq ι]: (m:ℕ) → DecidableEq (Copies ι m)
-  | 0 => inferInstanceAs (DecidableEq Unit)
-  | m+1 => letI:= copiesEq ι m; inferInstanceAs (DecidableEq (ι × Copies ι m))
+/-- D053(c). Decidable equality of tensor-power indices. -/ instance copiesEq (ι:Type) [DecidableEq ι]: (m:ℕ)→DecidableEq (Copies ι m)
+  | 0=>inferInstanceAs (DecidableEq Unit)
+  | m+1=>letI:= copiesEq ι m; inferInstanceAs (DecidableEq (ι×Copies ι m))
 /-- D054(c). Tensor power of a matrix, with the identity for zero factors. -/ def copyMap {ι κ:Type} [Fintype ι] [DecidableEq ι] (A:Matrix κ ι ℂ) :
-    (m:ℕ) → Matrix (Copies κ m) (Copies ι m) ℂ
-  | 0 => (1:Operator Unit)
-  | m+1 => A ⊗ₖ copyMap A m
+    (m:ℕ)→Matrix (Copies κ m) (Copies ι m) ℂ
+  | 0=>(1:Operator Unit)
+  | m+1=>A⊗ₖcopyMap A m
 /-- D054(a). Four-symbol history associated with one record matrix-unit label. -/ def recordWord (p:RecordIndex): Word 4:= (((((),p.1.1),p.1.2),p.2.1),p.2.2)
-/-- D054(c). Concatenates the four-symbol records of the m tensor factors. -/ def copyWord:(m:ℕ) → Copies RecordIndex m → Word (4*m)
-  | 0, _ => ()
-  | m+1, (p,r) => cast (congrArg Word ((Nat.add_comm 4 (4*m)).trans (Nat.mul_succ 4 m).symm)) (appendWord (recordWord p) (4*m) (copyWord m r))
+/-- D054(c). Concatenates the four-symbol records of the m tensor factors. -/ def copyWord:(m:ℕ)→Copies RecordIndex m→Word (4*m)
+  | 0, _=>()
+  | m+1, (p,r)=>cast (congrArg Word ((Nat.add_comm 4 (4*m)).trans (Nat.mul_succ 4 m).symm)) (appendWord (recordWord p) (4*m) (copyWord m r))
 /-- N000. Continuation beginning with μ and followed by η. -/ def firstWord (L:ℕ) (μ:Fin 4) (η:Word L): Word (L+1):=
   cast (congrArg Word (Nat.add_comm 1 L)) (appendWord (k:=1) ((),μ) L η)
 /-- D055(a). Root-history matrix obtained by tracing the window blocks of Ω. -/ def historyMatrix (n:ℕ): Operator (Word n):=
-  fun η ξ => Matrix.trace (omegaBlock V 0 () n η ξ)
+  fun η ξ=>Matrix.trace (omegaBlock V 0 () n η ξ)
 /-- D055(a). Block of the root-history matrix with the fixed local prefix j. -/ def prefixMatrix (n:ℕ): Operator (Word n):=
-  fun η ξ => historyMatrix V (k+n) (appendWord j n η) (appendWord j n ξ)
-/-- D055(b). Prefix matrix regrouped into future histories and m four-symbol record factors. -/ def jointRecord (L m:ℕ): Operator (Word L × Copies RecordIndex m):= fun (η,a) (ξ,b) =>
+  fun η ξ=>historyMatrix V (k+n) (appendWord j n η) (appendWord j n ξ)
+/-- D055(b). Prefix matrix regrouped into future histories and m four-symbol record factors. -/ def jointRecord (L m:ℕ): Operator (Word L×Copies RecordIndex m):= fun (η,a) (ξ,b) =>
   prefixMatrix V k j (L+4*m) (appendWord η (4*m) (copyWord m a)) (appendWord ξ (4*m) (copyWord m b))
-/-- D055(b). Compression of the joint record by the tensor power of the retained inclusion. -/ def rawCarrierState (L m:ℕ): Operator (Word L × Copies SourceIndex m):=
-  ((1:Operator (Word L)) ⊗ₖ copyMap (retainedInclusion V h ell) m)ᴴ * jointRecord V k j L m *
-    ((1:Operator (Word L)) ⊗ₖ copyMap (retainedInclusion V h ell) m)
-/-- D044. Ordered product of the realized child windows from the root to j. -/ def rootPath (V:ParentDirections): (k:ℕ) → Word k → WindowOperator
-  | 0, _ => 1
-  | k+1, (j,μ) => childWindow V k j μ * rootPath V k j
-/-- D056(a). Tensor-power adjoint comparison from the represented history to the current history. -/ def carrierFrame (m:ℕ):= copyMap (barred (rootPath V k j * (rootPath V h ell)ᴴ)) m
+/-- D055(b). Compression of the joint record by the tensor power of the retained inclusion. -/ def rawCarrierState (L m:ℕ): Operator (Word L×Copies SourceIndex m):=
+  ((1:Operator (Word L))⊗ₖcopyMap (retainedInclusion V h ell) m)ᴴ*jointRecord V k j L m *
+    ((1:Operator (Word L))⊗ₖcopyMap (retainedInclusion V h ell) m)
+/-- D044. Ordered product of the realized child windows from the root to j. -/ def rootPath (V:ParentDirections): (k:ℕ)→Word k→WindowOperator
+  | 0, _=>1
+  | k+1, (j,μ)=>childWindow V k j μ*rootPath V k j
+/-- D056(a). Tensor-power adjoint comparison from the represented history to the current history. -/ def carrierFrame (m:ℕ):= copyMap (barred (rootPath V k j*(rootPath V h ell)ᴴ)) m
 /-- D056(b). Joint history/carrier operator expressed in the current local frame. -/ def jointState (L m:ℕ):=
-  adjointAction ((1:Operator (Word L)) ⊗ₖ carrierFrame V h ell k j m) (rawCarrierState V h ell k j L m)
-/-- G020. The μ-selected diagonal block of the incoming joint operator. -/ def selectedIncoming (L m:ℕ) (μ:Fin 4): Operator (Word L × Copies SourceIndex m):= fun (η,a) (ξ,b) =>
+  adjointAction ((1:Operator (Word L))⊗ₖcarrierFrame V h ell k j m) (rawCarrierState V h ell k j L m)
+/-- G020. The μ-selected diagonal block of the incoming joint operator. -/ def selectedIncoming (L m:ℕ) (μ:Fin 4): Operator (Word L×Copies SourceIndex m):= fun (η,a) (ξ,b) =>
   jointState V h ell k j (L+1) m (firstWord L μ η,a) (firstWord L μ ξ,b)
 /-- G020. Identity on future records tensored with the child-window comparisons on carrier factors. -/ def stepComparison (L m:ℕ) (μ:Fin 4):=
-  (1:Operator (Word L)) ⊗ₖ copyMap (barred (childWindow V k j μ)) m
-/-- D058(a). Sum of a type projection acting in each of the m tensor factors. -/ def count (P:SourceOperator): (m:ℕ) → Operator (Copies SourceIndex m)
-  | 0 => 0
-  | m+1 => P ⊗ₖ (1:Operator (Copies SourceIndex m)) +
-      (1:SourceOperator) ⊗ₖ count P m
+  (1:Operator (Word L))⊗ₖcopyMap (barred (childWindow V k j μ)) m
+/-- D058(a). Sum of a type projection acting in each of the m tensor factors. -/ def count (P:SourceOperator): (m:ℕ)→Operator (Copies SourceIndex m)
+  | 0=>0
+  | m+1=>P⊗ₖ(1:Operator (Copies SourceIndex m)) +
+      (1:SourceOperator)⊗ₖcount P m
 /-- D058(b). The type-count operator transported into the current frame. -/ def countInFrame (c:TypeAt V h ell) (k:ℕ) (j:Word k) (m:ℕ):=
   adjointAction (carrierFrame V h ell k j m) (count c.val m)
-/-- D057(a). Real four-dimensional event-coordinate vectors. -/ abbrev EventPoint:= Fin 4 → ℝ
-/-- D057(a). Event coordinates for each length-L continuation label. -/ abbrev EventQuery (L:ℕ):= Word L → EventPoint
+/-- D057(a). Real four-dimensional event-coordinate vectors. -/ abbrev EventPoint:= Fin 4→ℝ
+/-- D057(a). Event coordinates for each length-L continuation label. -/ abbrev EventQuery (L:ℕ):= Word L→EventPoint
 /-- D057(b). Conjugation sign of a pair of Pauli labels. -/ def pauliCharacter (s η:Fin 4): ℝ:= if s=0 ∨ η=0 ∨ s=η then 1 else -1
-/-- D057(b). Product of the Pauli conjugation signs along two histories. -/ def fourierKernel:(L:ℕ) → Word L → Word L → ℝ
-  | 0, _, _ => 1
-  | L+1, (s,σ), (η,μ) => fourierKernel L s η * pauliCharacter σ μ
+/-- D057(b). Product of the Pauli conjugation signs along two histories. -/ def fourierKernel:(L:ℕ)→Word L→Word L→ℝ
+  | 0, _, _=>1
+  | L+1, (s,σ), (η,μ)=>fourierKernel L s η*pauliCharacter σ μ
 /-- D057(c). Normalized Pauli–Fourier coefficient of one event-coordinate component. -/ def fourierCoefficient (L:ℕ) (x:EventQuery L) (α:Fin 4) (s:Word L): ℝ:=
-  (4^L:ℝ)⁻¹ * ∑ η:Word L, x η α * fourierKernel L s η
-/-- D057(c). Reconstruction of event coordinates from their Pauli–Fourier coefficients. -/ def fourierPosition (L:ℕ) (a:Fin 4 → Word L → ℝ): EventQuery L:=
-  fun η α => ∑ s:Word L, a α s * fourierKernel L s η
+  (4^L:ℝ)⁻¹*∑ η:Word L, x η α*fourierKernel L s η
+/-- D057(c). Reconstruction of event coordinates from their Pauli–Fourier coefficients. -/ def fourierPosition (L:ℕ) (a:Fin 4→Word L→ℝ): EventQuery L:=
+  fun η α=>∑ s:Word L, a α s*fourierKernel L s η
 /-- D057(b), G021. S.III.1. Fourier kernel as a normalized Pauli trace. -/
 theorem kernel_is_pauli_trace (L:ℕ) (s η:Word L): (fourierKernel L s η:ℂ) = ((2:ℂ)^L)⁻¹ * Matrix.trace ((Q L η)ᴴ * Q L s * Q L η * (Q L s)ᴴ):= by sorry
 /-- D057(a). Diagonal record operator containing one event-coordinate component. -/ def coordinateObservable (L:ℕ) (x:EventQuery L) (α:Fin 4): Operator (Word L):=
-  Matrix.diagonal (fun η => (x η α:ℂ))
+  Matrix.diagonal (fun η=>(x η α:ℂ))
 /-- D057(c). Diagonal projector selecting all records whose event coordinates belong to M. -/ def eventProjection (L:ℕ) (x:EventQuery L) (M:Set EventPoint): Operator (Word L):= by
   classical
-  exact Matrix.diagonal (fun η => if x η ∈ M then 1 else 0)
+  exact Matrix.diagonal (fun η=>if x η∈M then 1 else 0)
 /-- D058(c). Event-region selection on records tensored with the represented type count. -/ def regionalCount (c:TypeAt V h ell) (k:ℕ) (j:Word k) (L m:ℕ) (x:EventQuery L) (M:Set EventPoint):=
-  eventProjection L x M ⊗ₖ countInFrame V h ell c k j m
-/-- G021. S.III.1–2. Fourier inversion and commuting coordinates. -/ theorem fourier_trace_representation (L:ℕ) (x:EventQuery L): fourierPosition L (fourierCoefficient L x) = x ∧ (∀ α β, coordinateObservable L x α *
+  eventProjection L x M⊗ₖcountInFrame V h ell c k j m
+/-- G021. S.III.1–2. Fourier inversion and commuting coordinates. -/ theorem fourier_trace_representation (L:ℕ) (x:EventQuery L): fourierPosition L (fourierCoefficient L x)=x ∧ (∀ α β, coordinateObservable L x α *
   coordinateObservable L x β = coordinateObservable L x β * coordinateObservable L x α) ∧ ∀ M, IsProjection (eventProjection L x M):= by sorry
 /-- D058(c). Joint-state trace of the regional type-count operator. -/ def regionalValue (c:TypeAt V h ell) (k:ℕ) (j:Word k) (L m:ℕ) (x:EventQuery L) (M:Set EventPoint): ℂ:=
-  Matrix.trace (jointState V h ell k j L m * regionalCount V h ell c k j L m x M)
-/-- D059. Partial trace over the records and all carrier factors except the first. -/ def firstMarginal {L m:ℕ} (R:Operator (Word L × Copies SourceIndex (m+1))): SourceOperator:= fun a b => ∑ η:Word L, ∑ r:Copies SourceIndex m,
+  Matrix.trace (jointState V h ell k j L m*regionalCount V h ell c k j L m x M)
+/-- D059. Partial trace over the records and all carrier factors except the first. -/ def firstMarginal {L m:ℕ} (R:Operator (Word L×Copies SourceIndex (m+1))): SourceOperator:= fun a b=>∑ η:Word L, ∑ r:Copies SourceIndex m,
       R (η,(a,r)) (η,(b,r))
-/-- D059. Operator on the first carrier factor with identities on records and remaining factors. -/ def firstObservable (L m:ℕ) (B:SourceOperator): Operator (Word L × Copies SourceIndex (m+1)):=
-  fun (η,(a,r)) (ξ,(b,s)) => if η = ξ ∧ r = s then B a b else 0
-/-- G023. S.V.1(ii–iii). Unique positive marginal. -/ theorem nonlocal_restriction {L m:ℕ} (R:Operator (Word L × Copies SourceIndex (m+1))) (hR:R.PosSemidef): (firstMarginal R).PosSemidef ∧ ∀ Y:
+/-- D059. Operator on the first carrier factor with identities on records and remaining factors. -/ def firstObservable (L m:ℕ) (B:SourceOperator): Operator (Word L×Copies SourceIndex (m+1)):=
+  fun (η,(a,r)) (ξ,(b,s))=>if η=ξ ∧ r=s then B a b else 0
+/-- G023. S.V.1(ii–iii). Unique positive marginal. -/ theorem nonlocal_restriction {L m:ℕ} (R:Operator (Word L×Copies SourceIndex (m+1))) (hR:R.PosSemidef): (firstMarginal R).PosSemidef ∧ ∀ Y:
   SourceOperator, (∀ B:SourceOperator, Matrix.trace (Y * B) = Matrix.trace (R * firstObservable L m B)) ↔ Y = firstMarginal R:= by sorry
 /-- G022. S.V.2(ii), S.V.4. Unique receiving state and regional counts. -/ theorem path_conditional_event_description (V:ParentDirections) (hV:UnitaryDirections V) (h:ℕ) (ell:Word h) (k:ℕ) (j:Word k) (L m:ℕ) (μ:Fin 4):
-  ∃! R:Operator (Word L × Copies SourceIndex m), R.PosSemidef ∧ (∀ X, Matrix.trace (R * X) = Matrix.trace (selectedIncoming V h ell k j L m μ * adjointAction
-  (stepComparison V k j L m μ)ᴴ X)) ∧ ∀ (c:TypeAt V h ell) (x:EventQuery L) (M:Set EventPoint), Matrix.trace (R * regionalCount V h ell c (k+1) (j,μ) L m
+  ∃! R:Operator (Word L×Copies SourceIndex m), R.PosSemidef ∧ (∀ X, Matrix.trace (R*X)=Matrix.trace (selectedIncoming V h ell k j L m μ*adjointAction
+  (stepComparison V k j L m μ)ᴴ X)) ∧ ∀ (c:TypeAt V h ell) (x:EventQuery L) (M:Set EventPoint), Matrix.trace (R*regionalCount V h ell c (k+1) (j,μ) L m
   (fourierPosition L (fourierCoefficient L x)) M) = regionalValue V h ell c (k+1) (j,μ) L m x M:= by sorry
 end
 end PalomarChallenge.Part8Draft
@@ -459,204 +459,204 @@ open scoped BigOperators Matrix Kronecker ComplexOrder
 attribute [local instance] Classical.propDecidable
 /-- D062(c). Real 4-by-4 matrices for event bases, metrics and transports. -/ abbrev EventMatrix:= Matrix (Fin 4) (Fin 4) ℝ
 /-- D062(a). Hermitian Pauli matrix representing the real four-vector v. -/ def pauliCarrier (v:EventPoint): Operator (Fin 2):=
-  ∑ α:Fin 4, (v α:ℂ) • pauli α
+  ∑ α:Fin 4, (v α:ℂ)•pauli α
 /-- G024(a). Signed quadratic form with one positive temporal and three negative spatial squares. -/ def minkowskiInterval (v:EventPoint): ℝ:=
-  (v 0)^2 - (v 1)^2 - (v 2)^2 - (v 3)^2
+  (v 0)^2-(v 1)^2-(v 2)^2-(v 3)^2
 /-- N002(b). Coefficient matrix diag(1,−1,−1,−1) of the Pauli determinant. -/ def minkowskiForm:EventMatrix:= Matrix.diagonal ![1,-1,-1,-1]
 /-- N004. A real matrix congruent to the Minkowski form by an invertible real basis change. -/ def IsLorentzMetric (g:EventMatrix): Prop:=
-  ∃ B:EventMatrix, Matrix.det B ≠ 0 ∧ g = Bᵀ * minkowskiForm * B
+  ∃ B:EventMatrix, Matrix.det B≠0 ∧ g=Bᵀ*minkowskiForm*B
 /-- G024(a). S.III.3(ii). Pauli determinant as squared interval. -/ theorem pauli_interval (v:EventPoint): (pauliCarrier v)ᴴ = pauliCarrier v ∧ Matrix.det (pauliCarrier v) = (minkowskiInterval v:ℂ):= by sorry
 section Polar
 variable {ι:Type} [Fintype ι] [DecidableEq ι]
 /-- D062(b.ii). Spectral square root of the positive part of Hermitian A; zero for non-Hermitian A. -/ def positiveSqrt (A:Operator ι): Operator ι:=
   if h:A.IsHermitian then
     let U:Operator ι:= h.eigenvectorUnitary
-    U * Matrix.diagonal (fun i => (Real.sqrt (h.eigenvalues i): ℂ)) * Uᴴ
+    U*Matrix.diagonal (fun i=>(Real.sqrt (h.eigenvalues i): ℂ))*Uᴴ
   else 0
 /-- D062(b.ii). Polar partial isometry of A, using zero inverse on its kernel. -/ def Pol (A:Operator ι): Operator ι:=
   let h:= Matrix.isHermitian_conjTranspose_mul_self A
   let U:Operator ι:= h.eigenvectorUnitary
-  A * U * Matrix.diagonal (fun i => ((Real.sqrt (h.eigenvalues i))⁻¹:ℂ)) * Uᴴ
+  A*U*Matrix.diagonal (fun i=>((Real.sqrt (h.eigenvalues i))⁻¹:ℂ))*Uᴴ
 /-- D062(b.i). Hilbert–Schmidt norm of A. -/ def hsLength (A:Operator ι): ℝ:= Real.sqrt (pairing A A).re
-/-- D062(b.i). Hilbert–Schmidt normalization of A; zero when A is zero. -/ def normalizedQ (A:Operator ι): Operator ι:= (hsLength A:ℂ)⁻¹ • A
+/-- D062(b.i). Hilbert–Schmidt normalization of A; zero when A is zero. -/ def normalizedQ (A:Operator ι): Operator ι:= (hsLength A:ℂ)⁻¹•A
 /-- D062(b.i). Outer product of the normalized operator with itself; zero when A is zero. -/ def normalizedCorner (A:Operator ι): Superoperator ι:=
   rawOuter (normalizedQ A) (normalizedQ A)
 end Polar
 variable (V:ParentDirections) (k:ℕ) (j:Word k)
-/-- N003(a). Predecessor operator embedded in the child grade by the parent direction. -/ def predecessorQ:Operator (FrameIndex (k+1)):= Q k j ⊗ₖ act (V k j) 1
-/-- N003(a); G024(b). The selected Pauli-line component of the predecessor in the child grade. -/ def selectedQ (μ:Fin 4): Operator (FrameIndex (k+1)):= Q k j ⊗ₖ act (pauliLine μ) (act (V k j) 1)
+/-- N003(a). Predecessor operator embedded in the child grade by the parent direction. -/ def predecessorQ:Operator (FrameIndex (k+1)):= Q k j⊗ₖact (V k j) 1
+/-- N003(a); G024(b). The selected Pauli-line component of the predecessor in the child grade. -/ def selectedQ (μ:Fin 4): Operator (FrameIndex (k+1)):= Q k j⊗ₖact (pauliLine μ) (act (V k j) 1)
 /-- G024(b). Polar comparison obtained from the selected and predecessor corner square roots. -/ def polarStep (μ:Fin 4):=
-  Pol (positiveSqrt (normalizedCorner (selectedQ V k j μ)) * positiveSqrt (normalizedCorner (predecessorQ V k j)))
-theorem bures_temporal_ray (V:ParentDirections) (hV:UnitaryDirections V) (k:ℕ) (j:Word k) (μ:Fin 4) (hμ:selectedQ V k j μ ≠ 0): pairing /- G024(b). -/
-  (selectedQ V k j μ) (predecessorQ V k j) = pairing (selectedQ V k j μ) (selectedQ V k j μ) ∧ 0 < (pairing (selectedQ V k j μ) (predecessorQ V k j)).re ∧
-  polarStep V k j μ = (((hsLength (selectedQ V k j μ) * hsLength (predecessorQ V k j): ℝ): ℂ)⁻¹) • rawOuter (selectedQ V k j μ) (predecessorQ V k j) ∧
-  (polarStep V k j μ)ᴴ * polarStep V k j μ = normalizedCorner (predecessorQ V k j) ∧ polarStep V k j μ * (polarStep V k j μ)ᴴ = normalizedCorner (selectedQ V k
+  Pol (positiveSqrt (normalizedCorner (selectedQ V k j μ))*positiveSqrt (normalizedCorner (predecessorQ V k j)))
+theorem bures_temporal_ray (V:ParentDirections) (hV:UnitaryDirections V) (k:ℕ) (j:Word k) (μ:Fin 4) (hμ:selectedQ V k j μ≠0): pairing /- G024(b). -/
+  (selectedQ V k j μ) (predecessorQ V k j)=pairing (selectedQ V k j μ) (selectedQ V k j μ) ∧ 0<(pairing (selectedQ V k j μ) (predecessorQ V k j)).re ∧
+  polarStep V k j μ=(((hsLength (selectedQ V k j μ)*hsLength (predecessorQ V k j): ℝ): ℂ)⁻¹)•rawOuter (selectedQ V k j μ) (predecessorQ V k j) ∧
+  (polarStep V k j μ)ᴴ*polarStep V k j μ=normalizedCorner (predecessorQ V k j) ∧ polarStep V k j μ*(polarStep V k j μ)ᴴ=normalizedCorner (selectedQ V k
   j μ) ∧ adjointAction (polarStep V k j μ) (normalizedCorner (predecessorQ V k j)) = normalizedCorner (selectedQ V k j μ):= by sorry
-theorem receiving_temporal_line (V:ParentDirections) (hV:UnitaryDirections V) (k:ℕ) (j:Word k) (μ:Fin 4) (hμ:selectedQ V k j μ ≠ 0): /- G024(b). -/
-  normalizedCorner (selectedQ V k j μ) = frameCorner (k+1) (j,μ) ∧ adjointAction (liftWindow k (windowLeft μ))ᴴ (normalizedCorner (selectedQ V k j μ)) =
+theorem receiving_temporal_line (V:ParentDirections) (hV:UnitaryDirections V) (k:ℕ) (j:Word k) (μ:Fin 4) (hμ:selectedQ V k j μ≠0): /- G024(b). -/
+  normalizedCorner (selectedQ V k j μ)=frameCorner (k+1) (j,μ) ∧ adjointAction (liftWindow k (windowLeft μ))ᴴ (normalizedCorner (selectedQ V k j μ)) =
   frameCorner (k+1) (j,0) ∧ adjointAction (windowLeft μ)ᴴ (pauliLine μ) = pauliLine 0:= by sorry
 /-- D064(a.ii). Diagonal restriction of S in the matrix-unit basis of window operator space. -/ def recordRestriction (S:Superoperator WindowIndex): Superoperator WindowIndex:=
-  ∑ α:WindowIndex × WindowIndex, T α α * S * T α α
-/-- G028(c). S.III.2(iv). Diagonal corners fix the restriction. -/ theorem record_restriction_unique (S Y:Superoperator WindowIndex): (Y ∈ Submodule.span ℂ (Set.range (fun α:WindowIndex × WindowIndex => (T α α:
+  ∑ α:WindowIndex×WindowIndex, T α α*S*T α α
+/-- G028(c). S.III.2(iv). Diagonal corners fix the restriction. -/ theorem record_restriction_unique (S Y:Superoperator WindowIndex): (Y∈Submodule.span ℂ (Set.range (fun α:WindowIndex×WindowIndex=>(T α α:
   Superoperator WindowIndex))) ∧ ∀ α, T α α * Y * T α α = T α α * S * T α α) ↔ Y = recordRestriction S:= by sorry
-/-- G028(c). S.III.2(iii–iv). Restrict the transported curvature. -/ theorem record_curvature (V:ParentDirections) (k:ℕ) (j:Word k) (L:ℕ) (η:Word L) (μ ν:Fin 4) (α:WindowIndex × WindowIndex): act
+/-- G028(c). S.III.2(iii–iv). Restrict the transported curvature. -/ theorem record_curvature (V:ParentDirections) (k:ℕ) (j:Word k) (L:ℕ) (η:Word L) (μ ν:Fin 4) (α:WindowIndex×WindowIndex): act
   (recordRestriction (representedCurvature V k j L η μ ν)) (E α.1 α.2) = marginalComponent V k j L η μ ν α α • E α.1 α.2:= by sorry
-/-- D064(a.iii). Sums w over histories whose event coordinates lie in the selected region M. -/ def eventPushforward (L:ℕ) (x:EventQuery L) (w:Word L → ℂ) (M:Set EventPoint): ℂ:= ∑ η:Word L, if x η ∈ M then w η else 0
+/-- D064(a.iii). Sums w over histories whose event coordinates lie in the selected region M. -/ def eventPushforward (L:ℕ) (x:EventQuery L) (w:Word L→ℂ) (M:Set EventPoint): ℂ:= ∑ η:Word L, if x η∈M then w η else 0
 /-- G028(c), D057(c). S.III.2(i). Unique projection onto all histories in a region. -/
-theorem event_projector (L:ℕ) (x:EventQuery L) (M:Set EventPoint): eventProjection L x M = (∑ η:Word L, if x η ∈ M then E η η else 0) ∧ ∀ P:
+theorem event_projector (L:ℕ) (x:EventQuery L) (M:Set EventPoint): eventProjection L x M=(∑ η:Word L, if x η∈M then E η η else 0) ∧ ∀ P:
   Operator (Word L), (∀ η, P * E η η = if x η ∈ M then E η η else 0) ↔ P = eventProjection L x M:= by sorry
-/-- D061(a). Diagonal record operator with scalar component o at each continuation label. -/ def recordObservable (L:ℕ) (o:Word L → ℂ): Operator (Word L):= Matrix.diagonal o
+/-- D061(a). Diagonal record operator with scalar component o at each continuation label. -/ def recordObservable (L:ℕ) (o:Word L→ℂ): Operator (Word L):= Matrix.diagonal o
 /-- D061(a). Record operator tensored with the identity on all carrier factors. -/ def recordLift (L m:ℕ) (A:Operator (Word L)):=
-  A ⊗ₖ (1:Operator (Copies SourceIndex m))
-/-- D061(c). Joint-state trace of a record component selected by event region M. -/ def eventNumerator (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (o:Word L → ℂ) (M:Set EventPoint): ℂ:=
-  Matrix.trace (R * recordLift L m (eventProjection L x M * recordObservable L o))
-/-- D061(b). Joint-state trace of the event-region projector lifted to all carrier factors. -/ def eventWeight (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (M:Set EventPoint): ℂ:=
-  eventNumerator L m R x (fun _ => 1) M
-/-- D061(c). Singleton-event numerator divided by its weight, used at positive event weight. -/ def snapshotValue (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (o:Word L → ℂ) (p:EventPoint): ℂ:=
-  eventNumerator L m R x o {p} / eventWeight L m R x {p}
-/-- C043(a). S.III.2(v). Regional trace as a sum over histories. -/ theorem snapshot_reduction (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (o:Word L → ℂ) (M:Set EventPoint):
+  A⊗ₖ(1:Operator (Copies SourceIndex m))
+/-- D061(c). Joint-state trace of a record component selected by event region M. -/ def eventNumerator (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (o:Word L→ℂ) (M:Set EventPoint): ℂ:=
+  Matrix.trace (R*recordLift L m (eventProjection L x M*recordObservable L o))
+/-- D061(b). Joint-state trace of the event-region projector lifted to all carrier factors. -/ def eventWeight (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (M:Set EventPoint): ℂ:=
+  eventNumerator L m R x (fun _=>1) M
+/-- D061(c). Singleton-event numerator divided by its weight, used at positive event weight. -/ def snapshotValue (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (o:Word L→ℂ) (p:EventPoint): ℂ:=
+  eventNumerator L m R x o {p}/eventWeight L m R x {p}
+/-- C043(a). S.III.2(v). Regional trace as a sum over histories. -/ theorem snapshot_reduction (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (o:Word L→ℂ) (M:Set EventPoint):
   eventNumerator L m R x o M = ∑ η:Word L, if x η ∈ M then o η * Matrix.trace (R * recordLift L m (E η η)) else 0:= by sorry
-/-- G028(c). S.III.2(v). Pushforward of the weighted history sum. -/ theorem event_pushforward (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (o:Word L → ℂ) (M:Set EventPoint):
+/-- G028(c). S.III.2(v). Pushforward of the weighted history sum. -/ theorem event_pushforward (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (o:Word L→ℂ) (M:Set EventPoint):
   eventNumerator L m R x o M = eventPushforward L x (fun η => Matrix.trace (R * recordLift L m (E η η)) * o η) M:= by sorry
-/-- C043(a), G028(c). S.III.2(vi). Unique conditional value at positive weight. -/ theorem snapshot_unique (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (x:EventQuery L) (o:Word L → ℂ) (p:EventPoint) (hp:0 <
-  (eventWeight L m R x {p}).re): eventWeight L m R x {p} * snapshotValue L m R x o p = eventNumerator L m R x o {p} ∧ ∃! z:ℂ, eventWeight L m R x {p} * z =
+/-- C043(a), G028(c). S.III.2(vi). Unique conditional value at positive weight. -/ theorem snapshot_unique (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (x:EventQuery L) (o:Word L→ℂ) (p:EventPoint) (hp:0 <
+  (eventWeight L m R x {p}).re): eventWeight L m R x {p}*snapshotValue L m R x o p=eventNumerator L m R x o {p} ∧ ∃! z:ℂ, eventWeight L m R x {p}*z =
   eventNumerator L m R x o {p}:= by sorry
 /-- D062(b.iii). Prefix record normalized by its trace, with the state interpretation at positive trace. -/ def futureRecord (L:ℕ):=
-  (Matrix.trace (prefixMatrix V k j L))⁻¹ • prefixMatrix V k j L
-/-- D062(b.iii). Future-grade operator coordinates together with their continuation labels. -/ abbrev FutureIndex (k L:ℕ):= (FrameIndex (k+L) × FrameIndex (k+L)) × Word L
+  (Matrix.trace (prefixMatrix V k j L))⁻¹•prefixMatrix V k j L
+/-- D062(b.iii). Future-grade operator coordinates together with their continuation labels. -/ abbrev FutureIndex (k L:ℕ):= (FrameIndex (k+L)×FrameIndex (k+L))×Word L
 /-- D062(b.iii). Maps each continuation label to its normalized future-frame vector with the same record. -/ def futureInclusion (k:ℕ) (j:Word k) (L:ℕ): Matrix (FutureIndex k L) (Word L) ℂ:= fun (a,η) ξ =>
-  if η = ξ then vec (normalizedQ (Q (k+L) (appendWord j L η))) a else 0
+  if η=ξ then vec (normalizedQ (Q (k+L) (appendWord j L η))) a else 0
 /-- D062(b.iii). Conjugates the record matrix into the coherent future-frame representation. -/ def futureAssembly (k:ℕ) (j:Word k) (L:ℕ) (R:Operator (Word L)):=
-  futureInclusion k j L * R * (futureInclusion k j L)ᴴ
+  futureInclusion k j L*R*(futureInclusion k j L)ᴴ
 /-- D062(b.iii). Future-frame representation of the trace-normalized prefix record. -/ def futureState (L:ℕ):=
   futureAssembly k j L (futureRecord V k j L)
-theorem future_rank (k:ℕ) (j:Word k) (L:ℕ) (R:Operator (Word L)): (futureAssembly k j L R).rank = R.rank ∧ (R.PosSemidef → (futureAssembly k j L /- C043(b). -/
+theorem future_rank (k:ℕ) (j:Word k) (L:ℕ) (R:Operator (Word L)): (futureAssembly k j L R).rank=R.rank ∧ (R.PosSemidef→(futureAssembly k j L /- C043(b). -/
   R).PosSemidef) ∧ Matrix.trace (futureAssembly k j L R) = Matrix.trace R:= by sorry
-/-- C043(c). Separates the first branch symbol from the rest of a continuation. -/ def splitFirst:(n:ℕ) → Word (n+1) → Fin 4 × Word n | 0, ((),μ) => (μ,()) | n+1, (η,ν) => let (μ,ξ):= splitFirst n η; (μ,(ξ,ν))
-/-- C043(c). Regroups one future symbol into the current history at fixed total length. -/ def recordRegroup (k n:ℕ): Word k × Word (n+1) ≃ Word (k+1) × Word n where
-  toFun:= fun (j,η) => let (μ,ξ):= splitFirst n η; ((j,μ),ξ)
-  invFun:= fun ((j,μ),ξ) => (j,firstWord n μ ξ)
+/-- C043(c). Separates the first branch symbol from the rest of a continuation. -/ def splitFirst:(n:ℕ)→Word (n+1)→Fin 4×Word n | 0, ((),μ)=>(μ,()) | n+1, (η,ν)=>let (μ,ξ):= splitFirst n η; (μ,(ξ,ν))
+/-- C043(c). Regroups one future symbol into the current history at fixed total length. -/ def recordRegroup (k n:ℕ): Word k×Word (n+1) ≃ Word (k+1)×Word n where
+  toFun:= fun (j,η)=>let (μ,ξ):= splitFirst n η; ((j,μ),ξ)
+  invFun:= fun ((j,μ),ξ)=>(j,firstWord n μ ξ)
   left_inv:= by sorry
   right_inv:= by sorry
-/-- C043(c). Permutation matrix implementing the history/future regrouping. -/ def regroupMatrix (k n:ℕ): Matrix (Word (k+1) × Word n) (Word k × Word (n+1)) ℂ:=
-  fun b a => if recordRegroup k n a = b then 1 else 0
-theorem record_regroup (k n:ℕ): (∀ j μ η, recordRegroup k n (j,firstWord n μ η) = ((j,μ),η)) ∧ (regroupMatrix k n)ᴴ * regroupMatrix k n = 1 ∧ /- C043(c). -/
+/-- C043(c). Permutation matrix implementing the history/future regrouping. -/ def regroupMatrix (k n:ℕ): Matrix (Word (k+1)×Word n) (Word k×Word (n+1)) ℂ:=
+  fun b a=>if recordRegroup k n a=b then 1 else 0
+theorem record_regroup (k n:ℕ): (∀ j μ η, recordRegroup k n (j,firstWord n μ η)=((j,μ),η)) ∧ (regroupMatrix k n)ᴴ*regroupMatrix k n=1 ∧ /- C043(c). -/
   regroupMatrix k n * (regroupMatrix k n)ᴴ = 1 ∧ Fintype.card (Word k × Word (n+1)) = 4^(k+n+1) ∧ Fintype.card (Word (k+1) × Word n) = 4^(k+n+1):= by sorry
 /-- D062(c). Event coordinates, an embedding of real directions and real branch transports to be realized. -/ structure EventRepresentation where
-  events:(k:ℕ) → Word k → (L:ℕ) → EventQuery L
-  tangent:(k:ℕ) → Word k → EventPoint →ₗ[ℝ] WindowOperator
-  transport:(k:ℕ) → Word k → Fin 4 → EventMatrix
+  events:(k:ℕ)→Word k→(L:ℕ)→EventQuery L
+  tangent:(k:ℕ)→Word k→EventPoint →ₗ[ℝ] WindowOperator
+  transport:(k:ℕ)→Word k→Fin 4→EventMatrix
 variable (g:EventRepresentation) (k:ℕ) (j:Word k) (L:ℕ) (η:Word L)
-/-- D062(f). Selects the μ block, subtracts its one-hop origin and applies the branch transport. -/ def advanceEventObservable (n:ℕ) (μ:Fin 4) (A:Fin 4 → Operator (Word (n+1))): Fin 4 → Operator (Word n):=
-  fun α => ∑ β:Fin 4, (g.transport k j μ α β:ℂ) • ((A β).submatrix (firstWord n μ) (firstWord n μ) -
-      (g.events k j 1 ((),μ) β:ℂ) • (1:Operator (Word n)))
-/-- D062(f). Selected μ block of a lifted coordinate observable before rebasing. -/ def selectedCoordinate (n m:ℕ) (μ α:Fin 4): Operator (Word n × Copies SourceIndex m):=
-  fun (η,a) (ξ,b) => recordLift (n+1) m (coordinateObservable (n+1) (g.events k j (n+1)) α) (firstWord n μ η,a) (firstWord n μ ξ,b)
-/-- G021, G025(a). S.III.3(vi)(b). Coordinate operator in the Fourier basis. -/ theorem coordinate_fourier (g:EventRepresentation) (k:ℕ) (j:Word k) (L:ℕ) (α:Fin 4): coordinateObservable L (g.events k j L) α = ∑ s:Word L,
+/-- D062(f). Selects the μ block, subtracts its one-hop origin and applies the branch transport. -/ def advanceEventObservable (n:ℕ) (μ:Fin 4) (A:Fin 4→Operator (Word (n+1))): Fin 4→Operator (Word n):=
+  fun α=>∑ β:Fin 4, (g.transport k j μ α β:ℂ)•((A β).submatrix (firstWord n μ) (firstWord n μ) -
+      (g.events k j 1 ((),μ) β:ℂ)•(1:Operator (Word n)))
+/-- D062(f). Selected μ block of a lifted coordinate observable before rebasing. -/ def selectedCoordinate (n m:ℕ) (μ α:Fin 4): Operator (Word n×Copies SourceIndex m):=
+  fun (η,a) (ξ,b)=>recordLift (n+1) m (coordinateObservable (n+1) (g.events k j (n+1)) α) (firstWord n μ η,a) (firstWord n μ ξ,b)
+/-- G021, G025(a). S.III.3(vi)(b). Coordinate operator in the Fourier basis. -/ theorem coordinate_fourier (g:EventRepresentation) (k:ℕ) (j:Word k) (L:ℕ) (α:Fin 4): coordinateObservable L (g.events k j L) α=∑ s:Word L,
   (fourierCoefficient L (g.events k j L) α s:ℂ) • Matrix.diagonal (fun η => (fourierKernel L s η:ℂ)):= by sorry
-/-- D062(d). Matrix whose columns are the four one-hop event displacement vectors. -/ def eventBasis:EventMatrix:= fun α μ => g.events k j (L+1) (η,μ) α - g.events k j L η α
+/-- D062(d). Matrix whose columns are the four one-hop event displacement vectors. -/ def eventBasis:EventMatrix:= fun α μ=>g.events k j (L+1) (η,μ) α-g.events k j L η α
 /-- D062(d). Minkowski form represented through the inverse event-basis matrix. -/ def leafMetric:=
-  ((eventBasis g k j L η)⁻¹)ᵀ * minkowskiForm * (eventBasis g k j L η)⁻¹
+  ((eventBasis g k j L η)⁻¹)ᵀ*minkowskiForm*(eventBasis g k j L η)⁻¹
 /-- D063(a). Commutator of the two real event-direction transports. -/ def tangentCurvature (μ ν:Fin 4):=
-  g.transport k j μ * g.transport k j ν - g.transport k j ν * g.transport k j μ
+  g.transport k j μ*g.transport k j ν-g.transport k j ν*g.transport k j μ
 /-- D063(a). Closed product of two real transports and their inverses. -/ def tangentLoop (μ ν:Fin 4):=
-  g.transport k j μ * g.transport k j ν * (g.transport k j μ)⁻¹ * (g.transport k j ν)⁻¹
+  g.transport k j μ*g.transport k j ν*(g.transport k j μ)⁻¹*(g.transport k j ν)⁻¹
 /-- D063(a). Comparison of the two successive-advance orders μν and νμ. -/ def successiveWindowLoop (μ ν:Fin 4):=
-  pathComparison V k j 2 (((),ν),μ) * (pathComparison V k j 2 (((),μ),ν))ᴴ
-/-- D062(e). Squared interval to a reference event in the represented displacement basis. -/ def geometricIntervalComponents (reference:EventPoint): Word L → ℂ:= fun η =>
-  (minkowskiInterval ((eventBasis g k j L η)⁻¹ *ᵥ (g.events k j L η - reference)): ℂ)
+  pathComparison V k j 2 (((),ν),μ)*(pathComparison V k j 2 (((),μ),ν))ᴴ
+/-- D062(e). Squared interval to a reference event in the represented displacement basis. -/ def geometricIntervalComponents (reference:EventPoint): Word L→ℂ:= fun η =>
+  (minkowskiInterval ((eventBasis g k j L η)⁻¹ *ᵥ (g.events k j L η-reference)): ℂ)
 /-- D063(b). Curvature components after transforming both endomorphism and both plane indices. -/ def leafRiemann (α β γ δ:Fin 4): ℝ:=
-  ∑ μ:Fin 4, ∑ ν:Fin 4, ∑ a:Fin 4, ∑ b:Fin 4, eventBasis g k j L η α a * tangentCurvature g (k+L) (appendWord j L η) μ ν a b *
-    (eventBasis g k j L η)⁻¹ b β * (eventBasis g k j L η)⁻¹ μ γ * (eventBasis g k j L η)⁻¹ ν δ
-/-- D063(b). Ricci contraction of the represented curvature components. -/ def leafRicci:EventMatrix:= fun α β => ∑ γ:Fin 4, leafRiemann g k j L η γ α γ β
+  ∑ μ:Fin 4, ∑ ν:Fin 4, ∑ a:Fin 4, ∑ b:Fin 4, eventBasis g k j L η α a*tangentCurvature g (k+L) (appendWord j L η) μ ν a b *
+    (eventBasis g k j L η)⁻¹ b β*(eventBasis g k j L η)⁻¹ μ γ*(eventBasis g k j L η)⁻¹ ν δ
+/-- D063(b). Ricci contraction of the represented curvature components. -/ def leafRicci:EventMatrix:= fun α β=>∑ γ:Fin 4, leafRiemann g k j L η γ α γ β
 /-- D063(b). Contraction of the represented Ricci matrix with the inverse represented metric. -/ def leafScalar:ℝ:=
-  ∑ α:Fin 4, ∑ β:Fin 4, (leafMetric g k j L η)⁻¹ α β * leafRicci g k j L η α β
+  ∑ α:Fin 4, ∑ β:Fin 4, (leafMetric g k j L η)⁻¹ α β*leafRicci g k j L η α β
 /-- D063(b). Represented Ricci matrix minus half its scalar contraction times the represented metric. -/ def leafEinstein:=
-  leafRicci g k j L η - (leafScalar g k j L η / 2) • leafMetric g k j L η
+  leafRicci g k j L η-(leafScalar g k j L η/2)•leafMetric g k j L η
 /-- G027(a). Represented curvature with the first index lowered by the represented metric. -/ def loweredRiemann (α β γ δ:Fin 4): ℝ:=
-  ∑ a:Fin 4, leafMetric g k j L η α a * leafRiemann g k j L η a β γ δ
-/-- G027(a). Algebraic curvature symmetries: pair antisymmetry, pair interchange and the cyclic identity. -/ def RiemannSymmetries (R:Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ): Prop:=
-  (∀ a b c d, R a b c d = -R b a c d) ∧
-  (∀ a b c d, R a b c d = -R a b d c) ∧
-  (∀ a b c d, R a b c d = R c d a b) ∧
-  (∀ a b c d, R a b c d + R a c d b + R a d b c = 0)
+  ∑ a:Fin 4, leafMetric g k j L η α a*leafRiemann g k j L η a β γ δ
+/-- G027(a). Algebraic curvature symmetries: pair antisymmetry, pair interchange and the cyclic identity. -/ def RiemannSymmetries (R:Fin 4→Fin 4→Fin 4→Fin 4→ℝ): Prop:=
+  (∀ a b c d, R a b c d=-R b a c d) ∧
+  (∀ a b c d, R a b c d=-R a b d c) ∧
+  (∀ a b c d, R a b c d=R c d a b) ∧
+  (∀ a b c d, R a b c d+R a c d b+R a d b c=0)
 /-- G028(a). S.III.3(iv). Real source coefficients to be constructed independently from the window defects. -/ abbrev sourceCoefficients (D:Fin 4 → Fin 4 → Superoperator WindowIndex): EventMatrix:= by sorry
 /-- G028(a). S.III.3(iv). Derived common normalization required by the source identity. -/ abbrev sourceNormalization:ℝ:= by sorry
 /-- N005. Independent source coefficients of the actual defect family in its intrinsic Pauli basis. -/ def intrinsicSource:EventMatrix:=
   sourceCoefficients (windowDefect V k j)
 /-- D064(a). Intrinsic source matrix transformed covariantly into the event-coordinate basis. -/ def leafSource:=
-  ((eventBasis g k j L η)⁻¹)ᵀ * intrinsicSource V (k+L) (appendWord j L η) * (eventBasis g k j L η)⁻¹
+  ((eventBasis g k j L η)⁻¹)ᵀ*intrinsicSource V (k+L) (appendWord j L η)*(eventBasis g k j L η)⁻¹
 /-- D064(a). Diagonal record of one represented source component. -/ def sourceRecord (α β:Fin 4):=
-  recordObservable L (fun η => (leafSource V g k j L η α β:ℂ))
+  recordObservable L (fun η=>(leafSource V g k j L η α β:ℂ))
 /-- D063(c). Diagonal record of one represented temporal-direction component. -/ def temporalRecord (α:Fin 4):=
-  recordObservable L (fun η => (eventBasis g k j L η α 0:ℂ))
+  recordObservable L (fun η=>(eventBasis g k j L η α 0:ℂ))
 /-- D063(c). Diagonal record of one event-coordinate component of the closed transport loop. -/ def holonomyRecord (μ ν α β:Fin 4):= recordObservable L (fun η =>
-  ((eventBasis g k j L η * tangentLoop g (k+L) (appendWord j L η) μ ν * (eventBasis g k j L η)⁻¹) α β:ℂ))
+  ((eventBasis g k j L η*tangentLoop g (k+L) (appendWord j L η) μ ν*(eventBasis g k j L η)⁻¹) α β:ℂ))
 /-- D064(a). Diagonal record of one represented Einstein component. -/ def einsteinRecord (α β:Fin 4):=
-  recordObservable L (fun η => (leafEinstein g k j L η α β:ℂ))
+  recordObservable L (fun η=>(leafEinstein g k j L η α β:ℂ))
 /-- G025(a); G026(a); G026(b); G027(a). Requirements for generated coordinates, Lorentz transports, loop agreement and curvature symmetries. -/ structure RealizesGeometry (V:ParentDirections) (g:EventRepresentation): Prop where
-  origin:∀ k j, g.events k j 0 () = 0
-  update:∀ k j n μ α, coordinateObservable n (g.events (k+1) (j,μ) n) α = advanceEventObservable g k j n μ
-        (fun β => coordinateObservable (n+1) (g.events k j (n+1)) β) α
-  nondegenerate:∀ k j L η, Matrix.det (eventBasis g k j L η) ≠ 0
+  origin:∀ k j, g.events k j 0 ()=0
+  update:∀ k j n μ α, coordinateObservable n (g.events (k+1) (j,μ) n) α=advanceEventObservable g k j n μ
+        (fun β=>coordinateObservable (n+1) (g.events k j (n+1)) β) α
+  nondegenerate:∀ k j L η, Matrix.det (eventBasis g k j L η)≠0
   tangent_injective:∀ k j, Function.Injective (g.tangent k j)
-  temporal_line:∀ k j, g.tangent k j ![1,0,0,0] = pauliLine 0
-  step_action:∀ k j μ v, act (barred (childWindow V k j μ)) (g.tangent k j v) = g.tangent k j (g.transport k j μ *ᵥ v)
-  step_invertible:∀ k j μ, Matrix.det (g.transport k j μ) ≠ 0
-  metric_compatible:∀ k j μ, (g.transport k j μ)ᵀ * minkowskiForm * g.transport k j μ = minkowskiForm
-  successive_loop:∀ k j μ ν v, act (barred (successiveWindowLoop V k j μ ν)) (g.tangent k j v) = g.tangent k j (tangentLoop g k j μ ν *ᵥ v)
-  common_event_metric:∀ k j L η ξ, g.events k j L η = g.events k j L ξ → leafMetric g k j L η = leafMetric g k j L ξ
+  temporal_line:∀ k j, g.tangent k j ![1,0,0,0]=pauliLine 0
+  step_action:∀ k j μ v, act (barred (childWindow V k j μ)) (g.tangent k j v)=g.tangent k j (g.transport k j μ *ᵥ v)
+  step_invertible:∀ k j μ, Matrix.det (g.transport k j μ)≠0
+  metric_compatible:∀ k j μ, (g.transport k j μ)ᵀ*minkowskiForm*g.transport k j μ=minkowskiForm
+  successive_loop:∀ k j μ ν v, act (barred (successiveWindowLoop V k j μ ν)) (g.tangent k j v)=g.tangent k j (tangentLoop g k j μ ν *ᵥ v)
+  common_event_metric:∀ k j L η ξ, g.events k j L η=g.events k j L ξ→leafMetric g k j L η=leafMetric g k j L ξ
   riemann_symmetries:∀ k j L η, RiemannSymmetries (loweredRiemann g k j L η)
 /-- G026(c). S.III.3(iii). Tangent and window actions agree under the embedding. -/
 theorem geometric_common_action (V:ParentDirections) (hV:UnitaryDirections V) (g:EventRepresentation) (hg:RealizesGeometry V g) (k:ℕ) (j:Word
-  k) (μ ν:Fin 4) (v:EventPoint): act (windowCurvature V k j μ ν) (g.tangent k j v) = g.tangent k j (tangentCurvature g k j μ ν *ᵥ v) ∧ act (windowDefect V
+  k) (μ ν:Fin 4) (v:EventPoint): act (windowCurvature V k j μ ν) (g.tangent k j v)=g.tangent k j (tangentCurvature g k j μ ν *ᵥ v) ∧ act (windowDefect V
   k j μ ν) (g.tangent k j v) = g.tangent k j ((tangentLoop g k j μ ν - 1) *ᵥ v):= by sorry
 /-- G026(d). S.III.3(iii), S.IV.2(i). An active sector detects nonzero tangent curvature on the same face. -/
 theorem defect_type_detects_geometry (V:ParentDirections) (hV:UnitaryDirections V) (g:EventRepresentation) (hg:RealizesGeometry V g) (k:ℕ) (j:
-  Word k) (μ ν:Fin 4) (hμν:μ < ν) (v:EventPoint) (hv:tangentCurvature g k j μ ν *ᵥ v ≠ 0): ∃ c:TypeAt V k j, ∃ X:WindowOperator, act c.val (act
+  Word k) (μ ν:Fin 4) (hμν:μ<ν) (v:EventPoint) (hv:tangentCurvature g k j μ ν *ᵥ v≠0): ∃ c:TypeAt V k j, ∃ X:WindowOperator, act c.val (act
   (windowDefect V k j μ ν) X) ≠ 0:= by sorry
-/-- D063(c). Event-conditioned componentwise average of the represented metric, at positive weight. -/ def reducedMetric (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (p:EventPoint): EventMatrix:=
-  fun α β => (snapshotValue L m R (g.events k j L) (fun η => (leafMetric g k j L η α β:ℂ)) p).re
-/-- D063(c). Event-conditioned componentwise average of the represented Ricci matrix, at positive weight. -/ def reducedRicci (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (p:EventPoint): EventMatrix:=
-  fun α β => (snapshotValue L m R (g.events k j L) (fun η => (leafRicci g k j L η α β:ℂ)) p).re
-/-- D063(d). Contraction of reduced Ricci with the inverse reduced metric. -/ def reducedScalar (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L × Copies SourceIndex m)) (p:EventPoint): ℝ:=
-  ∑ α:Fin 4, ∑ β:Fin 4, (reducedMetric g k j L m R p)⁻¹ α β * reducedRicci g k j L m R p α β
+/-- D063(c). Event-conditioned componentwise average of the represented metric, at positive weight. -/ def reducedMetric (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (p:EventPoint): EventMatrix:=
+  fun α β=>(snapshotValue L m R (g.events k j L) (fun η=>(leafMetric g k j L η α β:ℂ)) p).re
+/-- D063(c). Event-conditioned componentwise average of the represented Ricci matrix, at positive weight. -/ def reducedRicci (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (p:EventPoint): EventMatrix:=
+  fun α β=>(snapshotValue L m R (g.events k j L) (fun η=>(leafRicci g k j L η α β:ℂ)) p).re
+/-- D063(d). Contraction of reduced Ricci with the inverse reduced metric. -/ def reducedScalar (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L×Copies SourceIndex m)) (p:EventPoint): ℝ:=
+  ∑ α:Fin 4, ∑ β:Fin 4, (reducedMetric g k j L m R p)⁻¹ α β*reducedRicci g k j L m R p α β
 /-- G027(b). S.III.3(iii,vi). Reduced Lorentz metric and Einstein contraction. -/
 theorem reduced_geometry (V:ParentDirections) (g:EventRepresentation) (hg:RealizesGeometry V g) (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word L
-  × Copies SourceIndex m)) (hR:R.PosSemidef) (p:EventPoint) (hp:0 < (eventWeight L m R (g.events k j L) {p}).re): IsLorentzMetric (reducedMetric g k j L
-  m R p) ∧ ∀ α β, (snapshotValue L m R (g.events k j L) (fun η => (leafEinstein g k j L η α β:ℂ)) p).re = reducedRicci g k j L m R p α β - reducedScalar g k j
+ ×Copies SourceIndex m)) (hR:R.PosSemidef) (p:EventPoint) (hp:0<(eventWeight L m R (g.events k j L) {p}).re): IsLorentzMetric (reducedMetric g k j L
+  m R p) ∧ ∀ α β, (snapshotValue L m R (g.events k j L) (fun η=>(leafEinstein g k j L η α β:ℂ)) p).re=reducedRicci g k j L m R p α β-reducedScalar g k j
   L m R p / 2 * reducedMetric g k j L m R p α β:= by sorry
 /-- G028(b). Nonzero derived normalization and the Einstein–source identity at every represented frame. -/ def FieldIdentity:Prop:=
-  sourceNormalization ≠ 0 ∧ ∀ k j L η, leafEinstein g k j L η = sourceNormalization • leafSource V g k j L η
+  sourceNormalization≠0 ∧ ∀ k j L η, leafEinstein g k j L η=sourceNormalization•leafSource V g k j L η
 /-- G028(c). S.III.3(iv). Reduction preserves the assumed field identity. -/ theorem field_pushforward (V:ParentDirections) (g:EventRepresentation) (hfield:FieldIdentity V g) (k:ℕ) (j:Word k) (L m:ℕ) (R:Operator (Word
-  L × Copies SourceIndex m)) (α β:Fin 4): einsteinRecord g k j L α β = (sourceNormalization:ℂ) • sourceRecord V g k j L α β ∧ (∀ M:Set EventPoint,
-  eventNumerator L m R (g.events k j L) (fun η => (leafEinstein g k j L η α β:ℂ)) M = (sourceNormalization:ℂ) * eventNumerator L m R (g.events k j L) (fun η
-  => (leafSource V g k j L η α β:ℂ)) M) ∧ ∀ p:EventPoint, snapshotValue L m R (g.events k j L) (fun η => (leafEinstein g k j L η α β:ℂ)) p =
+  L×Copies SourceIndex m)) (α β:Fin 4): einsteinRecord g k j L α β=(sourceNormalization:ℂ)•sourceRecord V g k j L α β ∧ (∀ M:Set EventPoint,
+  eventNumerator L m R (g.events k j L) (fun η=>(leafEinstein g k j L η α β:ℂ)) M=(sourceNormalization:ℂ)*eventNumerator L m R (g.events k j L) (fun η
+ =>(leafSource V g k j L η α β:ℂ)) M) ∧ ∀ p:EventPoint, snapshotValue L m R (g.events k j L) (fun η=>(leafEinstein g k j L η α β:ℂ)) p =
   (sourceNormalization:ℂ) * snapshotValue L m R (g.events k j L) (fun η => (leafSource V g k j L η α β:ℂ)) p:= by sorry
-/-- G029. Realizes parent directions by complete ambient comparisons with unchanged local compression. -/ def AmbientWindowRealization (I:Type) (S:ℕ → FiniteSupport I) (V:ParentDirections): Prop:= ∀ k j,
+/-- G029. Realizes parent directions by complete ambient comparisons with unchanged local compression. -/ def AmbientWindowRealization (I:Type) (S:ℕ→FiniteSupport I) (V:ParentDirections): Prop:= ∀ k j,
   ∃ (e:WindowHilbert →ₗᵢ[ℂ] HSColumns I)
     (W:WindowHilbert ≃ₗᵢ[ℂ] WindowHilbert)
-    (U:HSColumns I ≃ₗᵢ[ℂ] HSColumns I), (∀ x, compression (S k).space (e x) = 0) ∧ U ∈ completionEnsemble (S k).space (LinearIsometryEquiv.refl ℂ _) ∧
-    (∀ x a, W x a = (V k j *ᵥ fun b => x b) a) ∧ ∀ x, U (e x) = e (W x)
+    (U:HSColumns I ≃ₗᵢ[ℂ] HSColumns I), (∀ x, compression (S k).space (e x)=0) ∧ U∈completionEnsemble (S k).space (LinearIsometryEquiv.refl ℂ _) ∧
+    (∀ x a, W x a=(V k j *ᵥ fun b=>x b) a) ∧ ∀ x, U (e x)=e (W x)
 /-- G029; G022. Unique positive receiving joint operator reproducing every selected trace and regional count. -/ def PathSnapshotContract:Prop:=
   ∀ h (ell:Word h) k (j:Word k) n m μ,
-    ∃! R:Operator (Word n × Copies SourceIndex m), R.PosSemidef ∧
-      (∀ X, Matrix.trace (R * X) = Matrix.trace (selectedIncoming V h ell k j n m μ * adjointAction (stepComparison V k j n m μ)ᴴ X)) ∧
-      ∀ (c:TypeAt V h ell) (M:Set EventPoint), Matrix.trace (R * regionalCount V h ell c (k+1) (j,μ) n m (g.events (k+1) (j,μ) n) M) =
+    ∃! R:Operator (Word n×Copies SourceIndex m), R.PosSemidef ∧
+      (∀ X, Matrix.trace (R*X)=Matrix.trace (selectedIncoming V h ell k j n m μ*adjointAction (stepComparison V k j n m μ)ᴴ X)) ∧
+      ∀ (c:TypeAt V h ell) (M:Set EventPoint), Matrix.trace (R*regionalCount V h ell c (k+1) (j,μ) n m (g.events (k+1) (j,μ) n) M) =
         regionalValue V h ell c (k+1) (j,μ) n m (g.events (k+1) (j,μ) n) M
-/-- G028(d); G029. One family realizes support advances, window flows and event geometry with unique curvature and source coefficients. -/ def RealizesStartingRules (I:Type) [Infinite I] (S:ℕ → FiniteSupport I) (r:∀ k, SupportAdvance (S k)) (V:ParentDirections) (g :
-  EventRepresentation): Prop:= (S 0).space = initialSupport I ∧
-      (∀ k, (S (k+1)).space = forwardSupport (S k).space (r k).direction) ∧
+/-- G028(d); G029. One family realizes support advances, window flows and event geometry with unique curvature and source coefficients. -/ def RealizesStartingRules (I:Type) [Infinite I] (S:ℕ→FiniteSupport I) (r:∀ k, SupportAdvance (S k)) (V:ParentDirections) (g :
+  EventRepresentation): Prop:= (S 0).space=initialSupport I ∧
+      (∀ k, (S (k+1)).space=forwardSupport (S k).space (r k).direction) ∧
       (∀ k, Nonempty (EuclideanSpace ℂ (FrameIndex k) ≃ₗᵢ[ℂ] (S k).space)) ∧ UnitaryDirections V ∧ AmbientWindowRealization I S V ∧
       RealizesGeometry V g ∧ FieldIdentity V g ∧ PathSnapshotContract V g ∧
-      (∀ a κ:ℝ, (∀ k j L η, leafRicci g k j L η - (a * leafScalar g k j L η) • leafMetric g k j L η = κ • leafSource V g k j L η) ↔ a = 1/2 ∧ κ = 1) ∧
-      (∃ k j μ ν, μ < ν ∧ ∃ v:EventPoint, tangentCurvature g k j μ ν *ᵥ v ≠ 0) ∧
-      (∀ k j μ ν, (linearAct (windowDefect V k j μ ν)).range = (linearAct (windowCurvature V k j μ ν)).range)
+      (∀ a κ:ℝ, (∀ k j L η, leafRicci g k j L η-(a*leafScalar g k j L η)•leafMetric g k j L η=κ•leafSource V g k j L η)↔a=1/2 ∧ κ=1) ∧
+      (∃ k j μ ν, μ<ν ∧ ∃ v:EventPoint, tangentCurvature g k j μ ν *ᵥ v≠0) ∧
+      (∀ k j μ ν, (linearAct (windowDefect V k j μ ν)).range=(linearAct (windowCurvature V k j μ ν)).range)
 /-- C044. S.III.3(vi), S.V.4(iii). Interval snapshot after one step. -/ theorem interval_snapshot_advance (V:ParentDirections) (hV:UnitaryDirections V) (g:EventRepresentation) (hg:RealizesGeometry V g) (h:ℕ) (ell:
-  Word h) (k:ℕ) (j:Word k) (n m:ℕ) (μ:Fin 4) (reference p:EventPoint): coordinateObservable n (g.events (k+1) (j,μ) n) = advanceEventObservable g k j
+  Word h) (k:ℕ) (j:Word k) (n m:ℕ) (μ:Fin 4) (reference p:EventPoint): coordinateObservable n (g.events (k+1) (j,μ) n)=advanceEventObservable g k j
   n μ (coordinateObservable (n+1) (g.events k j (n+1))) ∧ snapshotValue n m (jointState V h ell (k+1) (j,μ) n m) (g.events (k+1) (j,μ) n)
-  (geometricIntervalComponents g (k+1) (j,μ) n reference) p = Matrix.trace (selectedIncoming V h ell k j n m μ * adjointAction (stepComparison V k j n m μ)ᴴ
-  (recordLift n m (eventProjection n (g.events (k+1) (j,μ) n) {p} * recordObservable n (geometricIntervalComponents g (k+1) (j,μ) n reference)))) / Matrix.trace
+  (geometricIntervalComponents g (k+1) (j,μ) n reference) p=Matrix.trace (selectedIncoming V h ell k j n m μ*adjointAction (stepComparison V k j n m μ)ᴴ
+  (recordLift n m (eventProjection n (g.events (k+1) (j,μ) n) {p}*recordObservable n (geometricIntervalComponents g (k+1) (j,μ) n reference))))/Matrix.trace
   (selectedIncoming V h ell k j n m μ * adjointAction (stepComparison V k j n m μ)ᴴ (recordLift n m (eventProjection n (g.events (k+1) (j,μ) n) {p}))):= by sorry
 end
 end PalomarChallenge.Part9Draft
@@ -667,21 +667,21 @@ set_option autoImplicit false
 open scoped BigOperators Matrix ComplexOrder
 attribute [local instance] Classical.propDecidable
 variable (V:ParentDirections) (k:ℕ) (j:Word k)
-/-- D066(a). Labels for a direction pair and a window matrix unit in the defect sample family. -/ abbrev SampleIndex:= (Fin 4 × Fin 4) × SourceIndex
+/-- D066(a). Labels for a direction pair and a window matrix unit in the defect sample family. -/ abbrev SampleIndex:= (Fin 4×Fin 4)×SourceIndex
 /-- D066(a). Sector projections of the actual μ<ν defect samples; zero for the other ordered pairs. -/ def sectorSamples (c:TypeAt V k j) (q:SampleIndex): WindowOperator:=
-  if q.1.1 < q.1.2 then act c.val (sample V k j q.1.1 q.1.2 q.2.1 q.2.2) else 0
+  if q.1.1<q.1.2 then act c.val (sample V k j q.1.1 q.1.2 q.2.1 q.2.2) else 0
 /-- D066(b). Positive operator summing both left and right Gram contributions of a finite sample family. -/
-def sampleQuadratic {ι τ:Type} [Fintype ι] [DecidableEq ι] [Fintype τ] (X:τ → Operator ι): Operator ι:= ∑ q, ((X q)ᴴ * X q + X q * (X q)ᴴ)
+def sampleQuadratic {ι τ:Type} [Fintype ι] [DecidableEq ι] [Fintype τ] (X:τ→Operator ι): Operator ι:= ∑ q, ((X q)ᴴ*X q+X q*(X q)ᴴ)
 /-- D066(b). Inclusion of the three normalized spatial Pauli directions into the window matrix coordinates. -/ def spatialEmbedding:Matrix WindowIndex (Fin 3) ℂ:=
-  fun a s => normalizedPauli s.succ a.1 a.2
+  fun a s=>normalizedPauli s.succ a.1 a.2
 /-- D066(b). Defect-sample quadratic operator restricted to the three spatial Pauli directions. -/ def sectorQuadratic (c:TypeAt V k j): Operator (Fin 3):=
-  spatialEmbeddingᴴ * sampleQuadratic (sectorSamples V k j c) * spatialEmbedding
+  spatialEmbeddingᴴ*sampleQuadratic (sectorSamples V k j c)*spatialEmbedding
 theorem spatialEmbedding_spec:spatialEmbeddingᴴ * spatialEmbedding = 1 ∧ spatialEmbedding * spatialEmbeddingᴴ = spatialProjection:= by sorry
-theorem sampleQuadratic_basis_independent {ι τ:Type} [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] (X:τ → Operator ι) (U:Operator τ) (hU :
+theorem sampleQuadratic_basis_independent {ι τ:Type} [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] (X:τ→Operator ι) (U:Operator τ) (hU :
   IsMatrixUnitary U): sampleQuadratic (fun q => ∑ r, U r q • X r) = sampleQuadratic X:= by sorry
-/-- G031. Specifies the spatial quadratic form as the sum of squared sample and adjoint-sample responses. -/ def RepresentsDefectQuadratic (c:TypeAt V k j) (A:Operator (Fin 3)): Prop:= ∀ v:Fin 3 → ℂ,
-    dotProduct (star v) (A *ᵥ v) = ∑ q:SampleIndex, (dotProduct (star (sectorSamples V k j c q *ᵥ (spatialEmbedding *ᵥ v)))
-        (sectorSamples V k j c q *ᵥ (spatialEmbedding *ᵥ v)) + dotProduct (star ((sectorSamples V k j c q)ᴴ *ᵥ (spatialEmbedding *ᵥ v)))
+/-- G031. Specifies the spatial quadratic form as the sum of squared sample and adjoint-sample responses. -/ def RepresentsDefectQuadratic (c:TypeAt V k j) (A:Operator (Fin 3)): Prop:= ∀ v:Fin 3→ℂ,
+    dotProduct (star v) (A *ᵥ v)=∑ q:SampleIndex, (dotProduct (star (sectorSamples V k j c q *ᵥ (spatialEmbedding *ᵥ v)))
+        (sectorSamples V k j c q *ᵥ (spatialEmbedding *ᵥ v))+dotProduct (star ((sectorSamples V k j c q)ᴴ *ᵥ (spatialEmbedding *ᵥ v)))
         ((sectorSamples V k j c q)ᴴ *ᵥ (spatialEmbedding *ᵥ v)))
 /-- G031. S.IV.3(iii). Samples fix the sector quadratic. -/ theorem sectorQuadratic_characterization (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j): RepresentsDefectQuadratic V k j c (sectorQuadratic V k
   j c) ∧ ∀ A, RepresentsDefectQuadratic V k j c A → A = sectorQuadratic V k j c:= by sorry
@@ -689,31 +689,31 @@ theorem sampleQuadratic_basis_independent {ι τ:Type} [Fintype ι] [DecidableEq
 section Spectral
 variable {ι:Type} [Fintype ι] [DecidableEq ι]
 /-- G031. Orthogonal projection whose fixed space is the level eigenspace of A. -/ def IsEigenProjection (A:Operator ι) (level:ℝ) (P:Operator ι): Prop:=
-  IsProjection P ∧ ∀ v:ι → ℂ, P *ᵥ v = v ↔ A *ᵥ v = (level:ℂ) • v
+  IsProjection P ∧ ∀ v:ι→ℂ, P *ᵥ v=v↔A *ᵥ v=(level:ℂ)•v
 end Spectral
-/-- G031. Three nonnegative eigenvalues of the sector quadratic, counted with multiplicity. -/ def spectralLevels (c:TypeAt V k j): Fin 3 → ℝ:=
+/-- G031. Three nonnegative eigenvalues of the sector quadratic, counted with multiplicity. -/ def spectralLevels (c:TypeAt V k j): Fin 3→ℝ:=
   (sectorQuadratic_pos V k j c).isHermitian.eigenvalues
-/-- G031. S.IV.3(v). Three nonnegative roots with multiplicity. -/ theorem three_root_spectrum (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j): (∀ g, 0 ≤ spectralLevels V k j c g) ∧ (sectorQuadratic V k j
+/-- G031. S.IV.3(v). Three nonnegative roots with multiplicity. -/ theorem three_root_spectrum (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j): (∀ g, 0≤spectralLevels V k j c g) ∧ (sectorQuadratic V k j
   c).charpoly = ∏ g:Fin 3, (Polynomial.X - Polynomial.C (spectralLevels V k j c g:ℂ)):= by sorry
 /-- G034. Superoperator obtained by transporting a type projection through matrix adjunction. -/ def conjugateProjection (P:SourceOperator): SourceOperator:=
-  fun a b => star (P (a.2,a.1) (b.2,b.1))
-theorem conjugate_sectors (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j): ∃! d:TypeAt V k j, d.val = conjugateProjection c.val ∧ /- G034. -/
+  fun a b=>star (P (a.2,a.1) (b.2,b.1))
+theorem conjugate_sectors (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j): ∃! d:TypeAt V k j, d.val=conjugateProjection c.val ∧ /- G034. -/
   sectorQuadratic V k j d = sectorQuadratic V k j c:= by sorry
 /-- G033. Real trace as a real-linear functional on Hermitian matrices. -/ def hermitianTrace {ι:Type} [Fintype ι] [DecidableEq ι] :
     selfAdjoint (Operator ι) →ₗ[ℝ] ℝ where
   toFun H:= (Matrix.trace (H:Operator ι)).re
   map_add':= by intros; simp
   map_smul':= by intros; simp
-theorem generator_counts:Module.finrank ℝ (hermitianTrace (ι:= Fin 3)).ker = 8 ∧ Module.finrank ℝ (hermitianTrace (ι:= Fin 2)).ker = 3 ∧ Module.finrank /- G033. -/
+theorem generator_counts:Module.finrank ℝ (hermitianTrace (ι:= Fin 3)).ker=8 ∧ Module.finrank ℝ (hermitianTrace (ι:= Fin 2)).ker=3 ∧ Module.finrank /- G033. -/
   ℝ (Generators32 ⧸ commonScalarGenerators) = 8 + 3 + 1:= by sorry
-theorem generator_covariance (G:Unit32) (h:Generators32) (X:Matrix32): action32 G (generatorAction32 h X) = Complex.I • (((G.1:Operator (Fin 3)) * /- G033. -/
-  (h.1:Operator (Fin 3)) * (G.1:Operator (Fin 3))ᴴ) * action32 G X - action32 G X * ((G.2:Operator (Fin 2)) * (h.2:Operator (Fin 2)) * (G.2:Operator
+theorem generator_covariance (G:Unit32) (h:Generators32) (X:Matrix32): action32 G (generatorAction32 h X)=Complex.I•(((G.1:Operator (Fin 3))*/- G033. -/
+  (h.1:Operator (Fin 3))*(G.1:Operator (Fin 3))ᴴ)*action32 G X-action32 G X*((G.2:Operator (Fin 2))*(h.2:Operator (Fin 2))*(G.2:Operator
   (Fin 2))ᴴ)):= by sorry
 /-- G029; G031; G034; C041(c). Canonical active central sectors, positive quadratics, unique spectral projections and conjugate sectors. -/ def CanonicalDefectDecomposition:Prop:= ∀ k j,
-  (∃! S:Finset SourceOperator, ∀ P, P ∈ S ↔ IsMinimalCentral (typeAlgebra V k j) P ∧ active V k j P) ∧
+  (∃! S:Finset SourceOperator, ∀ P, P∈S↔IsMinimalCentral (typeAlgebra V k j) P ∧ active V k j P) ∧
   ∀ c:TypeAt V k j, (sectorQuadratic V k j c).PosSemidef ∧
     (∀ level:ℝ, ∃! P:Operator (Fin 3), IsEigenProjection (sectorQuadratic V k j c) level P) ∧
-    ∃! d:TypeAt V k j, d.val = conjugateProjection c.val ∧ sectorQuadratic V k j d = sectorQuadratic V k j c
+    ∃! d:TypeAt V k j, d.val=conjugateProjection c.val ∧ sectorQuadratic V k j d=sectorQuadratic V k j c
 end
 end PalomarChallenge.Part10Draft
 namespace PalomarChallenge.GaugeStatements
@@ -731,20 +731,20 @@ variable (V:ParentDirections) (k:ℕ) (j:Word k)
 /-- G030; G034. Applies the type action to each off-diagonal block and annihilates both diagonal blocks. -/ def linkedTypeApply (P:SourceOperator) (X:LinkOperator): LinkOperator:=
   Matrix.fromBlocks 0 (act P (X.submatrix Sum.inl Sum.inr)) (act P (X.submatrix Sum.inr Sum.inl)) 0
 /-- G030. Matrix of the represented type action on linking operators. -/ def linkedType (P:SourceOperator): LinkAction:=
-  fun a b => linkedTypeApply P (E b.1 b.2) a.1 a.2
-/-- G030. The blank and next outcome columns of the same closed dilation. -/ def linkColumn (V:WindowOperator): Matrix (Fin 4 × WindowIndex) LinkIndex ℂ:=
-  fun a b => b.elim (fun x => closedDilation V a (0,x)) (fun x => closedDilation V a (1,x))
-/-- G030. Both selected dilation columns expressed in normalized Pauli coordinates. -/ def linkPauliColumn (V:WindowOperator): Matrix (Fin 4 × Fin 4) LinkIndex ℂ:=
-  ((1:Operator (Fin 4)) ⊗ₖ pauliCoordinates) * linkColumn V
+  fun a b=>linkedTypeApply P (E b.1 b.2) a.1 a.2
+/-- G030. The blank and next outcome columns of the same closed dilation. -/ def linkColumn (V:WindowOperator): Matrix (Fin 4×WindowIndex) LinkIndex ℂ:=
+  fun a b=>b.elim (fun x=>closedDilation V a (0,x)) (fun x=>closedDilation V a (1,x))
+/-- G030. Both selected dilation columns expressed in normalized Pauli coordinates. -/ def linkPauliColumn (V:WindowOperator): Matrix (Fin 4×Fin 4) LinkIndex ℂ:=
+  ((1:Operator (Fin 4))⊗ₖpauliCoordinates)*linkColumn V
 /-- G030. Conjugation map from the two-orientation operator space into the closed record space. -/
-def linkRecordInclusion (V:WindowOperator): Matrix RecordIndex (LinkIndex × LinkIndex) ℂ:= linkPauliColumn V ⊗ₖ (linkPauliColumn V).map (starRingEnd ℂ)
-/-- G030. Matrix of the selected upper or lower off-diagonal embedding. -/ def linkInsertion (forward:Bool): Matrix (LinkIndex × LinkIndex) SourceIndex ℂ:=
-  fun a b => (if forward then linkUpper (E b.1 b.2) else linkLower (E b.1 b.2)) a.1 a.2
+def linkRecordInclusion (V:WindowOperator): Matrix RecordIndex (LinkIndex×LinkIndex) ℂ:= linkPauliColumn V⊗ₖ(linkPauliColumn V).map (starRingEnd ℂ)
+/-- G030. Matrix of the selected upper or lower off-diagonal embedding. -/ def linkInsertion (forward:Bool): Matrix (LinkIndex×LinkIndex) SourceIndex ℂ:=
+  fun a b=>(if forward then linkUpper (E b.1 b.2) else linkLower (E b.1 b.2)) a.1 a.2
 /-- G030. Permutation exchanging closed-record outcomes zero and one. -/ def recordSwap:Operator (Fin 4):= !![0,1,0,0; 1,0,0,0; 0,0,1,0; 0,0,0,1]
 /-- G030. Complete closed dilation expressed in Pauli coordinates on the window factor. -/ def fullRecordFrame (V:WindowOperator):=
-  ((1:Operator (Fin 4)) ⊗ₖ pauliCoordinates) * closedDilation V
-/-- G030. Conjugates the outcome swap into the complete Pauli-record coordinates. -/ def recordBridge (V:WindowOperator): Operator (Fin 4 × Fin 4):=
-  fullRecordFrame V * (recordSwap ⊗ₖ (1:WindowOperator)) * (fullRecordFrame V)ᴴ
+  ((1:Operator (Fin 4))⊗ₖpauliCoordinates)*closedDilation V
+/-- G030. Conjugates the outcome swap into the complete Pauli-record coordinates. -/ def recordBridge (V:WindowOperator): Operator (Fin 4×Fin 4):=
+  fullRecordFrame V*(recordSwap⊗ₖ(1:WindowOperator))*(fullRecordFrame V)ᴴ
 /-- G030. Right multiplication by the record-coordinate bridge. -/ def recordRightBridge (V:WindowOperator): Operator RecordIndex:= twoSided 1 (recordBridge V)
 /-- G030. Left multiplication by the record-coordinate bridge. -/ def recordLeftBridge (V:WindowOperator): Operator RecordIndex:= twoSided (recordBridge V) 1
 /-- G030. Adjoint branch comparison acting on both window orientations. -/ def linkStep (μ:Fin 4): LinkAction:=
@@ -753,35 +753,35 @@ def linkRecordInclusion (V:WindowOperator): Matrix RecordIndex (LinkIndex × Lin
   if forward then twoSided (Matrix.fromBlocks 1 0 0 0) (Matrix.fromBlocks 0 0 0 1)
   else twoSided (Matrix.fromBlocks 0 0 0 1) (Matrix.fromBlocks 1 0 0 0)
 /-- G030. Unital star algebra generated by represented type actions and the two orientation projections. -/ def neutralAlgebra:StarSubalgebra ℂ LinkAction:=
-  StarAlgebra.adjoin ℂ {A | (∃ B ∈ typeAlgebra V k j, A = linkedType B) ∨ A = linkOrientation true ∨ A = linkOrientation false}
+  StarAlgebra.adjoin ℂ {A | (∃ B∈typeAlgebra V k j, A=linkedType B) ∨ A=linkOrientation true ∨ A=linkOrientation false}
 /-- G030. A unitary in the commutant of the represented type-and-orientation algebra. -/ def IsNeutral (N:LinkAction): Prop:=
-  IsMatrixUnitary N ∧ ∀ A ∈ neutralAlgebra V k j, Commute N A
+  IsMatrixUnitary N ∧ ∀ A∈neutralAlgebra V k j, Commute N A
 /-- G017; G030. Two columns given by the normalized temporal and selected Pauli directions. -/ def markedRight (s:Fin 4): Matrix WindowIndex (Fin 2) ℂ:=
-  fun a b => normalizedPauli (if b = 0 then 0 else s) a.1 a.2
+  fun a b=>normalizedPauli (if b=0 then 0 else s) a.1 a.2
 /-- G017; G030. Represents a 3-by-2 matrix between the marked window supports. -/ def markedMatrix (s:Fin 4) (X:Matrix32): WindowOperator:=
-  spatialEmbedding * X * (markedRight s)ᴴ
+  spatialEmbedding*X*(markedRight s)ᴴ
 /-- G030. Scalar phase acting on the three-dimensional factor. -/ def scalarPhaseUnitary (u:unitary ℂ): Matrix.unitaryGroup (Fin 3) ℂ:=
-  ⟨(u:ℂ) • 1, by
+  ⟨(u:ℂ)•1, by
     obtain ⟨hu,hv⟩:= Unitary.mem_iff.mp u.property
     apply Unitary.mem_iff.mpr
     constructor <;> simp only [star_smul, star_one, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, smul_smul, hu, hv, one_smul]⟩
 /-- G030. Relative phase on the three-dimensional factor, with identity on the two-dimensional factor. -/ def relativeElement (u:unitary ℂ): Unit32:=
   (scalarPhaseUnitary u, 1)
-/-- G030. Unit complex phase exp(i t), regarded as an element of U(1). -/ def phase (t:ℝ): unitary ℂ:= ⟨Complex.exp ((t:ℂ) * Complex.I), by
+/-- G030. Unit complex phase exp(i t), regarded as an element of U(1). -/ def phase (t:ℝ): unitary ℂ:= ⟨Complex.exp ((t:ℂ)*Complex.I), by
   apply Unitary.mem_iff_star_mul_self.mpr
   rw [Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]
   simp⟩
 namespace Matched
-/-- G030. Unitaries on the linking operator space. -/ abbrev LinkedGroup:= Matrix.unitaryGroup (LinkIndex × LinkIndex) ℂ
+/-- G030. Unitaries on the linking operator space. -/ abbrev LinkedGroup:= Matrix.unitaryGroup (LinkIndex×LinkIndex) ℂ
 /-- G030. Unitaries on the complete record. -/ abbrev RecordGroup:= Matrix.unitaryGroup RecordIndex ℂ
 /-- G030. Express both orientations in the same window coordinates. -/ def basis (U:WindowOperator): LinkAction:= barred (Matrix.fromBlocks U 0 0 U)
 /-- G030. Compare along the ordered continuation. -/ def route (V:ParentDirections) (k:ℕ) (j:Word k) (n:ℕ) (η:Word n):= basis (pathComparison V k j n η)
-/-- G030. Express an action in path coordinates. -/ def inCoordinates (F A:LinkAction):= Fᴴ * A * F
-/-- G030. Include the two orientations in the record after changing coordinates. -/ def inclusion (P:WindowOperator) (F:LinkAction):= linkRecordInclusion P * F
-/-- G029; G030. A common embedding extends every record unitary while fixing the local compression. -/ def AllRecordUnitaries (I:Type) (S:ℕ → FiniteSupport I): Prop:= ∀ k,
-  ∃ e:EuclideanSpace ℂ RecordIndex →ₗᵢ[ℂ] HSColumns I, (∀ x, compression (S k).space (e x) = 0) ∧ ∀ G:RecordGroup,
+/-- G030. Express an action in path coordinates. -/ def inCoordinates (F A:LinkAction):= Fᴴ*A*F
+/-- G030. Include the two orientations in the record after changing coordinates. -/ def inclusion (P:WindowOperator) (F:LinkAction):= linkRecordInclusion P*F
+/-- G029; G030. A common embedding extends every record unitary while fixing the local compression. -/ def AllRecordUnitaries (I:Type) (S:ℕ→FiniteSupport I): Prop:= ∀ k,
+  ∃ e:EuclideanSpace ℂ RecordIndex →ₗᵢ[ℂ] HSColumns I, (∀ x, compression (S k).space (e x)=0) ∧ ∀ G:RecordGroup,
   ∃ (W:EuclideanSpace ℂ RecordIndex ≃ₗᵢ[ℂ] EuclideanSpace ℂ RecordIndex) (U:HSColumns I ≃ₗᵢ[ℂ] HSColumns I),
-    (∀ x i, W x i = ((G:Operator RecordIndex) *ᵥ fun b => x b) i) ∧ U ∈ completionEnsemble (S k).space (LinearIsometryEquiv.refl ℂ _) ∧ ∀ x, U (e x) = e (W x)
+    (∀ x i, W x i=((G:Operator RecordIndex) *ᵥ fun b=>x b) i) ∧ U∈completionEnsemble (S k).space (LinearIsometryEquiv.refl ℂ _) ∧ ∀ x, U (e x)=e (W x)
 /-- G030. The same continuation is described before and after its first symbol joins the history. -/ def MatchedRecords (V:ParentDirections) (C:Operator RecordIndex) (A:LinkAction): Prop:=
   ∀ k (j:Word k) (μ:Fin 4) n (η:Word n),
     let ℓ:= appendWord (k:=k+1) (j,μ) n η
@@ -789,56 +789,56 @@ namespace Matched
     let F:= route V k j (1+n) (appendWord (k:=1) ((),μ) n η)
     let H:= route V (k+1) (j,μ) n η
     let T:= linkStep V k j μ
-    (inclusion P H)ᴴ * inclusion P F = T ∧ C * inclusion P F = inclusion P F * inCoordinates F A ∧ C * inclusion P H = inclusion P H * inCoordinates H A ∧
-    inCoordinates H A * T = T * inCoordinates F A ∧ ∀ c:TypeAt V (k+1+n) ℓ, inCoordinates H (linkedType c.val) * T = T * inCoordinates F (linkedType c.val) ∧
-    (Commute (inCoordinates H A) (inCoordinates H (linkedType c.val)) ↔ Commute (inCoordinates F A) (inCoordinates F (linkedType c.val)))
-/-- G030. Only the common scalars fix every selected marked input. -/ def DetectsAction (V:ParentDirections): Prop:= ∀ k j (s:Fin 4), s ≠ 0 → ∀ G:Unit32,
-  (∀ X, act (typeSupport V k j) (markedMatrix s X) = markedMatrix s X → action32 G X = X) ↔ G ∈ representation32.ker
+    (inclusion P H)ᴴ*inclusion P F=T ∧ C*inclusion P F=inclusion P F*inCoordinates F A ∧ C*inclusion P H=inclusion P H*inCoordinates H A ∧
+    inCoordinates H A*T=T*inCoordinates F A ∧ ∀ c:TypeAt V (k+1+n) ℓ, inCoordinates H (linkedType c.val)*T=T*inCoordinates F (linkedType c.val) ∧
+    (Commute (inCoordinates H A) (inCoordinates H (linkedType c.val))↔Commute (inCoordinates F A) (inCoordinates F (linkedType c.val)))
+/-- G030. Only the common scalars fix every selected marked input. -/ def DetectsAction (V:ParentDirections): Prop:= ∀ k j (s:Fin 4), s≠0→∀ G:Unit32,
+  (∀ X, act (typeSupport V k j) (markedMatrix s X)=markedMatrix s X→action32 G X=X)↔G∈representation32.ker
 /-- G030. The left and right action on the complete marked compression in the ternary bimodule. -/ structure MarkedComparison (V:ParentDirections) (s:Fin 4) where
-  spatial:s ≠ 0
+  spatial:s≠0
   complete:∀ k j, MarkedComplete V k j s
   closed:Unit32 →* RecordGroup
   action:Unit32 →* LinkedGroup
-  recording:∀ k j G, (closed G).val * linkRecordInclusion (V k j) = linkRecordInclusion (V k j) * (action G).val
+  recording:∀ k j G, (closed G).val*linkRecordInclusion (V k j)=linkRecordInclusion (V k j)*(action G).val
   transition:∀ G, MatchedRecords V (closed G).val (action G).val
-  matrix_action:∀ G X, act (action G).val (linkUpper (markedMatrix s X)) = linkUpper (markedMatrix s (action32 G X))
-  matrix_adjoint:∀ G X, act (action G).val (linkLower (markedMatrix s X)ᴴ) = linkLower (markedMatrix s (action32 G X))ᴴ
-  scalar_kernel:∀ G, closed G = 1 ↔ ∃ u:unitary ℂ, G.1.val = (u:ℂ) • 1 ∧ G.2.val = (u:ℂ) • 1
-  adjunction:∀ G X, act (action G).val Xᴴ = (act (action G).val X)ᴴ
+  matrix_action:∀ G X, act (action G).val (linkUpper (markedMatrix s X))=linkUpper (markedMatrix s (action32 G X))
+  matrix_adjoint:∀ G X, act (action G).val (linkLower (markedMatrix s X)ᴴ)=linkLower (markedMatrix s (action32 G X))ᴴ
+  scalar_kernel:∀ G, closed G=1↔∃ u:unitary ℂ, G.1.val=(u:ℂ)•1 ∧ G.2.val=(u:ℂ)•1
+  adjunction:∀ G X, act (action G).val Xᴴ=(act (action G).val X)ᴴ
 /-- G030; G034. The central circle on selected sectors agrees with the relative action on both marked orientations. -/ structure RetainedComparison {V:ParentDirections} {s:Fin 4} (M:MarkedComparison V s) where
   closed:unitary ℂ →* RecordGroup
   action:unitary ℂ →* LinkedGroup
   charge:LinkAction
-  inclusion:∀ k j, (linkRecordInclusion (V k j))ᴴ * linkRecordInclusion (V k j) = 1
-  forward_record:∀ k j, linkRecordInclusion (V k j) * linkInsertion true = recordRightBridge (V k j) * sourceInclusion (V k j)
-  reverse_record:∀ k j, linkRecordInclusion (V k j) * linkInsertion false = recordLeftBridge (V k j) * sourceInclusion (V k j)
-  recording:∀ k j u, (closed u).val * linkRecordInclusion (V k j) = linkRecordInclusion (V k j) * (action u).val
-  transition:∀ k j μ u, (action u).val * linkStep V k j μ = linkStep V k j μ * (action u).val
+  inclusion:∀ k j, (linkRecordInclusion (V k j))ᴴ*linkRecordInclusion (V k j)=1
+  forward_record:∀ k j, linkRecordInclusion (V k j)*linkInsertion true=recordRightBridge (V k j)*sourceInclusion (V k j)
+  reverse_record:∀ k j, linkRecordInclusion (V k j)*linkInsertion false=recordLeftBridge (V k j)*sourceInclusion (V k j)
+  recording:∀ k j u, (closed u).val*linkRecordInclusion (V k j)=linkRecordInclusion (V k j)*(action u).val
+  transition:∀ k j μ u, (action u).val*linkStep V k j μ=linkStep V k j μ*(action u).val
   histories:∀ u, MatchedRecords V (closed u).val (action u).val
   retained:∀ k j u, Commute (action u).val (linkedType (typeSupport V k j))
-  normalize_upper:∀ u X, act (action u).val (linkUpper (markedMatrix s X)) = act (M.action (relativeElement u)).val (linkUpper (markedMatrix s X))
-  normalize_lower:∀ u X, act (action u).val (linkLower (markedMatrix s X)ᴴ) = act (M.action (relativeElement u)).val (linkLower (markedMatrix s X)ᴴ)
-  forward:∀ u X, act (action u).val (linkUpper X) = linkUpper ((u:ℂ) • X)
-  reverse:∀ u X, act (action u).val (linkLower Xᴴ) = linkLower (((u:ℂ) • X)ᴴ)
+  normalize_upper:∀ u X, act (action u).val (linkUpper (markedMatrix s X))=act (M.action (relativeElement u)).val (linkUpper (markedMatrix s X))
+  normalize_lower:∀ u X, act (action u).val (linkLower (markedMatrix s X)ᴴ)=act (M.action (relativeElement u)).val (linkLower (markedMatrix s X)ᴴ)
+  forward:∀ u X, act (action u).val (linkUpper X)=linkUpper ((u:ℂ)•X)
+  reverse:∀ u X, act (action u).val (linkLower Xᴴ)=linkLower (((u:ℂ)•X)ᴴ)
   neutral:∀ k j u, IsNeutral V k j (action u).val
-  neutral_center:∀ k j u N, IsNeutral V k j N → Commute (action u).val N
-  generator:HasDerivAt (fun t:ℝ => (action (phase t)).val) (Complex.I • charge) 0
+  neutral_center:∀ k j u N, IsNeutral V k j N→Commute (action u).val N
+  generator:HasDerivAt (fun t:ℝ=>(action (phase t)).val) (Complex.I•charge) 0
   hermitian:charge.IsHermitian
   sectors:∀ k j (c:TypeAt V k j), Commute charge (linkedType c.val)
-  charge_resolution:∀ k j (c:TypeAt V k j) (y:ℝ), ∃! P:LinkAction, IsProjection P ∧ ∀ x:(LinkIndex × LinkIndex) → ℂ, P *ᵥ x = x ↔ linkedType c.val *ᵥ x = x ∧ charge *ᵥ x = (y:ℂ) • x
-  conjugate_charge:∀ X (y:ℝ), act charge X = (y:ℂ) • X → act charge Xᴴ = (-y:ℂ) • Xᴴ
+  charge_resolution:∀ k j (c:TypeAt V k j) (y:ℝ), ∃! P:LinkAction, IsProjection P ∧ ∀ x:(LinkIndex×LinkIndex)→ℂ, P *ᵥ x=x↔linkedType c.val *ᵥ x=x ∧ charge *ᵥ x=(y:ℂ)•x
+  conjugate_charge:∀ X (y:ℝ), act charge X=(y:ℂ)•X→act charge Xᴴ=(-y:ℂ)•Xᴴ
 /-- G030; G033. The same unitary representations act on both orientations and on the Pauli record. Recompute each defect in the transformed windows. -/ def Recorded {V:ParentDirections} {s:Fin 4} (M:MarkedComparison V s): Prop:=
-  ∃ (T:Unit32 →* Matrix.unitaryGroup LinkIndex ℂ) (U:Unit32 →* Matrix.unitaryGroup (Fin 4 × Fin 4) ℂ),
-  let ρ:= fun k j X => linkRecordInclusion (V k j) *ᵥ vec (linkUpper (markedMatrix s X))
+  ∃ (T:Unit32 →* Matrix.unitaryGroup LinkIndex ℂ) (U:Unit32 →* Matrix.unitaryGroup (Fin 4×Fin 4) ℂ),
+  let ρ:= fun k j X=>linkRecordInclusion (V k j) *ᵥ vec (linkUpper (markedMatrix s X))
   (∀ h:Generators32, ∃ γ:Multiplicative ℝ →* Unit32, ∀ k j X,
-    HasDerivAt (fun t:ℝ => barred (U (γ (Multiplicative.ofAdd t))).val *ᵥ ρ k j X) (ρ k j (generatorAction32 h X)) 0) ∧
-  (∀ k j (h:Generators32), (∀ X, act (typeSupport V k j) (markedMatrix s X) = markedMatrix s X →
-    ρ k j (generatorAction32 h X) = 0) ↔ h ∈ commonScalarGenerators) ∧ ∀ G, MatchedRecords V (barred (U G).val) (barred (T G).val) ∧
-  (∀ X, act (barred (T G).val) (linkUpper (markedMatrix s X)) = act (M.action G).val (linkUpper (markedMatrix s X))) ∧
-  (∀ X, act (barred (T G).val) (linkLower (markedMatrix s X)ᴴ) = act (M.action G).val (linkLower (markedMatrix s X)ᴴ)) ∧
+    HasDerivAt (fun t:ℝ=>barred (U (γ (Multiplicative.ofAdd t))).val *ᵥ ρ k j X) (ρ k j (generatorAction32 h X)) 0) ∧
+  (∀ k j (h:Generators32), (∀ X, act (typeSupport V k j) (markedMatrix s X)=markedMatrix s X →
+    ρ k j (generatorAction32 h X)=0)↔h∈commonScalarGenerators) ∧ ∀ G, MatchedRecords V (barred (U G).val) (barred (T G).val) ∧
+  (∀ X, act (barred (T G).val) (linkUpper (markedMatrix s X))=act (M.action G).val (linkUpper (markedMatrix s X))) ∧
+  (∀ X, act (barred (T G).val) (linkLower (markedMatrix s X)ᴴ)=act (M.action G).val (linkLower (markedMatrix s X)ᴴ)) ∧
   ∀ k j, let C:= linkRecordInclusion (V k j)
-  barred (U G).val * C = C * barred (T G).val ∧ ∀ μ ν X,
-  let B:= fun i => let W:= childWindow V k j i; adjointAction (T G).val (Matrix.fromBlocks W 0 0 W)
+  barred (U G).val*C=C*barred (T G).val ∧ ∀ μ ν X,
+  let B:= fun i=>let W:= childWindow V k j i; adjointAction (T G).val (Matrix.fromBlocks W 0 0 W)
   C *ᵥ vec (act (plaquetteDefect (B μ) (B ν)) (linkUpper (markedMatrix s (action32 G X)))) =
     barred (U G).val *ᵥ (C *ᵥ vec (linkUpper (act (windowDefect V k j μ ν) (markedMatrix s X))))
 end Matched
@@ -893,71 +893,71 @@ open scoped Matrix BigOperators
 namespace BoundaryV2
 /-- S.V.5. Comparison matrix space. -/ abbrev Operator (ι:Type*):= Matrix ι ι ℂ
 variable {ι:Type*} [Fintype ι] [DecidableEq ι]
-/-- S.V.5. Two-sided action of U. -/ def adjointAction (U X:Matrix ι ι ℂ): Matrix ι ι ℂ:= U * X * Uᴴ
+/-- S.V.5. Two-sided action of U. -/ def adjointAction (U X:Matrix ι ι ℂ): Matrix ι ι ℂ:= U*X*Uᴴ
 end BoundaryV2
 open BoundaryV2
 namespace ChallengeIV
 /-- S.V.5(ii). Orthogonal resolution of a support. -/ structure ProjectionResolution (κ ι:Type*) [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι] where
-  proj:κ → Operator ι
+  proj:κ→Operator ι
   support:Operator ι
-  selfadjoint:∀ a, (proj a)ᴴ = proj a
-  orthogonal:∀ a b, proj a * proj b = if a = b then proj a else 0
-  sum_eq:∑ a, proj a = support
+  selfadjoint:∀ a, (proj a)ᴴ=proj a
+  orthogonal:∀ a b, proj a*proj b=if a=b then proj a else 0
+  sum_eq:∑ a, proj a=support
 end ChallengeIV
 namespace PartVOccurrenceProducts
-/-- S.V.5(vi). Words of sector labels. -/ def Copies (ι:Type): ℕ → Type | 0 => Unit | n+1 => ι × Copies ι n
+/-- S.V.5(vi). Words of sector labels. -/ def Copies (ι:Type): ℕ→Type | 0=>Unit | n+1=>ι×Copies ι n
 /-- S.V.5(vi). Finite sector words. -/ instance copiesFintype (ι:Type) [Fintype ι] (n:ℕ): Fintype (Copies ι n):= by
   induction n with
-  | zero => exact inferInstanceAs (Fintype Unit)
-  | succ n ih => letI:= ih; exact inferInstanceAs (Fintype (ι × Copies ι n))
+  | zero=>exact inferInstanceAs (Fintype Unit)
+  | succ n ih=>letI:= ih; exact inferInstanceAs (Fintype (ι×Copies ι n))
 end PartVOccurrenceProducts
 namespace PartVInteractionSequence
 variable {ι:Type*} [Fintype ι] [DecidableEq ι]
-/-- S.V.5(v). Later factors act on the left. -/ def chronological (U:ℕ → Operator ι): ℕ → Operator ι | 0 => 1 | n+1 => U n*chronological U n
+/-- S.V.5(v). Later factors act on the left. -/ def chronological (U:ℕ→Operator ι): ℕ→Operator ι | 0=>1 | n+1=>U n*chronological U n
 end PartVInteractionSequence
 namespace PartVResolvedDyson
 open ChallengeIV PartVOccurrenceProducts PartVInteractionSequence
 variable {ι α:Type} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
-/-- S.V.5(vi). Project after each step along a path. -/ def component (P:ℕ → ProjectionResolution α ι) (U:ℕ → Operator ι): (n:ℕ) → Copies α n → Operator ι
-  | 0,_ => 1
-  | n+1,q => (P (n+1)).proj q.1*U n*component P U n q.2
-/-- S.V.5(vi). Sum over all sector paths to recover the product. -/ theorem reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) :
+/-- S.V.5(vi). Project after each step along a path. -/ def component (P:ℕ→ProjectionResolution α ι) (U:ℕ→Operator ι): (n:ℕ)→Copies α n→Operator ι
+  | 0,_=>1
+  | n+1,q=>(P (n+1)).proj q.1*U n*component P U n q.2
+/-- S.V.5(vi). Sum over all sector paths to recover the product. -/ theorem reconstruct (P:ℕ→ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ→Operator ι) (n:ℕ) :
     (∑ q:Copies α n,component P U n q)=chronological U n:= by sorry
-/-- S.V.5(vi). Density reconstruction retains all cross terms. -/ theorem density_reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) (R:Operator ι): adjointAction (chronological U n) R=
+/-- S.V.5(vi). Density reconstruction retains all cross terms. -/ theorem density_reconstruct (P:ℕ→ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ→Operator ι) (n:ℕ) (R:Operator ι): adjointAction (chronological U n) R=
       ∑ q:Copies α n,∑ r:Copies α n,component P U n q*R*(component P U n r)ᴴ:= by sorry
-/-- S.V.5(vi). Event counts include interference between paths. -/ theorem event_count_reconstruct (P:ℕ → ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ → Operator ι) (n:ℕ) (R N E:Operator ι) :
+/-- S.V.5(vi). Event counts include interference between paths. -/ theorem event_count_reconstruct (P:ℕ→ProjectionResolution α ι) (hP:∀ n,(P n).support=1) (U:ℕ→Operator ι) (n:ℕ) (R N E:Operator ι) :
     (E*adjointAction (chronological U n) R*Eᴴ*N).trace= ∑ q:Copies α n,∑ r:Copies α n, (E*component P U n q*R*(component P U n r)ᴴ*Eᴴ*N).trace:= by sorry
 end PartVResolvedDyson
 namespace PartVInteractionBalance
 open ChallengeIV
 variable {ι α β:Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 /-- S.V.5(iv). Transition from a to b. -/ def block (P:ProjectionResolution α ι) (Q:ProjectionResolution β ι) (U:Operator ι) (b:β) (a:α): Operator ι:= Q.proj b*U*P.proj a
-/-- S.V.5(iv). Weighted sum of projections. -/ def weighted (P:ProjectionResolution α ι) (n:α → ℂ): Operator ι:= ∑ a,n a • P.proj a
+/-- S.V.5(iv). Weighted sum of projections. -/ def weighted (P:ProjectionResolution α ι) (n:α→ℂ): Operator ι:= ∑ a,n a•P.proj a
 /-- S.V.5(iv). Conservation iff weights agree on each nonzero block. -/ theorem conserved_iff_block_selection (P:ProjectionResolution α ι) (Q:ProjectionResolution β ι) (hP:P.support=1) (hQ:Q.support=1) (U:Matrix.unitaryGroup ι ℂ)
-    (nMinus:α → ℂ) (nPlus:β → ℂ): adjointAction (U:Operator ι)ᴴ (weighted Q nPlus)=weighted P nMinus ↔
+    (nMinus:α→ℂ) (nPlus:β→ℂ): adjointAction (U:Operator ι)ᴴ (weighted Q nPlus)=weighted P nMinus ↔
       ∀ b a,(nPlus b-nMinus a) • block P Q (U:Operator ι) b a=0:= by sorry
 end PartVInteractionBalance
 namespace PartV6CouplingEvaluationCases
 variable {ι:Type*} [Fintype ι]
 /-- S.IV.4(viii)(h). Trace quotient along H. -/ def coefficient (H B:Operator ι): ℂ:= (H*B).trace/(H*H).trace
-/-- S.IV.4(viii)(h). Remainder after subtracting the H component. -/ def residual (H B:Operator ι): Operator ι:= B-coefficient H B • H
+/-- S.IV.4(viii)(h). Remainder after subtracting the H component. -/ def residual (H B:Operator ι): Operator ι:= B-coefficient H B•H
 /-- S.IV.4(viii)(h). Squared norm of the residual. -/ def residualSquare (H B:Operator ι): ℂ:= ((residual H B)ᴴ*residual H B).trace
 /-- S.IV.4(viii)(h). Recover a given factor by trace division. -/ theorem coefficient_of_factorization (H B:Operator ι) (hH:H.IsHermitian) (hn:H≠0) (g:ℂ) (he:B=g • H): coefficient H B=g:= by sorry
 /-- S.IV.4(viii)(h). Zero residual iff B is a real multiple of H. -/ theorem real_scalar_factorization_iff (H B:Operator ι) (hH:H.IsHermitian) (hB:B.IsHermitian): (∃ g:ℝ,B=(g:ℂ) • H) ↔ residualSquare H B=0:= by sorry
 end PartV6CouplingEvaluationCases
 end
 namespace PalomarChallenge.WindowExhaustion
-/-- S.II.2. Matrix-unit index. -/ abbrev Address (k:ℕ):= FrameIndex k × FrameIndex k
-/-- S.II.2. Commutes with inherited transitions. -/ def Preserves (k:ℕ) (M:Superoperator (FrameIndex (k+1))): Prop:= ∀ i j:Address k, M * extendComparison k (T i j) = extendComparison k (T i j) * M
+/-- S.II.2. Matrix-unit index. -/ abbrev Address (k:ℕ):= FrameIndex k×FrameIndex k
+/-- S.II.2. Commutes with inherited transitions. -/ def Preserves (k:ℕ) (M:Superoperator (FrameIndex (k+1))): Prop:= ∀ i j:Address k, M*extendComparison k (T i j)=extendComparison k (T i j)*M
 /-- S.II.2, Significance §4. A unitary preserving inherited transitions has a unique unitary window, and conversely. -/ theorem unique_window_iff (k:ℕ) (M:Superoperator (FrameIndex (k+1))): IsMatrixUnitary M ∧ Preserves k M ↔
       ∃! W:WindowOperator, IsMatrixUnitary W ∧ M = liftWindow k W:= by sorry
 end PalomarChallenge.WindowExhaustion
 namespace PalomarChallenge.AdmissionAudit
 open Part8Draft Part9Draft Part10Draft GaugeStatements
-/-- S.I.1. Fixed windows and geometry for all admissible chains. -/ def OnEveryChain (V:ParentDirections) (g:EventRepresentation) (R:ℝ): Prop:= (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
-  (∀ (I:Type) [Infinite I] (S:ℕ → FiniteSupport I) (r:∀ k, SupportAdvance (S k)), (S 0).space = initialSupport I →
-    (∀ k, (S (k+1)).space = forwardSupport (S k).space (r k).direction) → RealizesStartingRules I S r V g ∧ Matched.AllRecordUnitaries I S) ∧
-  CanonicalDefectDecomposition V ∧ (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧ ∀ s:Fin 4, s ≠ 0 → ∃ M:Matched.MarkedComparison V s,
+/-- S.I.1. Fixed windows and geometry for all admissible chains. -/ def OnEveryChain (V:ParentDirections) (g:EventRepresentation) (R:ℝ): Prop:= (∀ k j L η, leafScalar g k j L η=R) ∧ (∀ k j, intrinsicSource V k j 0 0=-R/2) ∧
+  (∀ (I:Type) [Infinite I] (S:ℕ→FiniteSupport I) (r:∀ k, SupportAdvance (S k)), (S 0).space=initialSupport I →
+    (∀ k, (S (k+1)).space=forwardSupport (S k).space (r k).direction)→RealizesStartingRules I S r V g ∧ Matched.AllRecordUnitaries I S) ∧
+  CanonicalDefectDecomposition V ∧ (∀ k j, defectSpace V k j=⊤) ∧ Matched.DetectsAction V ∧ ∀ s:Fin 4, s≠0→∃ M:Matched.MarkedComparison V s,
     Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M
 /-- S.I.1, README on support choice. One family works on all admissible chains exactly for 0 < R ≤ 4. -/ theorem sharp_range_on_every_chain (R:ℝ): (0 < R ∧ ∃ V g, OnEveryChain V g R) ↔ R ∈ Set.Ioc (0:ℝ) 4:= by sorry
 end PalomarChallenge.AdmissionAudit
@@ -965,33 +965,33 @@ namespace PalomarChallenge.Part9Draft
 open Part8Draft
 open scoped Matrix
 /-- Solution/WindowRigidity.lean. Active type count for positive R. -/ theorem Necessity.active_type_card (V:ParentDirections) (hV:UnitaryDirections V) (g:EventRepresentation)
-    (hg:RealizesGeometry V g) (hf:FieldIdentity V g) (k:ℕ) (j:Word k) (R:ℝ) (hp:0 < R) (hr:leafScalar g k j 0 () = R) :
+    (hg:RealizesGeometry V g) (hf:FieldIdentity V g) (k:ℕ) (j:Word k) (R:ℝ) (hp:0<R) (hr:leafScalar g k j 0 ()=R) :
     Fintype.card (TypeAt V k j) = if R = 4 then 10 else 12:= by sorry
-/-- Matrix unit in the Pauli basis. -/ noncomputable def MeasurementRecovery.pauliUnit (i j:Fin 4): WindowOperator:= ((windowLeft i)ᴴ * pauliLine i)ᴴ * ((windowLeft j)ᴴ * pauliLine j)
+/-- Matrix unit in the Pauli basis. -/ noncomputable def MeasurementRecovery.pauliUnit (i j:Fin 4): WindowOperator:= ((windowLeft i)ᴴ*pauliLine i)ᴴ*((windowLeft j)ᴴ*pauliLine j)
 end PalomarChallenge.Part9Draft
 namespace PalomarChallenge.Examples
 open Part8Draft Part9Draft Part9Draft.MeasurementRecovery GaugeStatements
 open scoped Matrix BigOperators
 noncomputable section
 set_option autoImplicit false
-/-- Parent window on the positive phase arc. -/ def arcWindow (a b:ℝ): ParentDirections:= fun _ _ => pauliLine 0 + pauliUnit 1 2 + ((a:ℂ) + b * Complex.I) • pauliUnit 2 1 + pauliLine 3
+/-- Parent window on the positive phase arc. -/ def arcWindow (a b:ℝ): ParentDirections:= fun _ _=>pauliLine 0+pauliUnit 1 2+((a:ℂ)+b*Complex.I)•pauliUnit 2 1+pauliLine 3
 /-- Squared response in sector c. -/ def response (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j):= (hsLength (act c.val (act (windowDefect V k j 1 2) (pauliUnit 0 3))))^2
-/-- Solution/SectorIdentity.lean. The squared responses sum to R²/4. -/ theorem source_sector_identity (a b:ℝ) (ha:0 < a) (hb:0 < b) (h:a^2+b^2=1) :
+/-- Solution/SectorIdentity.lean. The squared responses sum to R²/4. -/ theorem source_sector_identity (a b:ℝ) (ha:0<a) (hb:0<b) (h:a^2+b^2=1) :
   let V:= arcWindow a b
   ∃ g, RealizesGeometry V g ∧ FieldIdentity V g ∧ DeterminesEvents V g ∧ ∀ k j L (η:Word L),
     let s:= ∑ c:TypeAt V k j, response V k j c
     (intrinsicSource V k j 0 0)^2 = s ∧ s = (leafScalar g k j L η)^2/4 ∧ 0 < s:= by sorry
-/-- Solution/SectorIdentity.lean. One sector responds to this excitation. -/ theorem unique_contributor (a b:ℝ) (ha:0 < a) (hb:0 < b) (h:a^2+b^2=1) (k:ℕ) (j:Word k) :
+/-- Solution/SectorIdentity.lean. One sector responds to this excitation. -/ theorem unique_contributor (a b:ℝ) (ha:0<a) (hb:0<b) (h:a^2+b^2=1) (k:ℕ) (j:Word k) :
   ∃! c:TypeAt (arcWindow a b) k j, 0 < response (arcWindow a b) k j c:= by sorry
 /-- S.V.5(vi). Central projection preserves the product of one parent's plaquette actions on its range. -/ theorem actual_type_dyson (V:ParentDirections) (k:ℕ) (j:Word k) (P:SourceOperator)
-    (h:IsCentralProjection (typeAlgebra V k j) P) (ps:List {q:Fin 4 × Fin 4 // q.1 < q.2}) :
-  let U:= ps.map fun q => barred (windowPlaquette V k j q.val.1 q.val.2)
+    (h:IsCentralProjection (typeAlgebra V k j) P) (ps:List {q:Fin 4×Fin 4 // q.1<q.2}) :
+  let U:= ps.map fun q=>barred (windowPlaquette V k j q.val.1 q.val.2)
   (U.map fun A => 1 + P*(A-1)*P).prod * P = U.prod * P:= by sorry
-/-- S.V.3(v). Partner trace at the origin with arrival weight. -/ theorem partner_at_origin (L m:ℕ) (x:EventQuery L) (R U A:Operator (Word L × Copies SourceIndex m)) :
+/-- S.V.3(v). Partner trace at the origin with arrival weight. -/ theorem partner_at_origin (L m:ℕ) (x:EventQuery L) (R U A:Operator (Word L×Copies SourceIndex m)) :
   let P:= Part9Draft.recordLift L m (eventProjection L x {0})
   (P * adjointAction U R * P * A).trace = (R * adjointAction Uᴴ (P * A * P)).trace:= by sorry
 /-- S.V.3(i). Transport preserves sector orthogonality. -/ theorem sector_transport (V:ParentDirections) (hV:UnitaryDirections V) (h:ℕ) (ℓ:Word h) (k:ℕ) (j:Word k) :
-  let U:= barred (rootPath V k j * (rootPath V h ℓ)ᴴ)
+  let U:= barred (rootPath V k j*(rootPath V h ℓ)ᴴ)
   IsMatrixUnitary U ∧ ∀ c d:TypeAt V h ℓ, c ≠ d → adjointAction U c.val * adjointAction U d.val = 0:= by sorry
 /-- S.IV.3(vi). Mass ratio for a positive reference level. -/ theorem spectral_mass_ratio (V:ParentDirections) (k:ℕ) (j:Word k) (c:TypeAt V k j) (i t:Fin 3) :
   let levels:= Part10Draft.spectralLevels V k j c
