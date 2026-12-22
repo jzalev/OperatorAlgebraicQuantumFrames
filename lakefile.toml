@@ -9,6 +9,7 @@ name = "Challenge"
 name = "Solution"
 roots = [
   "Solution.EventDetermination", "Solution.FrameReadings",
+  "Solution.MeasuredIntervals", "Solution.ChildReading",
   "Solution.Arrival",
   "Solution.ArrivalExample",
   "Solution.ArrivalGreen",

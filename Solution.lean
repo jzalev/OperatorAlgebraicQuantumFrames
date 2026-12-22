@@ -1,6 +1,8 @@
 module
 public import Solution.WindowSymmetry
 public import Solution.EventDetermination
+public import Solution.MeasuredIntervals
+public import Solution.ChildReading
 public import PartV6CouplingEvaluationCases
 public import Solution.AdmissibleBootstrap
 public import Solution.WindowExhaustion
@@ -87,6 +89,42 @@ theorem palomar_challenge : (∃ I : Type, Infinite I) ∧ ∀ (I : Type) [Infin
   have e : 2 * ArcFamily.r (atLevel c) = R := parameter c
   linarith
 
+open scoped Kronecker in
+/-- G029, D032 and S.III.3(ii,vi). Use the same witnesses as the joint proof.
+The constructed geometry reconstructs each labelled child by the trace
+calculation. For these windows and ordered tangent axes, reconstruction
+characterizes that geometry at every continuation length. No positivity
+of a history weight is required. This is a separate conclusion about
+the construction, not a uniqueness assertion for unlabelled geometries. -/
+theorem joint_child_recovery (I : Type) [Infinite I] (R : ℝ) (hR : 0 < R) (hmax : R ≤ 4) :
+    ∃ (S : ℕ → FiniteSupport I) (r : ∀ k, SupportAdvance (S k)) (V : ParentDirections) (g : EventRepresentation),
+      (∀ k j L η, leafScalar g k j L η = R) ∧ (∀ k j, intrinsicSource V k j 0 0 = -R / 2) ∧
+      RealizesStartingRules I S r V g ∧ CanonicalDefectDecomposition V ∧ Matched.AllRecordUnitaries I S ∧
+      (∀ k j, defectSpace V k j = ⊤) ∧ Matched.DetectsAction V ∧
+      (∀ s : Fin 4, s ≠ 0 → ∃ M : Matched.MarkedComparison V s, Nonempty (Matched.RetainedComparison M) ∧ Matched.Recorded M) ∧
+      ∀ h : EventRepresentation, RealizesGeometry V h → h.tangent = g.tangent →
+        ((∀ k j μ, Q k j ⊗ₖ pauliCarrier (h.events k j 1 ((),μ)) = Q (k+1) (j,μ)) ↔ h = g) := by
+  let c : Level := ⟨R, hR, hmax⟩
+  obtain ⟨_, S, r, V, g, hV, hg, hr, hdec, ha, hd, hfaith, hm⟩ :=
+    phase_challenge (atLevel c) I
+  subst V
+  subst g
+  refine ⟨S, r, parent (atLevel c), geometry (atLevel c), invariant c, ?_, hr, hdec,
+    ha, hd, hfaith, hm, ?_⟩
+  · intro k j
+    unfold intrinsicSource sourceCoefficients
+    rw [ArcFamily.source_value]
+    norm_num [Matrix.diagonal_apply]
+    have e : 2 * ArcFamily.r (atLevel c) = R := parameter c
+    linarith
+  · intro h hh axes
+    constructor
+    · intro children
+      exact ChildReading.unique_for_children hh (realizes_geometry (atLevel c)) axes
+        children (ChildReading.reconstructs (atLevel c))
+    · rintro rfl
+      exact ChildReading.reconstructs (atLevel c)
+
 end
 end PalomarChallenge.GaugeStatements
 
@@ -109,6 +147,30 @@ def response (V : ParentDirections) (k : ℕ) (j : Word k) (c : TypeAt V k j) :=
 private theorem as_parent (p : Arc) : arcWindow p.A p.B = parent p := by
   funext k j
   exact (parent_form p k j).symm
+
+open scoped Kronecker in
+/-- G025–G029 and S.III.2–3. For the very same ordered family used in
+phase_challenge, the event coordinates recover the child operators of
+D032. The four effect equalities follow from that reconstruction.
+DeterminesEvents compares all continuations with equal coherent columns
+and both readings of EventReading. Its regional pushforward sums every
+history in the region. Its pointwise conditional value requires positive
+event weight. -/
+theorem measured_event_recovery (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (h : a^2+b^2=1) :
+    let V := arcWindow a b
+    ∃ g, UnitaryDirections V ∧ RealizesGeometry V g ∧ FieldIdentity V g ∧
+      DeterminesEvents V g ∧
+      ∀ k j μ, Q k j ⊗ₖ pauliCarrier (g.events k j 1 ((),μ)) = Q (k+1) (j,μ) := by
+  let p : Arc := ⟨a,b,ha,hb,h⟩
+  have he : arcWindow a b = parent p := as_parent p
+  rw [he]
+  have children := ChildReading.reconstructs p
+  have recovery := determination_for_arc p (field p)
+  refine ⟨geometry p, parent_unitary p, realizes_geometry p, field p,
+    ⟨⟨?_, recovery.1.2⟩, recovery.2⟩, children⟩
+  intro k j
+  exact (child_reading_iff k j (parent p k j) (parent_unitary p k j)
+    (fun μ => (geometry p).events k j 1 ((),μ))).mp (children k j)
 
 private theorem as_contribution : response = SectorIdentity.contribution := by
   have hu : pauliUnit 0 3 = SectorIdentity.temporalZ := by
