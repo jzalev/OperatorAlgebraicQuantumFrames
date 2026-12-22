@@ -3817,17 +3817,6 @@ theorem normalizedCorner_act_unitary (F : Superoperator ι) (hF : IsMatrixUnitar
   rw [normalizedCorner_eq_line, normalizedCorner_eq_line, pairing_act_unitary F hF,
     adjointAction, Matrix.mul_smul, Matrix.smul_mul]
   exact congrArg ((pairing A A)⁻¹ • ·) (BoundaryV2.relative_outer F F A A).symm
-/-- MD G012. Regroups inherited-support and new-factor row-column indices. -/ def operatorStepIndex (k : ℕ) :
-    ((FrameIndex k × Fin 2) × (FrameIndex k × Fin 2)) ≃
-      ((FrameIndex k × FrameIndex k) × WindowIndex) where
-  toFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2))
-  invFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2))
-  left_inv := by rintro ⟨⟨a,b⟩,⟨c,d⟩⟩; rfl
-  right_inv := by rintro ⟨⟨a,b⟩,⟨c,d⟩⟩; rfl
-/-- MD G012. Star-algebra coordinate identification separating the inherited factor from the window. -/ def tensorCoordinates (k : ℕ) : Superoperator (FrameIndex (k+1)) ≃⋆ₐ[ℂ] Operator ((FrameIndex k × FrameIndex k) × WindowIndex) :=
-  Matrix.reindexStarAlgEquiv ℂ ℂ (operatorStepIndex k)
-/-- MD D040. Window operator amplified by the identity on the inherited operator factor. -/ def liftWindow (k : ℕ) (W : WindowOperator) : Superoperator (FrameIndex (k+1)) :=
-  (tensorCoordinates k).symm ((1 : Superoperator (FrameIndex k)) ⊗ₖ W)
 end
 end PalomarChallenge.Part9Draft
 namespace PalomarChallenge
@@ -3877,6 +3866,17 @@ namespace PalomarChallenge.Part9Draft
 noncomputable section
 set_option autoImplicit false
 open scoped BigOperators Matrix Kronecker ComplexOrder
+/-- MD G012. Regroups inherited-support and new-factor row-column indices. -/ def operatorStepIndex (k : ℕ) :
+    ((FrameIndex k × Fin 2) × (FrameIndex k × Fin 2)) ≃
+      ((FrameIndex k × FrameIndex k) × WindowIndex) where
+  toFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2))
+  invFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2))
+  left_inv := by rintro ⟨⟨a,b⟩,⟨c,d⟩⟩; rfl
+  right_inv := by rintro ⟨⟨a,b⟩,⟨c,d⟩⟩; rfl
+/-- MD G012. Star-algebra coordinate identification separating the inherited factor from the window. -/ def tensorCoordinates (k : ℕ) : Superoperator (FrameIndex (k+1)) ≃⋆ₐ[ℂ] Operator ((FrameIndex k × FrameIndex k) × WindowIndex) :=
+  Matrix.reindexStarAlgEquiv ℂ ℂ (operatorStepIndex k)
+/-- MD D040. Window operator amplified by the identity on the inherited operator factor. -/ def liftWindow (k : ℕ) (W : WindowOperator) : Superoperator (FrameIndex (k+1)) :=
+  (tensorCoordinates k).symm ((1 : Superoperator (FrameIndex k)) ⊗ₖ W)
 
 theorem selectedQ_normalizedCorner (V : ParentDirections) (k : ℕ) (j : Word k)
     (μ : Fin 4) (hμ : selectedQ V k j μ ≠ 0) :
