@@ -2,6 +2,9 @@
 
 **Jason Zalev · December 2026**
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-23-000035.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000035)<br>
+<sup><sub>Palomar, a registry of Lean-verified mathematics, validated the [proofs submitted for this work](https://github.com/jzalev/OperatorAlgebraicQuantumFrames#check-the-palomar-targets).</sub></sup>
+
 **How much can a local frame determine from its sequence of measurement outcomes?** Imagine recording two successive measurements. Each entry is one of four labels, $t,x,y,z$. In the example below, the sixteen possible combinations give only fifteen points in event space because $tz$ and $zt$ have the same event coordinates.
 
 ## Why this matters
