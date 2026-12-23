@@ -21,7 +21,9 @@ The proposed theorem gives one way to calculate those distances without assuming
 
 ## Read the mathematics
 
-**[Open the interactive reader](https://jzalev.github.io/OperatorAlgebraicQuantumFrames/atlas/)** to explore how the Challenge connects to the five parts of the Solution. Select a topic in the graph to jump to its section in the text.
+**[Open the interactive reader](https://jzalev.github.io/OperatorAlgebraicQuantumFrames/atlas/) · [View PDF](https://jzalev.github.io/OperatorAlgebraicQuantumFrames/Zalev-2026-Operator-Algebraic-Quantum-Frames.pdf) · [Download PDF](https://raw.githubusercontent.com/jzalev/OperatorAlgebraicQuantumFrames/main/docs/Zalev-2026-Operator-Algebraic-Quantum-Frames.pdf)** (272 pages, 2.17 MB)
+
+The [interactive reader](https://jzalev.github.io/OperatorAlgebraicQuantumFrames/atlas/) shows how the Challenge connects to the five parts of the Solution. Select a topic in the graph to jump to its section in the text.
 
 [![Open the reader with the Challenge and Solution graph, table of contents and manuscript side by side](docs/reader-preview.png)](https://jzalev.github.io/OperatorAlgebraicQuantumFrames/atlas/)
 
