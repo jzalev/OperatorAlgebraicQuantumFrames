@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: "Universality and uniqueness of algebraic constructions for unified models arising from quantum-state transitions"
+  authors:
+    - name: "Jason Zalev"
+      orcid: "0000-0002-2147-3822"
+  responsible_maintainers:
+    - name: "Jason Zalev"
+      orcid: "0000-0002-2147-3822"
+  license: "CC-BY-4.0"
+  description: |-
+    In earlier work, we proved that a single family of relational quantum frames can realize the gauge symmetry of the Standard Model and satisfy the Einstein gravitational field equation. Both results were obtained from the same algebraic construction. Is this construction unique? Could a different system of physical laws describe the same quantum-state transitions?
+
+    We first consider the general problem of representing quantum-state transitions. A quantum state is defined as a normalized positive linear functional on a complex algebra with an involution. We allow arbitrary sequences of transitions, including those for which the subsequent evolution depends on the history of the system. We prove that every such history admits a representation by successive state updates. When states that agree on every possible continuation are identified, the reachable representation is unique up to relabelling.
+
+    We then investigate what the algebraic structure of these transitions determines about particles and gravity. In the relational-frame construction, each successive measurement produces four orthogonal child frames. The resulting operator space grows by a factor of four at each step. We establish conditions under which the action on these four children uniquely determines the operators from which both the particle sectors and the geometry of spacetime are derived.
+
+    We compare competing physical laws through the predictions of their solutions, allowing arbitrary systems of equations, including partial differential equations. For the same complete measurement data satisfying the conditions of the construction, we show that every admissible realization yields the same coupled gravitational and particle description. We examine the freedom associated with changes of coordinates and reciprocal parameterization, and establish how a differing tensor prediction can be distinguished by a measurement in event space.
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P15", "46L60"]
+sources:
+  - title: "Universality and uniqueness of algebraic constructions for unified models arising from quantum-state transitions"
+    authors:
+      - name: "Jason Zalev"
+        orcid: "0000-0002-2147-3822"
+    relationship: other
+    type: original-proof
+    location: "CompanionChallenges/UniversalityAndUniqueness, Challenge.lean and Solution.lean"
+    note: >-
+      This companion presents the joint recording criterion and the comparison
+      of all solutions of a candidate law for the same coherent measurement data.
+  - title: "Unifying particles and gravity with relational quantum frames from algebraic first principles"
+    authors:
+      - name: "Jason Zalev"
+        orcid: "0000-0002-2147-3822"
+    relationship: background
+    type: paper
+    id: "https://doi.org/10.6084/m9.figshare.35322865"
+    location: "Challenge, C1–C3. Solution, Parts I–V."
+    note: >-
+      The original construction supplies the support advances, four-dimensional
+      boundary window, event representation, field identity and sector action.
+  - title: "Unifying particles and gravity with relational quantum frames from algebraic first principles (Palomar registration)"
+    authors:
+      - name: "Jason Zalev"
+        orcid: "0000-0002-2147-3822"
+    relationship: background
+    type: formalization
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000035"
+    location: "https://github.com/jzalev/OperatorAlgebraicQuantumFrames/tree/960096871e589aa2a0d13309dfb74c1b2f01fb5b"
+    note: >-
+      The registration concerns the original comparison targets. Further
+      results in the same source revision are cited by declaration name
+      in Solution/PriorResults.lean.
+related_formalizations:
+  - id: "PALOMAR-2026-12-23-000035"
+    relationship: "Builds on the original relational-frame existence theorem."
+    note: "Registered source revision 960096871e589aa2a0d13309dfb74c1b2f01fb5b."
+alignment:
+  namespace: "PalomarChallenge.Uniqueness"
+  statements:
+    - source: "Companion README, Universality and uniqueness of the algebraic representation of quantum-state transitions. Challenge.lean, representation_chain."
+      lean: "PalomarChallenge.Uniqueness.Joint.representation_chain"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.PriorResults"
+      note: "All response histories admit successive updates. Reachable separated representations agree up to unique relabelling. A separate test characterizes linear updates on a finite matrix encoding."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, probe_phase_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.probe_phase_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
+      note: "The four coherent recordings of two unitary windows agree exactly when they differ by a common phase."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, probe_states_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.probe_states_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
+      note: "Equality on the four input probes is equivalent to equality of the channel on all input states and output observables."
+    - source: "Companion README, Conditions on the recording. Challenge.lean, recording_table_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.recording_table_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "The input conditions characterize a closed measurement with exactly one table that reproduces the probe outputs and satisfies the loop condition."
+    - source: "Companion README, Common predictions and the freedom of description. Challenge.lean, reciprocal_table_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.reciprocal_table_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
+      note: "The reciprocal phase readings determine the same full parameter table."
+    - source: "Companion README, Comparison with alternative laws. Challenge.lean, separating_probe."
+      lean: "PalomarChallenge.Uniqueness.Joint.separating_probe"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.TrialBridge"
+      note: "A unit-weight probe at the event of a single history distinguishes a differing tensor entry."
+    - source: "Companion README, Comparison with alternative laws. Challenge.lean, recording_uniqueness."
+      lean: "PalomarChallenge.Uniqueness.Joint.recording_uniqueness"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "For a history and a recording family, the domain criterion is equivalent to closed measurement and existence of a unique parameter table with a common coupled image."
+automation:
+  methods:
+    - method: manual
+      notes: "Jason Zalev developed the framework and specified the mathematical questions."
+    - method: agent
+      notes: "OpenAI agents assisted with formal proofs, drafting, organization and verification."
+review:
+  status: self-assessed
+  notes: >-
+    The Lean declarations are compared against their solutions. The earlier
+    Palomar registration applies only to the original project.
+status:
+  scope: >-
+    The representation theorem covers arbitrary histories of normalized positive
+    functionals on unital complex star algebras. Coupled uniqueness is for a
+    specified coherent family satisfying the relative entry and ordered geometry
+    tests. The comparison includes solution predicates defined by PDEs.
+  limitations: >-
+    A state history by itself need not determine a recording family. Uniqueness
+    concerns the common predictions after phase alignment and consistent
+    decoding. Different equations can have the same predictions. This comparison
+    does not establish existence or uniqueness of solutions to an arbitrary PDE.
