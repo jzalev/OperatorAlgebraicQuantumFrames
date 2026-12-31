@@ -88,6 +88,42 @@ alignment:
       lean: "PalomarChallenge.Uniqueness.Joint.recording_uniqueness"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
       note: "For a history and a recording family, the domain criterion is equivalent to closed measurement and existence of a unique parameter table with a common coupled image."
+    - source: "Companion README, Conditions on the recording. Challenge.lean, probe_recovery."
+      lean: "PalomarChallenge.Uniqueness.Joint.probe_recovery"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
+      note: "The aligned parent equals the given arc parent exactly when the four probe outputs agree."
+    - source: "Companion README, Conditions on the recording. Challenge.lean, recording_pattern_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.recording_pattern_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
+      note: "For a unitary window the relative entry conditions characterize a unique matching parameter."
+    - source: "Companion README, Conditions on the recording. Challenge.lean, original_recording."
+      lean: "PalomarChallenge.Uniqueness.Joint.original_recording"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "The original arc families satisfy the admissibility criterion."
+    - source: "Companion README, Conditions on the recording. Challenge.lean, domain_implementation."
+      lean: "PalomarChallenge.Uniqueness.Joint.domain_implementation"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "For every history and an infinite ambient index type, an admissible recording has an implementation."
+    - source: "Companion README, Comparison with alternative laws. Challenge.lean, recording_invariance."
+      lean: "PalomarChallenge.Uniqueness.Joint.recording_invariance"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "Changing unitary representatives without changing the four outputs preserves acceptance."
+    - source: "Companion README, Comparison with alternative laws. Challenge.lean, agreeOnEvents_iff."
+      lean: "PalomarChallenge.Uniqueness.agreeOnEvents_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.EventTests"
+      note: "Equality on all normalized positive event probes is equivalent to equality of the tensors on each word."
+    - source: "Companion README, Formal verification. Challenge.lean, central_resolution_unique."
+      lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
+      module: "Solution.JointBase"
+      note: "An earlier registered result gives the unique finite set of minimal central projections needed to define the sectors."
+    - source: "Companion README, Formal verification. Challenge.lean, matrixRecord."
+      lean: "PalomarChallenge.GaugeStatements.Moving.matrixRecord"
+      module: "Solution.JointBase"
+      note: "The matrix recording map is supplied by the original construction. Its action on all inputs is specified by matrixRecord_apply."
+    - source: "Companion README, Formal verification. Challenge.lean, matrixRecord_apply."
+      lean: "PalomarChallenge.GaugeStatements.Moving.matrixRecord_apply"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
+      note: "Embed the marked matrix in the upper link block, vectorize it and apply the record inclusion. This prescribes the entire linear map."
 automation:
   methods:
     - method: manual
@@ -97,8 +133,9 @@ automation:
 review:
   status: self-assessed
   notes: >-
-    The Lean declarations are compared against their solutions. The earlier
-    Palomar registration applies only to the original project.
+    The two principal results are representation_chain and recording_uniqueness.
+    Auxiliary identities from the original source establish the operations used in
+    the statement. The earlier registration covers the original targets only.
 status:
   scope: >-
     The representation theorem covers arbitrary histories of normalized positive
