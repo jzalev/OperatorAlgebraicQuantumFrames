@@ -259,3 +259,10 @@ theorem recording_uniqueness.{v} (I : Type) [Infinite I] :
 
 end
 end PalomarChallenge.Uniqueness.Joint
+
+namespace PalomarChallenge.GaugeStatements.Moving
+open scoped Matrix
+/-- The recording map is fixed on every matrix, including before restriction to any sector. -/
+theorem matrixRecord_apply (P : WindowOperator) (s : Fin 4) (X : Matrix32) :
+    matrixRecord P s X = linkRecordInclusion P *ᵥ vec (linkUpper (markedMatrix s X)) := rfl
+end PalomarChallenge.GaugeStatements.Moving
