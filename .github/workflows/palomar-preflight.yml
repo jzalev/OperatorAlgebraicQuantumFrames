@@ -9,11 +9,11 @@ permissions:
 
 jobs:
   palomar-preflight:
-    if: github.event.before == '97434b36cfed75f87c1c75a378f1a594963709d9'
+    if: github.event.before == '668c69e21c496736fc9b7509393d0cf2baeb619c'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
-      commit: "137a6f2f5e5f73d67574e7c7009b689d7748d03a"
+      commit: "8163c65dcadad16cf88270a42a7571073064d744"
       pipeline_commit: "e54accd4d2753bddebc7a485cad6f6ca73ec6df5"
       request_id: preflight001
       mode: full
