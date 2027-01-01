@@ -149,5 +149,59 @@ theorem domain_iff (I : Type) [Infinite I] (Y : (List A → QState B) → ChildT
   ⟨fun h f hf => (measured_classification_iff I Y f).mp (h (f []) f rfl hf),
    fun _h _ f _ hf => (measured_classification_iff I Y f).mpr (_h f hf)⟩
 
+/-- Before and after one input, use the same algebra element at each address for all four children. -/
+def samples (past : (k : ℕ) → Word k → Fin 4 → List A) (letter : (k : ℕ) → Word k → A)
+    (query : (k : ℕ) → Word k → Address (k+1) → B) (f : List A → QState B) : ChildTable × ChildTable :=
+  (fun k j i μ => (f (past k j μ)).val (query k j i),
+   fun k j i μ => (f (past k j μ ++ [letter k j])).val (query k j i))
+
+/-- The unchanged child table fails the ordered entry test at the root. This uses the recovered
+window of the actual records. No independently chosen sibling windows enter the argument. -/
+theorem unchanged_fails : ¬ Tested childInputs := by
+  rintro ⟨_,Z,hz,hm,_⟩
+  have h : MarkedTest 1 := (congrArg MarkedTest (hz 0 ())).mp (hm 0 ())
+  have e : (markedPauliCoordinates 1 1 2).re = 1 := h.2.1
+  simp at e
+
+/-- Bare normalized state histories include constant ones. No fixed queries of this kind
+give both the four calibrated input columns and a tested output on a constant history. -/
+theorem constant_sampling_limit (ω : QState B) (past : (k : ℕ) → Word k → Fin 4 → List A)
+    (letter : (k : ℕ) → Word k → A) (query : (k : ℕ) → Word k → Address (k+1) → B) :
+    let data := samples past letter query (fun _ => ω)
+    ¬ (data.1 = childInputs ∧ Tested data.2) := by
+  intro data h
+  have e : data.2 = childInputs := h.1
+  exact unchanged_fails (e ▸ h.2 : Tested childInputs)
+
+/-- Extend any history by the word length. Restriction to constant observables returns the
+original state at every word. One extension realizes every pair of tables by varying the probes.
+This is an encoding test. It does not infer a preferred probe from the bare state. -/
+theorem extension_samples (a : A) (f : List A → QState B) :
+    ∃ g : List A → QState (ℕ → B),
+      (∀ w b, (g w).val (fun _ => b) = (f w).val b) ∧
+      ∀ X Y : ChildTable, ∃ q : (k : ℕ) → Word k → Address (k+1) → ℕ → B,
+        samples (fun _ _ μ => List.replicate (2 * μ.val) a) (fun _ _ => a) q g = (X,Y) := by
+  let g : List A → QState (ℕ → B) := fun w =>
+    ⟨(f w).val.comp (LinearMap.proj w.length), (f w).property.1,fun x => (f w).property.2 (x w.length)⟩
+  refine ⟨g,fun _ _ => rfl,?_⟩
+  intro X Y
+  let slot := fun n : ℕ => (⟨n / 2 % 4, Nat.mod_lt _ (by decide)⟩ : Fin 4)
+  let q : (k : ℕ) → Word k → Address (k+1) → ℕ → B := fun k j i n =>
+    (if n % 2 = 0 then X k j i (slot n) else Y k j i (slot n)) • (1 : B)
+  have read (k) (j : Word k) (i : Address (k+1)) (w : List A) :
+      (g w).val (q k j i) =
+        if w.length % 2 = 0 then X k j i (slot w.length) else Y k j i (slot w.length) := by
+    change (f w).val ((_ : ℂ) • (1 : B)) = _
+    rw [map_smul,(f w).property.1,smul_eq_mul,mul_one]
+  have before (μ : Fin 4) : slot (2*μ.val) = μ := by apply Fin.ext; dsimp [slot]; omega
+  have after (μ : Fin 4) : slot (2*μ.val+1) = μ := by apply Fin.ext; dsimp [slot]; omega
+  refine ⟨q, Prod.ext ?_ ?_⟩
+  · funext k j i μ
+    change (g _).val (q k j i) = _
+    rw [read,List.length_replicate,ite_eq_left (by omega),before]
+  · funext k j i μ
+    change (g _).val (q k j i) = _
+    rw [read,List.length_append,List.length_replicate,List.length_singleton,ite_eq_right (by omega),after]
+
 end
 end PalomarChallenge.Uniqueness.Joint

@@ -75,5 +75,22 @@ theorem joint_iff (I : Type) [Infinite I] (Y : (List A → QState B) → ChildTa
     · rintro Q ⟨cq,_,aq,rq,_⟩
       exact only Q ⟨cq,fun t ht => ⟨(aq t ht).1,(aq t ht).2.1⟩,rq⟩
 
+/-- For any normalized state history with an input letter, extend by word length once.
+Every original arc occurs for suitable probes on this same extension. The unextended
+history is recovered on constant observables. The existence of probes does not select them. -/
+theorem joint_extension (I : Type) [Infinite I] (a : A) (f : List A → QState B) :
+    ∃ g : List A → QState (ℕ → B), (∀ w b, (g w).val (fun _ => b) = (f w).val b) ∧
+      ∀ p : Arc, ∃ q : (k : ℕ) → Word k → Address (k+1) → ℕ → B,
+        let data := samples (fun _ _ μ => List.replicate (2 * μ.val) a) (fun _ _ => a) q
+        (data g).1 = childInputs ∧ (data g).2 = childOutputs (parent p) 0 ∧
+        JointConclusion I (fun h => (data h).2) g := by
+  obtain ⟨g,keep,all⟩ := extension_samples a f
+  refine ⟨g,keep,?_⟩
+  intro p
+  obtain ⟨q,eq⟩ := all childInputs (childOutputs (parent p) 0)
+  refine ⟨q,congrArg Prod.fst eq,congrArg Prod.snd eq,?_⟩
+  apply (joint_iff _ _ _).mpr
+  exact (congrArg Tested (congrArg Prod.snd eq)).mpr (tested_original p)
+
 end
 end PalomarChallenge.Uniqueness.Joint

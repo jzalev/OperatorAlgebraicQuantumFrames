@@ -10,10 +10,9 @@ realization. Every realization must have the four-way refinement and the same co
 output under consistent decoding. The criterion full_question_iff identifies the tests
 needed to prove this for a specified class of realizations.
 
-The measurement tests are developed in MeasuredReplay and in the recording modules.
-The final theorem recording_uniqueness in Solution.lean states the criterion for a
-coherent recording family. The stationary comparison in Foundations/Proofs.lean is a
-special case of the comparison of solution images.
+Theorem coupled_law_criterion in Solution/PriorResults.lean relates this
+classification to the four child responses and the solutions of arbitrary laws.
+Theorem joint_iff in JointCriterion.lean tests the concrete construction.
 -/
 
 namespace PalomarChallenge.Uniqueness.Joint
@@ -386,6 +385,31 @@ theorem classified_on_children {R I : Type} [Infinite I]
     (rowParents P,rowGeometry P) ((child_fit_iff _ fit.unitary _).mpr fit)
     (fun k j => (marked_test_iff _ (fit.unitary k j)).mpr
       ⟨P k j,rfl,fun _ eq => parameter_unique eq.symm⟩) ex h
+
+/-- Scope of the original stationary result and the earlier reciprocal
+pair. A change of coordinates preserves the decoded pair. Changing the parent
+instead fails the original child table, despite preserving every individual
+branch action, the generated history density and the retained projections.
+Thus this example cannot give two passing solutions on that coherent input. -/
+theorem reciprocal_scope (p : Arc) :
+    (∃! U, Matches (column p) U) ∧
+    (∀ U, (∃ q : Arc, (phaseReading (column q))⁻¹ = (phaseReading (column p))⁻¹ ∧
+      Matches (column q) U) ↔ U = (parent p,geometry p)) ∧
+    (∀ k j, phaseReading (columns (RelativePhase.W p) k j) = phaseReading (column p)) ∧
+    (∀ k j L η X, adjointAction (continuation (RelativePhase.W p) k j L η) X =
+      adjointAction (continuation (parent p) k j L η) X) ∧
+    (∀ k j L, Omega (RelativePhase.W p) k j L = Omega (parent p) k j L) ∧
+    (∀ k j, retainedTypes (RelativePhase.W p) k j = retainedTypes (parent p) k j) ∧
+    (∀ μ k j, childOutputs (RelativePhase.W p) μ k j ≠ childOutputs (parent p) μ k j) ∧
+    ¬ FitsResponses childInputs (childOutputs (parent p) 0)
+        (RelativePhase.W p,RelativePhase.G p) ∧
+    (∀ F, ¬ EntryTests ((RelativePhase.W p,RelativePhase.G p),F)) := by
+  obtain ⟨chart,reading,_,diff,tables,_⟩ := RelativePhase.chart_and_partner p
+  have legacy := stationary_scope.1 (column p) ⟨p,rfl⟩
+  exact ⟨legacy.1,chart,reading,RelativePhase.same_operations p,RelativePhase.same_density p,
+    RelativePhase.type_equality p,tables,
+    fun h => diff ((child_fit_iff (parent p) (parent_unitary p) _).mp h),
+    fun _ h => RelativePhase.fails_marked p 0 () (h.2.1 0 ())⟩
 
 section ChildCriterion
 variable {A B R : Type*} {I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]

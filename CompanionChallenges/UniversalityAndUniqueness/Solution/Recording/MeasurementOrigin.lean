@@ -81,5 +81,30 @@ theorem dilation_test_iff (V : ParentDirections) (hv : UnitaryDirections V) :
   · rintro ⟨⟨g,h⟩,hm⟩
     exact ⟨(V,g),(child_fit_iff V hv _).mpr h,hm⟩
 
+/-- Even full D033 state functionals, all C028 effects and all individual branch
+operations together need not decide the field identity on the class of ordered fits.
+The two parents differ on the coherent recording column and only one passes the
+marked test. This comparison makes no assertion that both satisfy the full challenge. -/
+theorem recorded_state_separation (p : Arc) :
+    let W := RelativePhase.W p
+    (∀ k j n, recordState W (RelativePhase.unit p) k j n =
+      recordState (parent p) (parent_unitary p) k j n) ∧
+    (∀ k j μ, measurementEffect (W k j) μ = measurementEffect (parent p k j) μ) ∧
+    (∀ k j L η X, adjointAction (continuation W k j L η) X =
+      adjointAction (continuation (parent p) k j L η) X) ∧
+    Fits (columns W) W (RelativePhase.G p) ∧
+    FieldIdentity (parent p) (geometry p) ∧ ¬ FieldIdentity W (RelativePhase.G p) ∧
+    Tested (fromDilation (parent p)) ∧ ¬ Tested (fromDilation W) ∧
+    fromDilation W ≠ fromDilation (parent p) := by
+  intro W
+  have ok : Tested (fromDilation (parent p)) := by
+    rw [(dilation_forces _ (parent_unitary p)).2]
+    exact tested_original p
+  have fail : ¬ Tested (fromDilation W) := fun h =>
+    RelativePhase.fails_marked p 0 () (((dilation_test_iff _ (RelativePhase.unit p)).mp h).2 0 ())
+  exact ⟨fun k j n => (recordState_iff _ _ _ _ k j n).mpr (RelativePhase.same_density p k j n),
+    RelativePhase.same_effects p,RelativePhase.same_operations p,RelativePhase.fits p,
+    ArcFamily.field p,RelativePhase.not_field p,ok,fail,fun e => fail (e.symm ▸ ok)⟩
+
 end
 end PalomarChallenge.Uniqueness.Joint

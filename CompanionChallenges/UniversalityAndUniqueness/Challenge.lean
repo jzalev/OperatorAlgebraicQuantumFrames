@@ -24,15 +24,29 @@ open scoped Matrix BigOperators ComplexOrder InnerProductSpace Kronecker
 /-!
 # Universality and uniqueness of algebraic constructions for unified models arising from quantum-state transitions
 Jason Zalev · December 2026
-Start with representation_chain for arbitrary histories. For a specified four-output recording,
-recording_uniqueness asks exactly when a single parameter table gives the common coupled image.
-The README states the two questions and the scope of the comparison with other laws.
-The definitions are included here so that only Lean and Mathlib are needed to read the statement.
-The remaining obligations supply the identities used by these definitions. In particular
-matrixRecord_apply prescribes matrixRecord on every input. See Solution/PriorResults.lean for
-the earlier results used from PALOMAR-2026-12-23-000035 and its source revision.
-The cache resets affect only generated proof and pattern-match names at source
-module boundaries, so separately compiled definitions retain the same auxiliary names.
+
+Does every algebraically representable quantum-state transition history of a closed stationary system force the four-way
+relational-frame refinement and, after reduction to events, the same Einstein-form law coupled to the same Standard
+Model sector construction, up to gauge and a consistent reciprocal change of coordinates?
+
+The representation theorem supports the main question. The proof follows the argument in Solution/PriorResults.lean.
+A1. Arbitrary response histories give canonical states. Specialize the responses to normalized positive functionals.
+A2. Formal linear updates always exist. A matrix encoding requires preservation of relations and a span test.
+B1. Compare labelled actions on the generated space. B2. Retention and innovation determine the support advance.
+C. The four child inputs span the boundary space, determining the parent and testing the ordered event geometry.
+D. One parent supplies the field coefficients and particle sectors. Reciprocal coordinates preserve the decoded output.
+E. The event map sums contributions on each fibre. Positive probes distinguish differing tensors.
+F. Test every solution of every nonempty candidate law, including systems of partial differential equations.
+
+The main result coupled_law_criterion characterizes what must follow from closed stationary refinement.
+The unrestricted implication from closure to these conditions remains open.
+For the four child responses, joint_iff gives the concrete criterion. See Solution.lean for steps G–K
+and the further measurement and law tests. The common parameter table includes the empty history.
+
+See README.md for the hypotheses and Solution/PriorResults.lean for the two proofs
+and dependencies on PALOMAR-2026-12-23-000035. Additional identities specify the
+operators used in the statements. matrixRecord_apply fixes matrixRecord on every input.
+Cache resets preserve generated names across the original module boundaries.
 -/
 local macro "reset_aux_lemma_cache" : command => `(run_cmd Lean.modifyEnv fun e => Lean.Meta.auxLemmasExt.setState e {})
 namespace BoundaryV2
@@ -44,31 +58,6 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- Left and right multiplication -/ def twoSided (A B: Operator ι) : Superoperator ι := A ⊗ₖ Bᵀ
 /-- Left multiplication -/ def leftAction (V: Operator ι) : Superoperator ι := twoSided V 1
 /-- Outer product of vectors -/ def rawOuter (A B: Operator ι) : Superoperator ι := Matrix.vecMulVec (vec A) (star (vec B))
-/-- Equal compressions -/ def compatible {R: Type*} [Ring R] (P U U' : R) : Prop := P * (U' - U) * P = 0
-end BoundaryV2
-namespace BoundaryV2
-/-- Square-summable vectors -/ abbrev positionHilbert (ι: Type*) := lp (fun _: ι => ℂ) 2
-section UniformSupport
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-attribute [-instance] instCommCStarAlgebraComplex in
-/-- Isometry on each column -/ def columnAction {ι H: Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (V: ι → H ≃ₗᵢ[ℂ] H) : lp (fun _: ι => H) 2 ≃ₗᵢ[ℂ] lp (fun _: ι => H) 2 := by
-  let onColumns (W: ι → H ≃ₗᵢ[ℂ] H) (X: lp (fun _: ι => H) 2) : lp (fun _: ι => H) 2 := ⟨fun j => W j (X j), by
-      apply (memℓp_gen_iff (by norm_num: 0 < (2: ENNReal).toReal)).2
-      simpa only [LinearIsometryEquiv.norm_map] using (memℓp_gen_iff (by norm_num: 0 < (2: ENNReal).toReal)).1 (lp.memℓp X)⟩
-  exact {
-    toFun := onColumns V
-    invFun := onColumns (fun j => (V j).symm)
-    left_inv := fun X => by apply Subtype.ext; funext j; exact (V j).symm_apply_apply _
-    right_inv := fun X => by apply Subtype.ext; funext j; exact (V j).apply_symm_apply _
-    map_add' := fun X Y => by apply Subtype.ext; funext j; exact map_add (V j) _ _
-    map_smul' := fun a X => by apply Subtype.ext; funext j; exact map_smul (V j) _ _
-    norm_map' := fun X => by
-      change ‖onColumns V X‖ = ‖X‖
-      rw [lp.norm_eq_tsum_rpow (by norm_num),lp.norm_eq_tsum_rpow (by norm_num) X]
-      change (∑' j, ‖V j (X j)‖ ^ (2: ENNReal).toReal) ^ (1 / (2: ENNReal).toReal) = _
-      simp only [LinearIsometryEquiv.norm_map]
-  }
-end UniformSupport
 end BoundaryV2
 namespace ChallengeIV
 open BoundaryV2
@@ -150,22 +139,19 @@ end Pauli
 /-- Pauli line projector -/ def pauliLine (μ: Fin 4) : Superoperator (Fin 2) := (2:ℂ)⁻¹ • rawOuter (pauli μ) (pauli μ)
 /-- Binary indices -/ def FrameIndex: ℕ → Type | 0 => Unit | k+1 => FrameIndex k × Fin 2
 /-- Four-letter histories -/ def Word: ℕ → Type | 0 => Unit | k+1 => Word k × Fin 4
-/-- Finite binary indices -/ instance frameFintype: (k: ℕ) → Fintype (FrameIndex k) | 0 => inferInstanceAs (Fintype Unit) | k+1 => letI := frameFintype k; inferInstanceAs (Fintype (FrameIndex k × Fin 2))
-/-- Binary index equality -/ instance frameDecidable: (k: ℕ) → DecidableEq (FrameIndex k) | 0 => inferInstanceAs (DecidableEq Unit) | k+1 => letI := frameDecidable k; inferInstanceAs (DecidableEq (FrameIndex k × Fin 2))
-open scoped Matrix BigOperators Kronecker TensorProduct
-section TensorFactorCommutant
-variable {ι ω : Type*}
-variable [Fintype ι] [DecidableEq ι] [Fintype ω] [DecidableEq ω]
-/-- Extract a tensor block -/ def tensorFactor (base: ι) (M: Operator (ι × ω)) : Operator ω := fun r s => M (base,r) (base,s)
-end TensorFactorCommutant
-end BoundaryV2
-namespace BoundaryV2
 /-- Four by four matrices -/ abbrev BoundaryMatrix := Operator (Fin 4)
-section PrefixHistory
-run_cmd Lean.modifyEnv fun e => Lean.Meta.Match.matcherExt.setState e {}
-/-- All-zero index -/ def origin: (k: ℕ) → FrameIndex k | 0 => () | k+1 => (origin k,0)
-end PrefixHistory
-/-- Boundary matrix unit -/ def boundaryMatrixUnit (i j: Fin 4) : BoundaryMatrix := Matrix.single i j 1
+end BoundaryV2
+namespace PalomarChallenge.Uniqueness
+open ResponseHistory
+/-- The empty word fixes the initial state -/ theorem state_history_iff {A B: Type*} [Ring B] [StarRing B]
+    [Algebra ℂ B] [StarModule ℂ B]
+    (ω: {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)})
+    (f: List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) :
+    let Ω := {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}
+    f [] = ω ↔ ∃ step: (List A × Ω) → A → (List A × Ω),
+      (Machine.mk Prod.snd step).answer ([],ω) = f := by sorry
+end PalomarChallenge.Uniqueness
+namespace BoundaryV2
 /-- Two by two operator action -/ abbrev WindowOperator := Superoperator (Fin 2)
 /-- Left Pauli action -/ def windowBranch (μ: Fin 4) : WindowOperator := leftAction (pauli μ)
 section MatrixAlgebra
@@ -175,32 +161,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- Adjoint is unitary -/ theorem isMatrixUnitary_adjoint {U: Matrix ι ι ℂ} (hU: IsMatrixUnitary U) : IsMatrixUnitary Uᴴ := by sorry
 /-- Conjugation by U -/ def adjointAction (U X: Matrix ι ι ℂ) : Matrix ι ι ℂ := U * X * Uᴴ
 end MatrixAlgebra
-section TensorPrefix
-variable {ι ω : Type*}
-variable [Fintype ι] [DecidableEq ι] [Fintype ω] [DecidableEq ω]
-/-- Act on new factor -/ def boundaryPrefix (V: Matrix ω ω ℂ) : Matrix (ι × ω) (ι × ω) ℂ := (1: Matrix ι ι ℂ) ⊗ₖ V
-/-- Act on old factor -/ def inheritedOperator (parent: Matrix ι ι ℂ) : Matrix (ι × ω) (ι × ω) ℂ := parent ⊗ₖ (1: Matrix ω ω ℂ)
-/-- Extended branch action -/ def extendedBranch (K: Matrix ω ω ℂ) (parent: Matrix ι ι ℂ) : Matrix (ι × ω) (ι × ω) ℂ := boundaryPrefix K * inheritedOperator parent
-/-- Window update -/ def recursiveChild (V K: Matrix ω ω ℂ) (parent: Matrix ι ι ℂ) : Matrix (ι × ω) (ι × ω) ℂ := boundaryPrefix V * extendedBranch K parent
-end TensorPrefix
 /-- Pair of binary labels -/ abbrev WindowIndex := Fin 2 × Fin 2
-/-- Separate new indices -/ def operatorStepIndexEquiv (k: ℕ) : (FrameIndex (k+1) × FrameIndex (k+1)) ≃ ((FrameIndex k × FrameIndex k) × WindowIndex) := {
-    toFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2)), invFun p := ((p.1.1,p.2.1),(p.1.2,p.2.2)), left_inv p := (by rcases p with ⟨⟨i,a⟩,⟨j,b⟩⟩; rfl),
-    right_inv p := (by rcases p with ⟨⟨i,j⟩,⟨a,b⟩⟩; rfl) }
-/-- Tensor basis coordinates -/ def tensorCoordinates (k: ℕ) : Superoperator (FrameIndex (k+1)) ≃⋆ₐ[ℂ] Matrix ((FrameIndex k × FrameIndex k) × WindowIndex) ((FrameIndex k × FrameIndex k) × WindowIndex) ℂ := Matrix.reindexStarAlgEquiv ℂ ℂ (operatorStepIndexEquiv k)
-/-- Trivial action on old factor -/ def UniformOnInheritedFactor {ι ω: Type*} [Fintype ι] [DecidableEq ι] [Fintype ω] [DecidableEq ω] (R: Matrix (ι × ω) (ι × ω) ℂ) : Prop := ∀ A: Matrix ι ι ℂ, R * (A ⊗ₖ (1: Matrix ω ω ℂ)) = (A ⊗ₖ 1) * R
-/-- Frames over words -/ abbrev FrameFamily := (k: ℕ) → Word k → Superoperator (FrameIndex k)
-/-- Apply frame alignment -/ def gaugeAlignedFrame (F: FrameFamily) : (k: ℕ) → Word k → WindowOperator → Superoperator (FrameIndex k) | 0, w, _ => F 0 w | k+1, w, Uwin => (tensorCoordinates k).symm (boundaryPrefix (ι := FrameIndex k × FrameIndex k) Uwinᴴ * tensorCoordinates k (F (k+1) w))
-/-- Relative aligned action -/ def relativeWithParentAlignment (F: FrameFamily) (k: ℕ) (w: Word k) (μ: Fin 4) (parentUwin: WindowOperator) : Matrix ((FrameIndex k × FrameIndex k) × WindowIndex) ((FrameIndex k × FrameIndex k) × WindowIndex) ℂ := tensorCoordinates k (F (k+1) (w,μ)) * (extendedBranch (windowBranch μ) (gaugeAlignedFrame F k w parentUwin))ᴴ
-/-- Recursive alignment -/ def frameWindowAlignment (F: FrameFamily) : (k: ℕ) → Word k → WindowOperator | 0, _ => 1 | k+1, (w,μ) => tensorFactor (origin k, origin k) (relativeWithParentAlignment F k w μ (frameWindowAlignment F k w))
-/-- Boundary comparison -/ def actualBoundaryRelative (F: FrameFamily) (k: ℕ) (w: Word k) (μ: Fin 4) := relativeWithParentAlignment F k w μ (frameWindowAlignment F k w)
-/-- Ensemble closure -/ def ClosedEnsembleFrameFamily (F: FrameFamily) : Prop := (∀ k w, IsMatrixUnitary (F k w)) ∧ ∀ k w μ, UniformOnInheritedFactor (actualBoundaryRelative F k w μ)
 /-- Unitary window per word -/ structure WindowUnitaryFamily where
   value: (k: ℕ) → Word k → WindowOperator
   unitary: ∀ k w, IsMatrixUnitary (value k w)
-/-- Induced child window -/ def derivedChildWindow (W: WindowUnitaryFamily) (k: ℕ) (w: Word k) (μ: Fin 4) : WindowOperator := windowBranch μ * W.value k w * (windowBranch μ)ᴴ
-/-- Prescribed alignment -/ def alignByPrescribedWindow (W: WindowUnitaryFamily) : (k: ℕ) → Word k → Superoperator (FrameIndex k) → Superoperator (FrameIndex k) | 0, _, F => F | k+1, (w,μ), F => (tensorCoordinates k).symm (boundaryPrefix (derivedChildWindow W k w μ)ᴴ * tensorCoordinates k F)
-/-- Recursively aligned frames -/ def stationaryRefinementFrames (W: WindowUnitaryFamily) : FrameFamily | 0, _ => 1 | k+1, (w,μ) => (tensorCoordinates k).symm (recursiveChild (derivedChildWindow W k w μ) (windowBranch μ) (alignByPrescribedWindow W k w (stationaryRefinementFrames W k w)))
+end BoundaryV2
+namespace BoundaryV2
+/-- Boundary matrix unit -/ def boundaryMatrixUnit (i j: Fin 4) : BoundaryMatrix := Matrix.single i j 1
 end BoundaryV2
 namespace ChallengeIV
 open BoundaryV2
@@ -218,28 +185,6 @@ open BoundaryV2
 /-- Window unitaries -/ abbrev U4 := Matrix.unitaryGroup Index ℂ
 end ChallengeIV
 namespace BoundaryV2
-section Ensemble
-reset_aux_lemma_cache
-/-- Hilbert-Schmidt columns -/ abbrev HSColumns (ι: Type*) := lp (fun _: ι => positionHilbert ι) 2
-/-- Outer product columns -/ def outerColumns {ι: Type*} (x y: positionHilbert ι) : HSColumns ι :=
-  ⟨fun j => star (y j) • x, by
-    apply ((lp.memℓp y).norm.const_mul ‖x‖).mono
-    intro j
-    simp [norm_smul, mul_comm]⟩
-/-- Closed supported span -/ def supportedColumns {ι: Type*} (S: Submodule ℂ (positionHilbert ι)) :
-    Submodule ℂ (HSColumns ι) :=
-  (Submodule.span ℂ {X | ∃ x ∈ S, ∃ y ∈ S, X = outerColumns x y}).topologicalClosure
-instance {ι: Type*} (S: Submodule ℂ (positionHilbert ι)) : CompleteSpace (supportedColumns S) := Submodule.isClosed_topologicalClosure _ |>.completeSpace_coe
-/-- Same compression -/ abbrev CompatibleCompletion {ι: Type*} (S: Submodule ℂ (positionHilbert ι)) (U: HSColumns ι ≃ₗᵢ[ℂ] HSColumns ι) := {U' : HSColumns ι ≃ₗᵢ[ℂ] HSColumns ι // compatible (supportedColumns S).starProjection U.toContinuousLinearEquiv.toContinuousLinearMap U'.toContinuousLinearEquiv.toContinuousLinearMap}
-/-- Column update -/ def ensembleAction {ι s: Type*} (V: s → positionHilbert ι ≃ₗᵢ[ℂ] positionHilbert ι) := columnAction (fun copy => columnAction (fun _: ι => V copy))
-end Ensemble
-/-- Euclidean unitary action -/ noncomputable def euclideanMatrixUnitaryDirection {ι: Type*} [Fintype ι] [DecidableEq ι] (V: Matrix ι ι ℂ) (hV: IsMatrixUnitary V) : EuclideanSpace ℂ ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι := Unitary.linearIsometryEquiv ⟨(Matrix.toEuclideanCLM (n := ι) (𝕜 := ℂ)) V, by
-      rw [Unitary.mem_iff]
-      constructor
-      · rw [← map_star, ← map_mul, Matrix.star_eq_conjTranspose, hV.1, map_one]
-      · rw [← map_star, ← map_mul, Matrix.star_eq_conjTranspose, hV.2, map_one]⟩
-/-- Finite coordinates -/ noncomputable def finitePositionCoordinates (ι: Type*) [Fintype ι] : positionHilbert ι ≃ₗᵢ[ℂ] EuclideanSpace ℂ ι := lpPiLpₗᵢ (fun _: ι => ℂ) ℂ
-/-- Unitary action on vectors -/ noncomputable def matrixUnitaryDirection {ι: Type*} [Fintype ι] [DecidableEq ι] (V: Matrix ι ι ℂ) (hV: IsMatrixUnitary V) : positionHilbert ι ≃ₗᵢ[ℂ] positionHilbert ι := (finitePositionCoordinates ι).trans ((euclideanMatrixUnitaryDirection V hV).trans (finitePositionCoordinates ι).symm)
 reset_aux_lemma_cache
 /-- Flatten index pairs -/ def windowIndexEquiv: WindowIndex ≃ Fin 4 := { toFun p := ![![0, 1], ![2, 3]] p.1 p.2, invFun i := ![(0, 0), (0, 1), (1, 0), (1, 1)] i, left_inv := (by rintro ⟨i, j⟩; fin_cases i <;> fin_cases j <;> rfl), right_inv := (by intro i; fin_cases i <;> rfl) }
 end BoundaryV2
@@ -367,14 +312,10 @@ run_cmd Lean.modifyEnv fun e => Lean.Meta.Match.matcherExt.setState e {}
 /-- Left Pauli action -/ def windowLeft (μ: Fin 4) : WindowOperator := leftAction (pauli μ)
 /-- Recorded branch -/ def recordedBlock (V: WindowOperator) (μ: Fin 4) : WindowOperator := (windowLeft μ)ᴴ * pauliLine μ * V
 /-- Full dilation -/ def closedDilation (V: WindowOperator) : Operator (Fin 4 × WindowIndex) := fun (μ,a) (ν,b) => ((windowLeft μ)ᴴ * pauliLine (μ-ν) * V) a b
-/-- Dilation entry block -/ def dilationBlock (D: Operator (Fin 4 × WindowIndex)) (μ ν: Fin 4) : WindowOperator := fun a b => D (μ,a) (ν,b)
 /-- Branch effect -/ def measurementEffect (V: WindowOperator) (μ: Fin 4) : WindowOperator := (recordedBlock V μ)ᴴ * recordedBlock V μ
 /-- Append two words -/ def appendWord {k: ℕ} (j: Word k) : (n: ℕ) → Word n → Word (k+n) | 0, _ => j | n+1, (η,μ) => (appendWord j n η, μ)
 /-- Successive branch map -/ def continuation (V: ParentDirections) (k: ℕ) (j: Word k) : (n: ℕ) → Word n → WindowOperator | 0, _ => 1 | n+1, (η,μ) => recordedBlock (V (k+n) (appendWord j n η)) μ * continuation V k j n η
 /-- History block -/ def omegaBlock (V: ParentDirections) (k: ℕ) (j: Word k) (n: ℕ) (η ξ: Word n) : WindowOperator := continuation V k j n η * pauliLine 0 * (continuation V k j n ξ)ᴴ
-/-- Joint history operator -/ def Omega (V: ParentDirections) (k: ℕ) (j: Word k) (n: ℕ) : Operator (Word n × WindowIndex) := fun (η,a) (ξ,b) => omegaBlock V k j n η ξ a b
-/-- Weight of a history -/ def historyWeight (V: ParentDirections) (k: ℕ) (j: Word k) (n: ℕ) (η: Word n) : ℝ := (Matrix.trace (omegaBlock V k j n η η)).re
-/-- Conditional density -/ def conditionalRecord (V: ParentDirections) (k: ℕ) (j: Word k) (n: ℕ) (η: Word n) : WindowOperator := ((historyWeight V k j n η: ℂ)⁻¹) • omegaBlock V k j n η η
 /-- Identify word encodings -/ def wordSourceEquiv: (k: ℕ) → Word k ≃ BoundaryV2.Word k | 0 => Equiv.refl _ | k+1 => Equiv.prodCongr (wordSourceEquiv k) (Equiv.refl _)
 /-- Original window family -/ def sourceWindowFamily (V: ParentDirections) (hV: UnitaryDirections V) : BoundaryV2.WindowUnitaryFamily := { value k j := V k ((wordSourceEquiv k).symm j), unitary k j := hV k ((wordSourceEquiv k).symm j) }
 /-- Updated window -/ def childWindow (V: ParentDirections) (k: ℕ) (j: Word k) (μ: Fin 4) := windowLeft μ * V k j * (windowLeft μ)ᴴ
@@ -528,18 +469,10 @@ open Part8Draft
 /-- Pauli columns are isometric -/ theorem linkPauliColumn_gram (V: WindowOperator) (hV: IsMatrixUnitary V) : (linkPauliColumn V)ᴴ * linkPauliColumn V = 1 := by sorry
 /-- Record inclusion is isometric -/ theorem linkRecordInclusion_gram (V: WindowOperator) (hV: IsMatrixUnitary V) : (linkRecordInclusion V)ᴴ * linkRecordInclusion V = 1 := by sorry
 end PalomarChallenge.GaugeStatements
-namespace PalomarChallenge
-/-- Recursive frame family -/ def recursiveBranchFrames (V: ParentDirections) (hV: UnitaryDirections V) : BoundaryV2.FrameFamily := BoundaryV2.stationaryRefinementFrames (sourceWindowFamily V hV)
-end PalomarChallenge
 namespace PalomarChallenge.Part9Draft
 open Part8Draft
 /-- One-step event basis -/ def eventBasis (g: EventRepresentation) (k: ℕ) (j: Word k) (L: ℕ) (η: Word L) : EventMatrix := fun α μ => g.events k j (L+1) (η,μ) α - g.events k j L η α
 /-- Metric in event basis -/ def leafMetric (g: EventRepresentation) (k: ℕ) (j: Word k) (L: ℕ) (η: Word L) := ((eventBasis g k j L η)⁻¹)ᵀ * minkowskiForm * (eventBasis g k j L η)⁻¹
-open Part8Draft
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
-/-- Hilbert-Schmidt norm -/ def hsLength (A: Operator ι) : ℝ := Real.sqrt (pairing A A).re
-/-- Normalize an operator -/ def normalizedQ (A: Operator ι) : Operator ι := (hsLength A: ℂ)⁻¹ • A
-/-- Outer product after scaling -/ def normalizedCorner (A: Operator ι) : Superoperator ι := rawOuter (normalizedQ A) (normalizedQ A)
 end PalomarChallenge.Part9Draft
 namespace PalomarChallenge
 /-- Separate final factor -/ def operatorStepIndex (k: ℕ) : ((FrameIndex k × Fin 2) × (FrameIndex k × Fin 2)) ≃ ((FrameIndex k × FrameIndex k) × WindowIndex) := {
@@ -737,31 +670,21 @@ open Matched
 end PalomarChallenge.GaugeStatements.Moving
 namespace PalomarChallenge.Uniqueness.Joint
 open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
-/-- Normalized positive linear functional -/ abbrev QState (B: Type) [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] := {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}
-variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] [Infinite I]
-/-- Realization of history and geometry -/ abbrev Trial (A B I: Type) [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] := (Σ H: Type, Machine A (QState B) H × H) × (ℕ → FiniteSupport I) × (ℕ → positionHilbert I → positionHilbert I) × (ParentDirections × EventRepresentation)
-end PalomarChallenge.Uniqueness.Joint
-namespace PalomarChallenge.Uniqueness.Joint
-open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
 variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] [Infinite I]
 /-- A differing tensor entry has a separating event probe of weight one -/ theorem separating_probe (V: ParentDirections) (g: EventRepresentation) (h: FieldIdentity V g) (F: (k: ℕ) → Word k → (L: ℕ) → Word L → EventMatrix) (diff: F ≠ leafEinstein g) :
     ∃ (k: ℕ) (j: Word k) (L: ℕ) (η: Word L) (ρ: Operator (Word L × Copies SourceIndex 0)) (α β: Fin 4), let x := g.events k j L
       ρ.PosSemidef ∧ ρ.trace = 1 ∧ eventWeight L 0 ρ x {x η} = 1 ∧ snapshotValue L 0 ρ x (fun u => (F k j L u α β: ℂ)) (x η) ≠
       snapshotValue L 0 ρ x (fun u => (leafSource V g k j L u α β: ℂ)) (x η) := by sorry
 end PalomarChallenge.Uniqueness.Joint
-namespace PalomarChallenge.Uniqueness.Joint
+namespace PalomarChallenge.Uniqueness
+open Part8Draft Part9Draft
 open Part8Draft Part9Draft
 reset_aux_lemma_cache
-/-- Closed ensemble realization -/ def EnsembleOrigin (V: ParentDirections) : Prop :=
-    ∃ hV: UnitaryDirections V, BoundaryV2.ClosedEnsembleFrameFamily (recursiveBranchFrames V hV) ∧ (∀ k j, IsMatrixUnitary (closedDilation (V k j)) ∧
-    (∑ μ, measurementEffect (V k j) μ) = 1 ∧ ∀ μ, dilationBlock (closedDilation (V k j)) μ 0 = recordedBlock (V k j) μ ∧
-    BoundaryV2.frameWindowAlignment (recursiveBranchFrames V hV) (k+1) (wordSourceEquiv (k+1) (j,μ)) = childWindow V k j μ) ∧
-    ∀ (S: Submodule ℂ (positionHilbert WindowIndex)) (i: WindowIndex), (∀ y ∈ S, y i = 0) → ∀ U: HSColumns WindowIndex ≃ₗᵢ[ℂ] HSColumns WindowIndex, ∃ direction: BoundaryV2.CompatibleCompletion S U → positionHilbert WindowIndex ≃ₗᵢ[ℂ] positionHilbert WindowIndex, (∀ X, (BoundaryV2.ensembleAction direction).symm (BoundaryV2.ensembleAction direction X) = X) ∧
-    ∀ k j, ∃ s, direction s = BoundaryV2.matrixUnitaryDirection (V k j) (hV k j) ∧ (∀ X, (U.symm (s.val X)) i = direction s (X i)) ∧
-    ∀ μ, BoundaryV2.derivedChildWindow (sourceWindowFamily V hV) k (wordSourceEquiv k j) μ = childWindow V k j μ
-reset_aux_lemma_cache
-/-- Identity and three Pauli superpositions -/ def probeInput (μ: Fin 4) : Operator (Fin 2) := if μ = 0 then 1 else ((Real.sqrt 2: ℂ)⁻¹) • (1 + Complex.I • pauli μ)
-end PalomarChallenge.Uniqueness.Joint
+/-- Entry tests on the parent in marked Pauli coordinates -/ def MarkedTest (U: WindowOperator) : Prop :=
+  let M := markedPauliCoordinates U
+  (M 0 0).re = 1 ∧ (M 1 2).re = 1 ∧ (M 3 3).re = 1 ∧
+  0 < (M 2 1).re ∧ 0 < (M 2 1).im
+end PalomarChallenge.Uniqueness
 namespace PalomarChallenge.Part9Draft.RecordGeometry
 open Part8Draft
 variable {U : WindowOperator}
@@ -792,6 +715,10 @@ variable [DecidableEq ι]
 /-- Ordered update product -/ def product (D: A → Superoperator ι) : List A → Superoperator ι | [] => 1 | a :: w => product D w * D a
 end Histories
 end PalomarChallenge.TransitionLift
+namespace PalomarChallenge.WindowExhaustion
+variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A] {P : A} {ι : Type*} [Fintype ι]
+/-- Matrix indices at step k -/ abbrev Address (k: ℕ) := FrameIndex k × FrameIndex k
+end PalomarChallenge.WindowExhaustion
 namespace PalomarChallenge.Part9Draft.ArcFamily
 open Part8Draft GaugeStatements
 reset_aux_lemma_cache
@@ -818,34 +745,14 @@ variable (p : Arc)
 /-- Tangent in Pauli basis -/ def tangentInPauli: EventPoint →ₗ[ℝ] BoundaryV2.BoundaryMatrix := { toFun x := ∑ a, (x a: ℝ) • (tangentPauli p) a, map_add' x y := (by simp [add_smul, Finset.sum_add_distrib]), map_smul' c x := (by simp [Finset.smul_sum, smul_smul]) }
 /-- Tangent in window basis -/ def tangent: EventPoint →ₗ[ℝ] WindowOperator := (markedPauliCoordinates.symm.toAlgEquiv.toLinearMap.restrictScalars ℝ).comp (tangentInPauli p)
 end PalomarChallenge.Part9Draft.ArcFamily
-namespace PalomarChallenge.Uniqueness.Joint
-open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
-reset_aux_lemma_cache
-/-- Ensemble, effect and conditional density identities -/ def ClosedMeasurement (V: ParentDirections) : Prop :=
-    EnsembleOrigin V ∧ (∀ k j μ, measurementEffect (V k j) μ = (V k j)ᴴ * pauliLine μ * V k j ∧ (measurementEffect (V k j) μ).PosSemidef ∧
-    IsProjection (measurementEffect (V k j) μ)) ∧ ∀ k j n, (Omega V k j n).PosSemidef ∧ (Omega V k j n).trace = 1 ∧ (Omega V k j n).rank = 1 ∧ (∑ η, historyWeight V k j n η) = 1 ∧
-    ∀ η: Word n, 0 ≤ historyWeight V k j n η ∧ (∑ μ: Fin 4, historyWeight V k j (n+1) (η,μ)) = historyWeight V k j n η ∧
-    omegaBlock V k j n η η = (historyWeight V k j n η: ℂ) • pauliLine 0 ∧ (0 < historyWeight V k j n η → conditionalRecord V k j n η = pauliLine 0)
-end PalomarChallenge.Uniqueness.Joint
 namespace PalomarChallenge.Part9Draft.MeasurementRecovery
 open Part8Draft ArcFamily
 /-- Recover axes from a window -/ def readAxes (U: WindowOperator) := let z := Matrix.trace (pauliUnit σx σy * U); orderedAxes z.re z.im
 end PalomarChallenge.Part9Draft.MeasurementRecovery
-section
-open PalomarChallenge PalomarChallenge.Part8Draft PalomarChallenge.Part9Draft
-namespace PalomarChallenge.Uniqueness.Joint
-open ResponseHistory TransitionLift Part9Draft Part9Draft.ArcFamily
-variable {A B : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
-/-! ## Universality -/
-/-- Every history has an update representation. Reachability and separation force a unique relabelling. Linear relations control finite matrix realizations -/ theorem representation_chain (S: Type*) (f: List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) : let Ω := {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}
-    (∃ step: List A × Ω → A → List A × Ω, (Machine.mk Prod.snd step).answer ([],f []) = f) ∧
-    (canonical f).answer (point f []) = f ∧ (canonical f).Reachable (point f []) ∧ (canonical f).Separated ∧ (∀ (N: Machine A Ω S) (r: S), N.Reachable r → N.Separated →
-      (N.answer r = f ↔ ∃! e, N.Relabels (canonical f) r (point f []) e)) ∧ (∀ a: A, ∃! L: Formal (ResponseHistory.State f) →ₗ[ℂ] Formal (ResponseHistory.State f),
-      ∀ j, L (label (point f j)) = label (point f (j ++ [a]))) ∧ ∀ {ι: Type} [Fintype ι] [DecidableEq ι] (X: ResponseHistory.State f → Operator ι),
-      (∃! D: A → Superoperator ι, ∀ j w: List A, act (product D w) (X (point f j)) = X (point f (j ++ w))) ↔
-      ∀ a, PreservesRelations X (fun s => X ((canonical f).step s a)) ∧ Submodule.span ℂ (Set.range X) = ⊤ := by sorry
-end PalomarChallenge.Uniqueness.Joint
-end
+namespace PalomarChallenge.WindowExhaustion
+variable {R D : Type} [Fintype R] [Fintype D] [DecidableEq D]
+/-- One column per input -/ abbrev Records (k: ℕ) (ι: Type) := Matrix (Address (k+1)) ι ℂ
+end PalomarChallenge.WindowExhaustion
 namespace PalomarChallenge.Uniqueness
 open Part8Draft Part9Draft
 variable {L : ℕ}
@@ -860,23 +767,6 @@ variable (P : (k : ℕ) → Word k → Arc)
 /-- Geometry from the table -/ def rowGeometry: EventRepresentation := rootedRepresentation (fun k j => transport (P k j)) (fun k j => tangent (P k j))
 /-- Window loops intertwine tangent loops -/ def LoopTest: Prop := ∀ k j μ ν v, act (barred (successiveWindowLoop (rowParents P) k j μ ν)) (tangent (P k j) v) = tangent (P k j) (tangentLoop (rowGeometry P) k j μ ν *ᵥ v)
 end PalomarChallenge.Uniqueness
-namespace PalomarChallenge.Uniqueness.Joint
-open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
-open Part9Draft.ArcFamily
-reset_aux_lemma_cache
-/-! ## Recovery from coherent recordings -/
-/-- Equal output densities on four coherent inputs -/ def SameProbes (V W: WindowOperator) : Prop := ∀ μ, closedColumn V * normalizedCorner (probeInput μ) * (closedColumn V)ᴴ = closedColumn W * normalizedCorner (probeInput μ) * (closedColumn W)ᴴ
-/-- Unitary windows agree on probes exactly up to phase -/ theorem probe_phase_iff (V W: WindowOperator) (hv: IsMatrixUnitary V) (hw: IsMatrixUnitary W) : SameProbes V W ↔ ∃ c: ℂ, star c * c = 1 ∧ V = c • W := by sorry
-/-- Four probes determine every state and observable response -/ theorem probe_states_iff (V W: WindowOperator) (hv: IsMatrixUnitary V) (hw: IsMatrixUnitary W) : SameProbes V W ↔
-    ∀ (ω: QState (Operator WindowIndex)) (X: Operator (Fin 4 × WindowIndex)), ω.val ((closedColumn V)ᴴ * X * closedColumn V) = ω.val ((closedColumn W)ᴴ * X * closedColumn W) := by sorry
-/-- Remove the temporal phase -/ def alignedParent (V: WindowOperator) : WindowOperator := star (markedPauliCoordinates V 0 0) • V
-/-- Probe agreement fixes the aligned parent -/ theorem probe_recovery (p: Arc) (V: WindowOperator) (hv: IsMatrixUnitary V) : SameProbes V (parent p 0 ()) ↔ alignedParent V = parent p 0 () := by sorry
-/-- Relative entry conditions -/ def RecordingPattern (V: WindowOperator) : Prop :=
-  let M := markedPauliCoordinates V
-  let r := fun i j => star (M 0 0) * M i j
-  (r 0 0).re = 1 ∧ (r 1 2).re = 1 ∧ (r 3 3).re = 1 ∧ 0 < (r 2 1).re ∧ 0 < (r 2 1).im
-/-- These entries characterize a unique arc parameter -/ theorem recording_pattern_iff (V: WindowOperator) (hv: IsMatrixUnitary V) : RecordingPattern V ↔ ∃! p: Arc, SameProbes V (parent p 0 ()) := by sorry
-end PalomarChallenge.Uniqueness.Joint
 namespace PalomarChallenge.Part9Draft.ParentRecovery
 open Part8Draft ArcFamily
 reset_aux_lemma_cache
@@ -887,6 +777,18 @@ reset_aux_lemma_cache
 /-- Column of arc parent -/ def column (p: Arc) : Column := closedColumn (parent p 0 ())
 /-- Read the complex phase -/ def phaseReading (C: Column) : ℂ := BoundaryV2.adjointAction BoundaryV2.windowPauliFrameᴴ (windowBoundaryCoordinates (decode C)) 2 1
 end PalomarChallenge.Part9Draft.ParentRecovery
+namespace PalomarChallenge.Uniqueness
+open Part8Draft Part9Draft Part10Draft GaugeStatements
+open WindowExhaustion
+/-- Vectorized Pauli operators of the four children -/ def childInputs (k: ℕ) (j: Word k) : Records k (Fin 4) :=
+  fun a μ => vec (Q (k+1) (j,μ)) a
+/-- Responses on the four children -/ def childOutputs (V: ParentDirections) (μ: Fin 4) (k: ℕ) (j: Word k) :
+    Records k (Fin 4) :=
+  alignedChild V k j μ * childInputs k j
+/-- Collect the four boundary components of every column -/ def windowTable {J: Type} (k: ℕ) (X: Records k J) :
+    Matrix WindowIndex (Address k × J) ℂ :=
+  Matrix.of fun i q => X ((operatorStepIndex k).symm (q.1, i)) q.2
+end PalomarChallenge.Uniqueness
 namespace PalomarChallenge.Uniqueness.Joint
 open Part8Draft Part9Draft Part10Draft GaugeStatements
 open Part9Draft.ArcFamily
@@ -926,11 +828,14 @@ variable {L : ℕ}
 end PalomarChallenge.Uniqueness
 namespace PalomarChallenge.Uniqueness.Joint
 open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
-open Part9Draft.ArcFamily Part9Draft.ParentRecovery
+open Part9Draft.ArcFamily Part9Draft.ParentRecovery WindowExhaustion
 reset_aux_lemma_cache
 /-- Two tables coincide exactly when their inverse phase readings agree at every word -/ theorem reciprocal_table_iff (P Q: (k: ℕ) → Word k → Arc) : (∀ k j, (phaseReading (column (Q k j)))⁻¹ = (phaseReading (column (P k j)))⁻¹) ↔ Q = P := by sorry
 /-- Support updates -/ def Advances {I: Type} [Infinite I] (S: ℕ → FiniteSupport I) (move: ℕ → positionHilbert I → positionHilbert I) : Prop := (S 0).space = initialSupport I ∧ ∃ r: ∀ k, SupportAdvance (S k), (∀ k x, (r k).direction x = move k x) ∧ ∀ k, (S (k+1)).space = forwardSupport (S k).space (r k).direction
 /-- Four-way refinement -/ def FourWay {I: Type} [Infinite I] (S: ℕ → FiniteSupport I) (move: ℕ → positionHilbert I → positionHilbert I) (V: ParentDirections) : Prop := Advances S move ∧ (∀ k, Module.finrank ℂ (S k).space = 2^k ∧ Module.finrank ℂ (Module.End ℂ (S k).space) = 4^k) ∧ AmbientWindowRealization I S V ∧ Matched.AllRecordUnitaries I S ∧ ∀ k j μ, alignedChild V k j μ = PalomarChallenge.liftWindow k (childWindow V k j μ)
+/-- Support advances and unitary parents give the four-way refinement -/ theorem four_way {I: Type} [Infinite I] (S: ℕ → FiniteSupport I)
+    (move: ℕ → positionHilbert I → positionHilbert I) (h: Advances S move)
+    (V: ParentDirections) (hv: UnitaryDirections V) : FourWay S move V := by sorry
 /-- Parents, geometry and tensor -/ abbrev Output := (ParentDirections × EventRepresentation) × ((k: ℕ) → Word k → (L: ℕ) → Word L → EventMatrix)
 /-- Output from the table -/ def decoded (P: (k: ℕ) → Word k → Arc) : Output := ((rowParents P,rowGeometry P),leafEinstein (rowGeometry P))
 /-- Field identity, sectors and action tests -/ def Coupled (P: (k: ℕ) → Word k → Arc) : Prop :=
@@ -939,6 +844,33 @@ reset_aux_lemma_cache
   LoopTest P ∧ FieldIdentity V g ∧ CanonicalDefectDecomposition V ∧ Matched.DetectsAction V ∧ Moving.DetectsGenerators V ∧ (∀ k j L (a κ: Word L → ℝ), AgreeOnEvents (g.events k j L)
       (fun η => leafRicci g k j L η - (a η * leafScalar g k j L η) • leafMetric g k j L η) (fun η => κ η • leafSource V g k j L η) ↔ ∀ η, a η = 1/2 ∧ κ η = 1) ∧ (∀ k j L m (ρ: Operator (Word L × Copies SourceIndex m)) (D: Set EventPoint) (α β: Fin 4),
     eventNumerator L m ρ (g.events k j L) (fun η => (leafEinstein g k j L η α β: ℂ)) D = eventNumerator L m ρ (g.events k j L) (fun η => (leafSource V g k j L η α β: ℂ)) D)
+/-- Equality of the reciprocal readings is equivalent to equality of the decoded output -/ theorem reciprocal_decoding (P Q: (k: ℕ) → Word k → Arc) :
+    (∀ k j, (phaseReading (column (Q k j)))⁻¹ = (phaseReading (column (P k j)))⁻¹) ↔
+    decoded Q = decoded P := by sorry
+section Implementations
+variable {R : Type*} {I : Type} [Infinite I] (models : R → Prop) (S : R → ℕ → FiniteSupport I) (move : R → ℕ → positionHilbert I → positionHilbert I) (read : R → Option Output)
+/-! ## The common output of all realizations -/
+/-- Existence, common refinement and a unique table for all realizations -/ def Classified: Prop :=
+  (∃ t, models t) ∧ ∃! P, Coupled P ∧
+    (∀ t, models t → FourWay (S t) (move t) (rowParents P) ∧ read t = some (decoded P)) ∧
+    ∀ Q, (∀ k j, (phaseReading (column (Q k j)))⁻¹ =
+      (phaseReading (column (P k j)))⁻¹) ↔ decoded Q = decoded P
+/-- Every solution of a nonempty law presenting the history gives the same decoded output under the classification -/ theorem law_image {D: Type*} (h: Classified models S move read)
+    (Solves: D → Prop) (present: D → R)
+    (existsSolution: ∃ d, Solves d) (valid: ∀ d, Solves d → models (present d)) :
+    ∃! P, Coupled P ∧ ∀ v: Option Output,
+      (∃ d, Solves d ∧ read (present d) = v) ↔ v = some (decoded P) := by sorry
+end Implementations
+section Question
+variable {A B R : Type*} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] {I : Type} [Infinite I]
+/-- Classification for every closed history with a transition representation -/ def FullQuestion
+    (Closed: (List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) → Prop)
+    (Presents: (List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) → R → Prop)
+    (S: R → ℕ → FiniteSupport I) (move: R → ℕ → positionHilbert I → positionHilbert I)
+    (read: R → Option Output) : Prop :=
+  ∀ (ω: {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) f,
+    f [] = ω → Closed f → Classified (Presents f) S move read
+end Question
 end PalomarChallenge.Uniqueness.Joint
 namespace PalomarChallenge.Part9Draft.ExclusionChain
 open Part8Draft ArcFamily RecordGeometry MeasurementRecovery
@@ -953,33 +885,112 @@ open Part8Draft ArcFamily RecordGeometry MeasurementRecovery
 variable {C : Data} {U V : ParentDirections} {g h : EventRepresentation}
 end PalomarChallenge.Part9Draft.ExclusionChain
 namespace PalomarChallenge.Uniqueness.Joint
-open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
-open Part9Draft.ArcFamily Part9Draft.ParentRecovery Part9Draft.ExclusionChain
-reset_aux_lemma_cache
-/-! ## Uniqueness for a given history and recording -/
-/-- Parents after phase alignment -/ def alignedDirections (V: ParentDirections) : ParentDirections := fun k j => alignedParent (V k j)
-variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
-/-- Phase-aligned trial -/ def alignedTrial (t: Trial A B I) : Trial A B I := (t.1,t.2.1,t.2.2.1,alignedDirections t.2.2.2.1,t.2.2.2.2)
-variable [Infinite I] {D : Type*} (f : List A → QState B) (W : ParentDirections)
-/-- Match history and probes -/ def ProbeImplementation (t: Trial A B I) : Prop :=
-  let V := t.2.2.2.1
-  t.1.2.1.answer t.1.2.2 = f ∧ Advances t.2.1 t.2.2.1 ∧ UnitaryDirections V ∧ (∀ k j, SameProbes (V k j) (W k j)) ∧ Fits (columns (alignedDirections V)) (alignedDirections V) t.2.2.2.2
-variable (Solves : D → Prop) (present : D → Trial A B I) (F : D → (k : ℕ) → Word k → (L : ℕ) → Word L → EventMatrix)
-/-- Nonempty solution set with agreement for every solution -/ def RecordingAccepted: Prop := (∃ d, Solves d) ∧ UnitaryDirections W ∧ (∀ k j, RecordingPattern (W k j)) ∧ ∀ d, Solves d → ProbeImplementation f W (present d) ∧ ∀ k j L, AgreeOnEvents ((present d).2.2.2.2.events k j L) (F d k j L) (leafSource (alignedDirections (present d).2.2.2.1) (present d).2.2.2.2 k j L)
-/-- Unitary, relative entry and ordered geometry tests -/ def RecordingDomain: Prop := UnitaryDirections W ∧ (∀ k j, RecordingPattern (W k j)) ∧ ∃ g, Fits (columns (alignedDirections W)) (alignedDirections W) g
-/-- The domain is equivalent to closure and a unique compatible table -/ theorem recording_table_iff :
-    RecordingDomain W ↔ ClosedMeasurement W ∧
-    ∃! P, (∀ k j, SameProbes (W k j) (rowParents P k j)) ∧ LoopTest P := by sorry
-/-- Original families satisfy the domain tests -/ theorem original_recording (p: Arc) : RecordingDomain (parent p) := by sorry
-/-- Equal coherent data preserve acceptance of every law -/ theorem recording_invariance (V: ParentDirections) (hv: UnitaryDirections V) (hw: UnitaryDirections W) (h: ∀ k j, SameProbes (V k j) (W k j)) : RecordingAccepted f V Solves present F ↔ RecordingAccepted f W Solves present F := by sorry
-/-- Every admissible recording has a realization -/ theorem domain_implementation (I: Type) [Infinite I] (h: RecordingDomain W) : ∃ t: Trial A B I, ProbeImplementation f W t := by sorry
-/-- Common coupled predictions for every accepted law, with at least one realization -/ def CommonImage.{v} (I: Type) [Infinite I] (P: (k: ℕ) → Word k → Arc) : Prop :=
-  (∀ k j (ω: QState (Operator WindowIndex)) (X: Operator (Fin 4 × WindowIndex)), ω.val ((closedColumn (W k j))ᴴ * X * closedColumn (W k j)) =
-    ω.val ((closedColumn (rowParents P k j))ᴴ * X * closedColumn (rowParents P k j))) ∧ Coupled P ∧ ParticlePackage P ∧ (∀ Q, (∀ k j, (phaseReading (column (Q k j)))⁻¹ =
-      (phaseReading (column (P k j)))⁻¹) ↔ decoded Q = decoded P) ∧ (∃ t: Trial A B I, ProbeImplementation f W t) ∧ ∀ (E: Type v) (S: E → Prop) (t: E → Trial A B I)
-    (G: E → (k: ℕ) → Word k → (L: ℕ) → Word L → EventMatrix), RecordingAccepted f W S t G ↔ (∃ d, S d) ∧ ∀ d, S d → ProbeImplementation f W (t d) ∧
-      FourWay (t d).2.1 (t d).2.2.1 (rowParents P) ∧ ((alignedTrial (t d)).2.2.2,G d) = decoded P
-/-- For fixed data, the domain holds exactly when measurement closes and one unique table supplies the common image -/ theorem recording_uniqueness.{v} (I: Type) [Infinite I] :
-    RecordingDomain W ↔ ClosedMeasurement W ∧ ∃! P, CommonImage.{v} f W I P := by sorry
+open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory WindowExhaustion
+open Part9Draft.ArcFamily Part9Draft.ExclusionChain Part9Draft.ParentRecovery
+/-- Normalized positive linear functional -/ abbrev QState (B: Type) [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] := {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}
+/-! ## Test on the four child responses -/
+/-- Four responses at every word -/ abbrev ChildTable := (k: ℕ) → Word k → Records k (Fin 4)
+/-- Gram, right inverse, marking and loop conditions -/ def Tested (Y: ChildTable) : Prop :=
+  (∀ k j, (windowTable k (childInputs k j))ᴴ * windowTable k (childInputs k j) =
+    (windowTable k (Y k j))ᴴ * windowTable k (Y k j)) ∧
+  ∃ Z: (k: ℕ) → Word k → Matrix (Address k × Fin 4) WindowIndex ℂ,
+    (∀ k j, windowTable k (childInputs k j) * Z k j = 1) ∧
+    let V: ParentDirections := fun k j => windowTable k (Y k j) * Z k j
+    (∀ k j, MarkedTest (V k j)) ∧
+    (∀ P: (k: ℕ) → Word k → Arc, (∀ k j, columns V k j = column (P k j)) → LoopTest P)
+variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] [Infinite I]
+/-- Realization of history and geometry -/ abbrev Trial (A B I: Type) [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] := (Σ H: Type, Machine A (QState B) H × H) × (ℕ → FiniteSupport I) × (ℕ → positionHilbert I → positionHilbert I) × (ParentDirections × EventRepresentation)
+/-- Read the tensor constructed from each trial -/ def intrinsicRead (t: Trial A B I) : Option Output :=
+  let W := t.2.2.2
+  some (W,leafSource W.1 W.2)
+/-- The trial reproduces the history and the prescribed child responses -/ def Replays (Y: (List A → QState B) → ChildTable) (f: List A → QState B) (t: Trial A B I) : Prop :=
+  let ans := t.1.2.1.answer t.1.2.2
+  let W := t.2.2.2
+  ans = f ∧ Advances t.2.1 t.2.2.1 ∧ Fits (columns W.1) W.1 W.2 ∧ childOutputs W.1 0 = Y ans
 end PalomarChallenge.Uniqueness.Joint
+namespace PalomarChallenge.Uniqueness
+open Part8Draft Part9Draft Part10Draft GaugeStatements
+open Part9Draft.ArcFamily Part9Draft.ExclusionChain Part9Draft.ParentRecovery WindowExhaustion
+/-- Match the responses and the event representation -/ def FitsResponses {J: (k: ℕ) → Word k → Type} [∀ k j, Fintype (J k j)]
+    (X Y: (k: ℕ) → (j: Word k) → Records k (J k j))
+    (W: ParentDirections × EventRepresentation) : Prop :=
+  (∀ k j, PalomarChallenge.liftWindow k (W.1 k j) * X k j = Y k j) ∧
+  Fits (columns W.1) W.1 W.2
+/-- Require the response test and agreement on every event probe -/ def PassesReadout {J: (k: ℕ) → Word k → Type} [∀ k j, Fintype (J k j)]
+    (X Y: (k: ℕ) → (j: Word k) → Records k (J k j))
+    (W: ParentDirections × EventRepresentation)
+    (F: (k: ℕ) → Word k → (L: ℕ) → Word L → EventMatrix) : Prop :=
+  FitsResponses X Y W ∧ ∀ k j L, AgreeOnEvents (W.2.events k j L) (F k j L)
+    (leafSource W.1 W.2 k j L)
+end PalomarChallenge.Uniqueness
+namespace PalomarChallenge.Uniqueness.Joint
+open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory
+open Part9Draft.ArcFamily Part9Draft.ParentRecovery Part9Draft.ExclusionChain WindowExhaustion
+variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B] [Infinite I]
+/-- Existence and common particle and gravitational construction for all trials reproducing the data -/ def JointConclusion.{v} (I: Type) [Infinite I] (Y: (List A → QState B) → ChildTable)
+    (f: List A → QState B) : Prop :=
+  (∃ t: Trial A B I, Replays Y f t) ∧
+  ∃! P, Coupled P ∧ ParticlePackage P ∧
+    (∀ t: Trial A B I, Replays Y f t → FourWay t.2.1 t.2.2.1 (rowParents P) ∧
+      intrinsicRead t = some (decoded P) ∧ FieldIdentity t.2.2.2.1 t.2.2.2.2) ∧
+    (∀ Q, (∀ k j, (phaseReading (column (Q k j)))⁻¹ =
+      (phaseReading (column (P k j)))⁻¹) ↔ decoded Q = decoded P) ∧
+    ∀ (D: Type v) (Solves: D → Prop) (present: D → Trial A B I),
+      (∃ d, Solves d) → (∀ d, Solves d → Replays Y f (present d)) →
+      ∀ v, (∃ d, Solves d ∧ intrinsicRead (present d) = v) ↔ v = some (decoded P)
+/-- The child table passes the algebraic tests exactly when the joint conclusion holds -/ theorem joint_iff (I: Type) [Infinite I] (Y: (List A → QState B) → ChildTable)
+    (f: List A → QState B) : JointConclusion I Y f ↔ Tested (Y f) := by sorry
+end PalomarChallenge.Uniqueness.Joint
+section
+open PalomarChallenge PalomarChallenge.Part8Draft PalomarChallenge.Part9Draft
+namespace PalomarChallenge.Uniqueness.Joint
+open ResponseHistory TransitionLift Part9Draft Part9Draft.ArcFamily WindowExhaustion
+variable {A B : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
+/-- A. Universality and uniqueness of the algebraic representation of quantum-state transitions.
+Start with a positive normalized functional after each finite input word. The alphabet and algebra may be infinite.
+A1. state_history_iff realizes the answers by a transition with memory. The initial state is the empty-word answer.
+A2. ResponseHistory.representation works for arbitrary answers. functional_history_representation specializes it to
+states. The reachable, separated realization is determined up to the unique relabelling preserving the initial state,
+updates and answers to every continuation. Two histories can have the same present state and different futures.
+A3. unique_lift extends labelled transitions linearly. canonical_formal_update applies this to continuation states.
+A4. canonical_histories_unique_iff tests whether a chosen finite matrix encoding admits one update on the whole
+matrix space for each letter. Relations must descend and the input matrices must span. The formal update always exists.
+The first conjunct supplies a transition to the main comparison. The last conjunct classifies encodings separately. -/
+theorem representation_chain (S: Type*) (f: List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) : let Ω := {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}
+    (∃ step: List A × Ω → A → List A × Ω, (Machine.mk Prod.snd step).answer ([],f []) = f) ∧
+    (canonical f).answer (point f []) = f ∧ (canonical f).Reachable (point f []) ∧ (canonical f).Separated ∧ (∀ (N: Machine A Ω S) (r: S), N.Reachable r → N.Separated →
+      (N.answer r = f ↔ ∃! e, N.Relabels (canonical f) r (point f []) e)) ∧ (∀ a: A, ∃! L: Formal (ResponseHistory.State f) →ₗ[ℂ] Formal (ResponseHistory.State f),
+      ∀ j, L (label (point f j)) = label (point f (j ++ [a]))) ∧ ∀ {ι: Type} [Fintype ι] [DecidableEq ι] (X: ResponseHistory.State f → Operator ι),
+      (∃! D: A → Superoperator ι, ∀ j w: List A, act (product D w) (X (point f j)) = X (point f (j ++ w))) ↔
+      ∀ a, PreservesRelations X (fun s => X ((canonical f).step s a)) ∧ Submodule.span ℂ (Set.range X) = ⊤ := by sorry
+/-- B–F. Necessity and uniqueness of the coupled gravitational and particle construction.
+A. representation_chain turns a general history into steps with memory. Keep the history fixed across all candidates.
+B. advances_iff tests retention and innovation for generated moves. four_way applies every_admitted_chain from k = 0.
+The support has dimension 2^k and its operator space has dimension 4^k. pauliLine_sum resolves the four child lines.
+The suffix identity acts on the remaining 4^(L-1) records of a positive horizon. The four children share one parent.
+C. child_inputs_span and child_fit_iff connect the four measured responses to the window. One marked witness and
+agreement on the same spanning responses allow classified_from_responses to compare every realization.
+D. fit_from_loop and variable_joint_law give the tensor coefficients and marked sectors of the same parent.
+reciprocal_decoding preserves the decoded output. reciprocal_scope tests a different parent on the same inputs.
+E. shared_tree_reading is on configurations. field_pushforward sums over the fibres of the event map.
+snapshot_unique requires positive weight. agreeOnEvents_iff uses all probes to distinguish the recorded entries.
+F. law_image compares arbitrary solution predicates, including PDEs. Different formulas can have the same decoded image.
+The equivalence identifies exactly what must follow from closure. Each direction is conditional on the other side.
+The closed histories, realization relation and common decoder must be specified independently of the desired output. -/
+theorem coupled_law_criterion {R I: Type} [Infinite I]
+    (Closed: (List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) → Prop)
+    (Presents: (List A → {φ: B →ₗ[ℂ] ℂ // φ 1 = 1 ∧ ∀ b: B, 0 ≤ φ (star b * b)}) → R → Prop)
+    (S: R → ℕ → FiniteSupport I) (move: R → ℕ → positionHilbert I → positionHilbert I)
+    (read: R → Option Output) :
+    (FullQuestion Closed Presents S move read ∧
+      ∀ f, Closed f → ∀ (D: Type*) (Solves: D → Prop) (present: D → R),
+        (∃ d, Solves d) → (∀ d, Solves d → Presents f (present d)) →
+        ∃! P, Coupled P ∧ ∀ v: Option Output,
+          (∃ d, Solves d ∧ read (present d) = v) ↔ v = some (decoded P)) ↔
+    ∀ f, Closed f → ∃ Y: (k: ℕ) → Word k → Records k (Fin 4),
+      (∃ t u, Presents f t ∧ read t = some u ∧ ∀ k j, MarkedTest (u.1.1 k j)) ∧
+      ∀ t, Presents f t → Advances (S t) (move t) ∧
+        ∃ u, read t = some u ∧ PassesReadout childInputs Y u.1 u.2 := by sorry
+end PalomarChallenge.Uniqueness.Joint
+end
 end

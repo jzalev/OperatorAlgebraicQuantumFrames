@@ -1,5 +1,6 @@
 module
 public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.Exclusion
+public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.IdentityTest
 @[expose] public section
 
 /-!
@@ -8,7 +9,7 @@ public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations
 The alphabet, state algebra and history law are arbitrary. The sampling
 schedule and algebra elements used as queries are supplied data. The
 response tests are properties of their answers. They do not mention a
-field law or a spectrum.
+field law or a spectrum. See IdentityTest for the limit of these tests.
 -/
 namespace PalomarChallenge.Uniqueness
 open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory

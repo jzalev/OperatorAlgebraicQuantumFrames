@@ -52,5 +52,20 @@ theorem ensemble_origin (V : ParentDirections) (hV : UnitaryDirections V) :
     · rw [hs]
       exact read
 
+/-- The active reflected parent comes from the same ensemble construction and
+fits its own ordered geometry. Its coherent response fails the marked test.
+This does not compare two fits on one common recording. -/
+theorem reflected_origin (p : Arc) :
+    EnsembleOrigin (RelativePhase.W p) ∧
+    Fits (columns (RelativePhase.W p)) (RelativePhase.W p) (RelativePhase.G p) ∧
+    ¬ Tested (childOutputs (RelativePhase.W p) 0) := by
+  refine ⟨ensemble_origin _ (RelativePhase.unit p),RelativePhase.fits p,?_⟩
+  intro h
+  obtain ⟨W,hw,hm⟩ := (tested_iff _).mp h
+  have fit := (child_fit_iff _ (RelativePhase.unit p) W).mp hw
+  have eq := (ExclusionChain.unique fit (RelativePhase.fits p)).1
+  rw [eq] at hm
+  exact RelativePhase.fails_marked p 0 () (hm 0 ())
+
 end
 end PalomarChallenge.Uniqueness.Joint

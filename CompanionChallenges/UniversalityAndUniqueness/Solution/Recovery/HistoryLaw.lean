@@ -1,5 +1,5 @@
 module
-public import CompanionChallenges.UniversalityAndUniqueness.Solution.Recovery.Recovery
+public import CompanionChallenges.UniversalityAndUniqueness.Solution.Recovery.ShiftLevels
 @[expose] public section
 
 /-!

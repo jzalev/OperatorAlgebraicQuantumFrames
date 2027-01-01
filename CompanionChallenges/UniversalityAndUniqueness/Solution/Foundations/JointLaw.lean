@@ -1,10 +1,11 @@
 module
 public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.StateHistories
 public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.Coefficients
+public import CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.Reflection
 @[expose] public section
 
 /-!
-# The recorded joint law and its reciprocal coordinates
+# The full recorded joint law and the limit of unmarked calibration
 -/
 namespace PalomarChallenge.Uniqueness
 open Part8Draft Part9Draft Part10Draft GaugeStatements AdmissionAudit
@@ -89,6 +90,50 @@ theorem reciprocal_chart_iff (p : Arc) (W : ParentDirections × EventRepresentat
     subst q
     exact (matches_iff p W).mp hq
   · exact fun h => ⟨p, rfl, (matches_iff p W).mpr h⟩
+
+/-- With the decoder fixed, the inverse phase lies outside the positive arc. -/
+theorem active_inverse_outside_arc (p q : Arc) :
+    (phaseReading (column p))⁻¹ ≠ phaseReading (column q) := by
+  rw [phaseReading_column, phaseReading_column]
+  have h : (phase p : ℂ)⁻¹ = star (phase p : ℂ) :=
+    inv_eq_of_mul_eq_one_right (phase p).property.2
+  rw [h]
+  intro he
+  have hi := congrArg Complex.im he
+  norm_num [ArcFamily.phase, Complex.star_def] at hi
+  linarith [p.hb, q.hb]
+
+/-- For any arc parameter, reflecting the tangent while retaining the same column
+changes the assigned axes. The reflected geometry fails the ordered reading, so
+this operation cannot produce a second matching pair for that column. -/
+theorem reflection_fails_reading (p : Arc) : ¬ Reads (column p) (reflectedGeometry p) := by
+  intro hr
+  exact reflected_axes_differ p (congrArg EventRepresentation.tangent
+    ((reads_iff p _).mp hr))
+
+/-- Calibration without the ordered axes does not force the coupling sign. -/
+theorem unmarked_sign_false : ¬ UnmarkedSign := by
+  intro all
+  let p := atLevel ⟨1, by constructor <;> norm_num⟩
+  exact reflected_not_field p
+    (all p (reflectedGeometry p) (reflected_realizes p) (rooted_calibrated _ _))
+
+/-- Fix one arc parent with its canonical defect sectors and detected action. At
+every terminal record the original geometry gives the source and the reflected
+geometry gives the negative of its corresponding source. Both calculations use the
+same parent and sector data. -/
+theorem same_sectors_opposite_couplings (p : Arc) :
+    CanonicalDefectDecomposition (parent p) ∧ Matched.DetectsAction (parent p) ∧
+    ∀ k j L η,
+      leafEinstein (geometry p) k j L η = leafSource (parent p) (geometry p) k j L η ∧
+      leafEinstein (reflectedGeometry p) k j L η =
+        -leafSource (parent p) (reflectedGeometry p) k j L η := by
+  have h := (arc_on_every_chain p).2.2.2
+  refine ⟨h.1,h.2.2.1,?_⟩
+  intro k j L η
+  constructor
+  · simpa only [sourceNormalization_eq_one, one_smul] using (field p).2 k j L η
+  · simpa only [neg_one_smul] using reflected_coupling p k j L η
 
 end
 end PalomarChallenge.Uniqueness

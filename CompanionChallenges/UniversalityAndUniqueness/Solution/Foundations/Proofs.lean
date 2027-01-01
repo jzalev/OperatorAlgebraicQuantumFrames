@@ -13,6 +13,25 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
+/-- The growing identity example refutes universal existence of ordered readings.
+-/
+theorem every_comparison_false : ¬ EveryComparisonAdmitsReading := by
+  intro hall
+  have test := unchanged_comparison ℕ (realizedSupports ℕ)
+    (realizedAdvances ℕ) (realizedSupports_zero ℕ) (realizedSupports_next ℕ)
+  obtain ⟨V,_,_,_,hu,hn⟩ := test.2
+  obtain ⟨W,g,he,_,hf⟩ := hall ℕ (realizedSupports ℕ) (realizedAdvances ℕ)
+    (realizedSupports_zero ℕ) (realizedSupports_next ℕ) (fun _ _ => 1) (fun k _ => test.1 k)
+  have e := hu W (fun k j => (he k j).symm)
+  subst W
+  exact hn _ g hf
+
+/-- The stationary law holds, while the two weakenings of the ordered reading fail.
+-/
+theorem stationary_scope :
+    RecordedJointLaw ∧ ¬ UnmarkedSign ∧ ¬ EveryComparisonAdmitsReading :=
+  ⟨recorded_joint_law, unmarked_sign_false, every_comparison_false⟩
+
 open ResponseHistory TransitionLift
 open scoped ComplexOrder
 

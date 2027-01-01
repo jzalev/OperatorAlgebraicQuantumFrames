@@ -1,6 +1,7 @@
 module
 public import CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.MeasuredReplay
 public import CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.AdvanceTransport
+public import CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.OrderedLabels
 @[expose] public section
 namespace PalomarChallenge.Uniqueness.Joint
 open Part8Draft Part9Draft Part10Draft GaugeStatements ResponseHistory

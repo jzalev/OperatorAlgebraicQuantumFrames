@@ -28,8 +28,9 @@ sources:
     type: original-proof
     location: "CompanionChallenges/UniversalityAndUniqueness, Challenge.lean and Solution.lean"
     note: >-
-      This companion presents the joint recording criterion and the comparison
-      of all solutions of a candidate law for the same coherent measurement data.
+      The companion proves universality of the update representation and
+      a necessary and sufficient criterion for uniqueness of the coupled
+      prediction across realizations and candidate systems of laws.
   - title: "Unifying particles and gravity with relational quantum frames from algebraic first principles"
     authors:
       - name: "Jason Zalev"
@@ -53,6 +54,15 @@ sources:
       The registration concerns the original comparison targets. Further
       results in the same source revision are cited by declaration name
       in Solution/PriorResults.lean.
+  - title: "Algebraic Quantum Field Theory – an introduction"
+    authors:
+      - name: "Christopher J. Fewster"
+      - name: "Kasia Rejzner"
+    relationship: background
+    type: paper
+    id: "https://arxiv.org/abs/1904.04051"
+    location: "Section 2.2, page 6, postulate 2 and Definition 2."
+    note: "Algebraic definitions of a state and of the involution."
 related_formalizations:
   - id: "PALOMAR-2026-12-23-000035"
     relationship: "Builds on the original relational-frame existence theorem."
@@ -63,67 +73,55 @@ alignment:
     - source: "Companion README, Universality and uniqueness of the algebraic representation of quantum-state transitions. Challenge.lean, representation_chain."
       lean: "PalomarChallenge.Uniqueness.Joint.representation_chain"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.PriorResults"
-      note: "All response histories admit successive updates. Reachable separated representations agree up to unique relabelling. A separate test characterizes linear updates on a finite matrix encoding."
-    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, probe_phase_iff."
-      lean: "PalomarChallenge.Uniqueness.Joint.probe_phase_iff"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
-      note: "The four coherent recordings of two unitary windows agree exactly when they differ by a common phase."
-    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, probe_states_iff."
-      lean: "PalomarChallenge.Uniqueness.Joint.probe_states_iff"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
-      note: "Equality on the four input probes is equivalent to equality of the channel on all input states and output observables."
-    - source: "Companion README, Conditions on the recording. Challenge.lean, recording_table_iff."
-      lean: "PalomarChallenge.Uniqueness.Joint.recording_table_iff"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "The input conditions characterize a closed measurement with exactly one table that reproduces the probe outputs and satisfies the loop condition."
-    - source: "Companion README, Common predictions and the freedom of description. Challenge.lean, reciprocal_table_iff."
+      note: "Every history has a reachable separated representation unique up to relabelling. A second criterion characterizes unique linear updates on a matrix space."
+    - source: "Companion README, Universality and uniqueness of the algebraic representation of quantum-state transitions. Challenge.lean, state_history_iff."
+      lean: "PalomarChallenge.Uniqueness.state_history_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.StateInput"
+      note: "A history is reproducible with the prescribed initial state exactly when its empty word has that value."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, coupled_law_criterion."
+      lean: "PalomarChallenge.Uniqueness.Joint.coupled_law_criterion"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.PriorResults"
+      note: "The general classification across realizations and nonempty laws is equivalent to the stated witness, support, response, geometry and event tests for each closed history."
+    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, joint_iff."
+      lean: "PalomarChallenge.Uniqueness.Joint.joint_iff"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.JointCriterion"
+      note: "The algebraic tests on the four child responses characterize existence and a common joint prediction for trials reproducing those responses."
+    - source: "Companion README, From a local frame to its four children. Challenge.lean, four_way."
+      lean: "PalomarChallenge.Uniqueness.Joint.four_way"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
+      note: "Support advances and a unitary family imply the dimension formulas and the lifted four-child action."
+    - source: "Companion README, Reciprocal parameterization. Challenge.lean, reciprocal_table_iff."
       lean: "PalomarChallenge.Uniqueness.Joint.reciprocal_table_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
-      note: "The reciprocal phase readings determine the same full parameter table."
-    - source: "Companion README, Comparison with alternative laws. Challenge.lean, separating_probe."
-      lean: "PalomarChallenge.Uniqueness.Joint.separating_probe"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.TrialBridge"
-      note: "A unit-weight probe at the event of a single history distinguishes a differing tensor entry."
-    - source: "Companion README, Comparison with alternative laws. Challenge.lean, recording_uniqueness."
-      lean: "PalomarChallenge.Uniqueness.Joint.recording_uniqueness"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "For a history and a recording family, the domain criterion is equivalent to closed measurement and existence of a unique parameter table with a common coupled image."
-    - source: "Companion README, Conditions on the recording. Challenge.lean, probe_recovery."
-      lean: "PalomarChallenge.Uniqueness.Joint.probe_recovery"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
-      note: "The aligned parent equals the given arc parent exactly when the four probe outputs agree."
-    - source: "Companion README, Conditions on the recording. Challenge.lean, recording_pattern_iff."
-      lean: "PalomarChallenge.Uniqueness.Joint.recording_pattern_iff"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Recording.RecordingProbes"
-      note: "For a unitary window the relative entry conditions characterize a unique matching parameter."
-    - source: "Companion README, Conditions on the recording. Challenge.lean, original_recording."
-      lean: "PalomarChallenge.Uniqueness.Joint.original_recording"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "The original arc families satisfy the admissibility criterion."
-    - source: "Companion README, Conditions on the recording. Challenge.lean, domain_implementation."
-      lean: "PalomarChallenge.Uniqueness.Joint.domain_implementation"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "For every history and an infinite ambient index type, an admissible recording has an implementation."
-    - source: "Companion README, Comparison with alternative laws. Challenge.lean, recording_invariance."
-      lean: "PalomarChallenge.Uniqueness.Joint.recording_invariance"
-      module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "Changing unitary representatives without changing the four outputs preserves acceptance."
-    - source: "Companion README, Comparison with alternative laws. Challenge.lean, agreeOnEvents_iff."
+      note: "Equal reciprocal readings at all histories are equivalent to equality of the parameter tables."
+    - source: "Companion README, Reciprocal parameterization. Challenge.lean, reciprocal_decoding."
+      lean: "PalomarChallenge.Uniqueness.Joint.reciprocal_decoding"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
+      note: "Equal reciprocal readings are equivalent to equality of the decoded parents, event geometry and tensor."
+    - source: "Companion README, Comparison with alternative physical laws. Challenge.lean, law_image."
+      lean: "PalomarChallenge.Uniqueness.Joint.law_image"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
+      note: "Under the classification every solution of a nonempty candidate law presenting the history has the same decoded output."
+    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, agreeOnEvents_iff."
       lean: "PalomarChallenge.Uniqueness.agreeOnEvents_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.EventTests"
-      note: "Equality on all normalized positive event probes is equivalent to equality of the tensors on each word."
-    - source: "Companion README, Formal verification. Challenge.lean, central_resolution_unique."
+      note: "Agreement for all normalized positive event probes is equivalent to equality of the tensors on each continuation."
+    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, separating_probe."
+      lean: "PalomarChallenge.Uniqueness.Joint.separating_probe"
+      module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.TrialBridge"
+      note: "A probe concentrated on one continuation distinguishes a different tensor component with event weight one."
+    - source: "Companion README, Formal verification and earlier results. Challenge.lean, central_resolution_unique."
       lean: "PalomarChallenge.Part8Draft.central_resolution_unique"
       module: "Solution.JointBase"
-      note: "An earlier registered result gives the unique finite set of minimal central projections needed to define the sectors."
-    - source: "Companion README, Formal verification. Challenge.lean, matrixRecord."
+      note: "The original construction supplies the unique finite set of minimal central projections defining the sectors."
+    - source: "Companion README, Formal verification and earlier results. Challenge.lean, matrixRecord."
       lean: "PalomarChallenge.GaugeStatements.Moving.matrixRecord"
       module: "Solution.JointBase"
-      note: "The matrix recording map is supplied by the original construction. Its action on all inputs is specified by matrixRecord_apply."
-    - source: "Companion README, Formal verification. Challenge.lean, matrixRecord_apply."
+      note: "The map is specified by its values on every input matrix."
+    - source: "Companion README, Formal verification and earlier results. Challenge.lean, matrixRecord_apply."
       lean: "PalomarChallenge.GaugeStatements.Moving.matrixRecord_apply"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution"
-      note: "Embed the marked matrix in the upper link block, vectorize it and apply the record inclusion. This prescribes the entire linear map."
+      note: "Embed the marked matrix into the upper link block, vectorize the block and apply the record inclusion."
 automation:
   methods:
     - method: manual
@@ -133,17 +131,17 @@ automation:
 review:
   status: self-assessed
   notes: >-
-    The two principal results are representation_chain and recording_uniqueness.
-    Auxiliary identities from the original source establish the operations used in
-    the statement. The earlier registration covers the original targets only.
+    The representation theorem supports the coupled uniqueness criterion.
+    The earlier registration covers its original comparison targets.
 status:
   scope: >-
-    The representation theorem covers arbitrary histories of normalized positive
-    functionals on unital complex star algebras. Coupled uniqueness is for a
-    specified coherent family satisfying the relative entry and ordered geometry
-    tests. The comparison includes solution predicates defined by PDEs.
+    The first result covers arbitrary histories of normalized positive linear
+    functionals on unital complex star algebras. The second characterizes
+    when a given closure rule and realization relation force a common
+    coupled output. A concrete test is given for the four child responses.
+    The comparison applies to nonempty solution predicates, including PDEs.
   limitations: >-
-    A state history by itself need not determine a recording family. Uniqueness
-    concerns the common predictions after phase alignment and consistent
-    decoding. Different equations can have the same predictions. This comparison
-    does not establish existence or uniqueness of solutions to an arbitrary PDE.
+    The general criterion is an equivalence. It remains to derive its conditions
+    from any proposed independent closure rule. The output is compared after
+    common decoding. Different equations can yield the same predictions.
+    Existence or uniqueness of solutions of arbitrary PDEs is not asserted.
