@@ -141,6 +141,8 @@ If the sector operators $A_{j,c}$ (G031) share the spatial measurement basis (C0
 
 - [A common history coefficient and the cosmological constant](CompanionChallenges/CosmologicalConstant/) derives an inverse-square coefficient from the history operators and examines the conditions for identifying it with the cosmological constant.
 
+- [Universality and uniqueness](CompanionChallenges/UniversalityAndUniqueness/) establishes when quantum-state transitions uniquely determine the spacetime geometry and particle content of a physical system.
+
 </details>
 
 ## Check the Lean proof
