@@ -33,7 +33,7 @@ private theorem basis_cancel (D : EventMatrix) (hd : D.det ≠ 0) (X Y : EventMa
   · rintro rfl
     rfl
 
-/-- At one record with invertible event basis and the prescribed arc transport, two
+/-- At one record with invertible event basis and the specified arc transport, two
 matrix entries force the coefficients (1/2, 1). Those values satisfy the full
 tensor identity. -/
 theorem single_record_coefficients (p : Arc) (g : EventRepresentation)
@@ -92,7 +92,7 @@ theorem ordered_forces_field (ho : Ordered V g) (hg : RealizesGeometry V g) :
 
 /-- Fix a history and horizon in an ordered geometry and allow both coefficients to
 depend on the continuation. Agreement across all normalized positive inputs at
-their positive-weight events is equivalent to the prescribed coefficients at every
+their positive-weight events is equivalent to the specified coefficients at every
 continuation. -/
 theorem ordered_reduced_iff (ho : Ordered V g) (hg : RealizesGeometry V g)
     (k : ℕ) (j : Word k) (L : ℕ) (a κ : Word L → ℝ) :

@@ -62,7 +62,7 @@ open GaugeStatements Part9Draft.ArcFamily Part9Draft.ExclusionChain Part9Draft.P
 open WindowExhaustion
 
 /-- At every history require a unitary comparison preserving the inherited units
-and one sampled block matching the prescribed arc column. A compatible pair exists
+and one sampled block matching the specified arc column. A compatible pair exists
 exactly when the loop test holds. That test is also equivalent to uniqueness with
 the canonical parent, geometry, field identity, defect sectors and detection of the
 action and generators. -/

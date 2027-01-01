@@ -121,7 +121,7 @@ theorem child_fit_iff (V : ParentDirections) (hv : UnitaryDirections V)
     · rw [he]
       rwa [he] at h
 
-/-- C6–C9. For the prescribed parent, the original ordered realization
+/-- C6–C9. For the specified parent, the original ordered realization
 supplies the entire recovery certificate. This includes a right inverse,
 the four marked entries and the path test for every matching parameter
 table, without any of these as hypotheses. -/
@@ -149,7 +149,7 @@ theorem prescribed_measurements (p : Arc) :
     ⟨p,rfl,fun _ h => parameter_unique h.symm⟩
 
 /-- F6. Use the coherent columns of any ordered realization. The
-prescribed child inputs supply span. Every nonempty law passing the
+specified child inputs supply span. Every nonempty law passing the
 ordered and event tests has exactly the source record of this realization.
 This holds even when the reference family is outside the marked arc. -/
 theorem coherent_source_law (V : ParentDirections) (g : EventRepresentation)

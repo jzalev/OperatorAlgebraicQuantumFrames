@@ -25,7 +25,7 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (P : (k : ℕ) → Word k → Arc)
 
-/-- The prescribed constant arc supplies a witness for the loop test. -/
+/-- The specified constant arc supplies a witness for the loop test. -/
 theorem constant_loop (p : Arc) : LoopTest (fun _ _ => p) :=
   (realizes_geometry p).successive_loop
 
@@ -100,7 +100,7 @@ private theorem row_step (k : ℕ) (j : Word k) (μ : Fin 4) (v : EventPoint) :
     tangent (P k j) (transport (P k j) μ *ᵥ v) :=
   action_from_entry (P k j) (rowParents P) k j rfl μ v
 
-/-- The loop test suffices for the measured rows to realize the prescribed
+/-- The loop test suffices for the measured rows to realize the specified
 geometry. -/
 theorem geometry_from_loop (hl : LoopTest P) :
     RealizesGeometry (rowParents P) (rowGeometry P) :=
@@ -119,7 +119,7 @@ theorem fit_from_loop (hl : LoopTest P) :
     change tangent (P k j) v = ∑ i, (v i : ℂ) • readAxes (parent (P k j) k j) i
     rw [read_axes, tangent_form]
 
-/-- For the prescribed table of arc columns, the loop test holds exactly when one
+/-- For the specified table of arc columns, the loop test holds exactly when one
 parent family and event representation fit the data. Existence follows by
 construction and the earlier column uniqueness result excludes a second pair. -/
 theorem loop_iff_unique :

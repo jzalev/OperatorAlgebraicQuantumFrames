@@ -131,7 +131,7 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (P : (k : ℕ) → Word k → Arc)
 
-/-- Select the parent prescribed by each history’s measured parameter. -/
+/-- Select the parent determined by each history’s measured parameter. -/
 def rowParents : ParentDirections := fun k j => parent (P k j) k j
 
 /-- Assemble the measured transports and tangents in one rooted geometry. -/

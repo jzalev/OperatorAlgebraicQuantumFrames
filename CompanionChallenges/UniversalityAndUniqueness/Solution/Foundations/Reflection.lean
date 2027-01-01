@@ -177,7 +177,7 @@ theorem reflected_coefficients (a κ : ℝ) :
   · rintro ⟨rfl, rfl⟩ k j L η
     simpa only [leafEinstein, one_div, inv_mul_eq_div] using reflected_coupling p k j L η
 
-/-- The reflected assignment fails the prescribed positive field identity. -/
+/-- The reflected assignment fails the positive field identity. -/
 theorem reflected_not_field : ¬ FieldIdentity (ArcFamily.parent p) (reflectedGeometry p) := by
   intro hf
   have e : (1 : ℝ) = -1 := ((reflected_coefficients p (1/2) 1).mp (by

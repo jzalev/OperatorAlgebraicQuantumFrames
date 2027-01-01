@@ -16,7 +16,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 8192
 
-/-- Fix a complete complex recording column from the prescribed arc. A unitary
+/-- Fix a complete complex recording column from the specified arc. A unitary
 parent family and an event representation pass the column and ordered reading tests
 exactly when they equal the constructed pair. This identifies the pair before
 checking a field law. -/

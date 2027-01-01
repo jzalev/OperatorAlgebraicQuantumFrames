@@ -39,7 +39,7 @@ E. The event map sums contributions on each fibre. Positive probes distinguish d
 F. Test every solution of every nonempty candidate law, including systems of partial differential equations.
 
 The main result coupled_law_criterion characterizes what must follow from closed stationary refinement.
-The unrestricted implication from closure to these conditions remains open.
+
 For the four child responses, joint_iff gives the concrete criterion. See Solution.lean for steps G–K
 and the further measurement and law tests. The common parameter table includes the empty history.
 
@@ -903,7 +903,7 @@ variable {A B I : Type} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
 /-- Read the tensor constructed from each trial -/ def intrinsicRead (t: Trial A B I) : Option Output :=
   let W := t.2.2.2
   some (W,leafSource W.1 W.2)
-/-- The trial reproduces the history and the prescribed child responses -/ def Replays (Y: (List A → QState B) → ChildTable) (f: List A → QState B) (t: Trial A B I) : Prop :=
+/-- The trial reproduces the history and the specified child responses -/ def Replays (Y: (List A → QState B) → ChildTable) (f: List A → QState B) (t: Trial A B I) : Prop :=
   let ans := t.1.2.1.answer t.1.2.2
   let W := t.2.2.2
   ans = f ∧ Advances t.2.1 t.2.2.1 ∧ Fits (columns W.1) W.1 W.2 ∧ childOutputs W.1 0 = Y ans

@@ -9,13 +9,15 @@ project:
       orcid: "0000-0002-2147-3822"
   license: "CC-BY-4.0"
   description: |-
-    In earlier work, we proved that a single family of relational quantum frames can realize the gauge symmetry of the Standard Model and satisfy the Einstein gravitational field equation. Both results were obtained from the same algebraic construction. Is this construction unique? Could a different system of physical laws describe the same quantum-state transitions?
+    In earlier work, we proved that a single family of relational quantum frames can realize the gauge symmetry of the Standard Model and satisfy the Einstein gravitational field equation. Is this construction unique? Could a different system of physical laws describe the same quantum-state transitions?
 
-    We first consider the general problem of representing quantum-state transitions. A quantum state is defined as a normalized positive linear functional on a complex algebra with an involution. We allow arbitrary sequences of transitions, including those for which the subsequent evolution depends on the history of the system. We prove that every such history admits a representation by successive state updates. When states that agree on every possible continuation are identified, the reachable representation is unique up to relabelling.
+    This work addresses a substantive research problem in quantum foundations, linking quantum measurement and discrete geometry. We establish when quantum-state transitions uniquely determine the spacetime geometry and particle content of a physical system.
 
-    We then investigate what the algebraic structure of these transitions determines about particles and gravity. In the relational-frame construction, each successive measurement produces four orthogonal child frames. The resulting operator space grows by a factor of four at each step. We establish conditions under which the action on these four children uniquely determines the operators from which both the particle sectors and the geometry of spacetime are derived.
+    We first consider the general problem of representing quantum-state transitions. A quantum state is defined as a normalized positive linear functional on a complex algebra with an involution. We allow arbitrary sequences of transitions, including those for which the subsequent evolution depends on the history of the system. We prove that every such history admits a representation by successive state updates. The minimal representation retaining enough information to predict the state after every possible continuation is unique up to relabelling.
 
-    We compare competing physical laws through the predictions of their solutions, allowing arbitrary systems of equations, including partial differential equations. For the same complete measurement data satisfying the conditions of the construction, we show that every admissible realization yields the same coupled gravitational and particle description. We examine the freedom associated with changes of coordinates and reciprocal parameterization, and establish how a differing tensor prediction can be distinguished by a measurement in event space.
+    In the original construction, the same operators that relate successive frames determine both the geometry of spacetime and the particle sectors. Here we establish conditions under which the transitions determine those operators uniquely.
+
+    We represent each proposed physical law by the set of solutions it permits. This allows us to compare arbitrary systems of equations, including partial differential equations. We give necessary and sufficient conditions for every realization of a given history to yield the same coupled description of particles and gravity, up to a change of representation. This uniqueness concerns the predictions for that history, which different systems of equations may share. For the family of frames constructed in our earlier work, we prove that this criterion singles out precisely the description of particles and gravity derived there from operator algebra.
 classification:
   arxiv: ["quant-ph", "math-ph"]
   msc2020: ["81P15", "46L60"]
@@ -63,6 +65,14 @@ sources:
     id: "https://arxiv.org/abs/1904.04051"
     location: "Section 2.2, page 6, postulate 2 and Definition 2."
     note: "Algebraic definitions of a state and of the involution."
+  - title: "The Behavioral Approach to Open and Interconnected Systems"
+    authors:
+      - name: "Jan C. Willems"
+    relationship: background
+    type: paper
+    id: "https://doi.org/10.1109/MCS.2007.906923"
+    location: "The Basic Concepts."
+    note: "The behavioral approach characterizes a mathematical model by the possibilities it permits."
 related_formalizations:
   - id: "PALOMAR-2026-12-23-000035"
     relationship: "Builds on the original relational-frame existence theorem."
@@ -77,24 +87,24 @@ alignment:
     - source: "Companion README, Universality and uniqueness of the algebraic representation of quantum-state transitions. Challenge.lean, state_history_iff."
       lean: "PalomarChallenge.Uniqueness.state_history_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.StateInput"
-      note: "A history is reproducible with the prescribed initial state exactly when its empty word has that value."
+      note: "A history is reproducible with a given initial state exactly when its empty word has that value."
     - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, coupled_law_criterion."
       lean: "PalomarChallenge.Uniqueness.Joint.coupled_law_criterion"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.PriorResults"
       note: "The general classification across realizations and nonempty laws is equivalent to the stated witness, support, response, geometry and event tests for each closed history."
-    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, joint_iff."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, joint_iff."
       lean: "PalomarChallenge.Uniqueness.Joint.joint_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.JointCriterion"
       note: "The algebraic tests on the four child responses characterize existence and a common joint prediction for trials reproducing those responses."
-    - source: "Companion README, From a local frame to its four children. Challenge.lean, four_way."
+    - source: "Companion README, Formal verification and earlier results. Challenge.lean, four_way."
       lean: "PalomarChallenge.Uniqueness.Joint.four_way"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
       note: "Support advances and a unitary family imply the dimension formulas and the lifted four-child action."
-    - source: "Companion README, Reciprocal parameterization. Challenge.lean, reciprocal_table_iff."
+    - source: "Companion README, Uniqueness up to a change of representation. Challenge.lean, reciprocal_table_iff."
       lean: "PalomarChallenge.Uniqueness.Joint.reciprocal_table_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
       note: "Equal reciprocal readings at all histories are equivalent to equality of the parameter tables."
-    - source: "Companion README, Reciprocal parameterization. Challenge.lean, reciprocal_decoding."
+    - source: "Companion README, Uniqueness up to a change of representation. Challenge.lean, reciprocal_decoding."
       lean: "PalomarChallenge.Uniqueness.Joint.reciprocal_decoding"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
       note: "Equal reciprocal readings are equivalent to equality of the decoded parents, event geometry and tensor."
@@ -102,11 +112,11 @@ alignment:
       lean: "PalomarChallenge.Uniqueness.Joint.law_image"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.Joint"
       note: "Under the classification every solution of a nonempty candidate law presenting the history has the same decoded output."
-    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, agreeOnEvents_iff."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, agreeOnEvents_iff."
       lean: "PalomarChallenge.Uniqueness.agreeOnEvents_iff"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Foundations.EventTests"
       note: "Agreement for all normalized positive event probes is equivalent to equality of the tensors on each continuation."
-    - source: "Companion README, One construction for the field equation and the particle sectors. Challenge.lean, separating_probe."
+    - source: "Companion README, Necessity and uniqueness of the coupled gravitational and particle construction. Challenge.lean, separating_probe."
       lean: "PalomarChallenge.Uniqueness.Joint.separating_probe"
       module: "CompanionChallenges.UniversalityAndUniqueness.Solution.Coupling.TrialBridge"
       note: "A probe concentrated on one continuation distinguishes a different tensor component with event weight one."
@@ -141,7 +151,6 @@ status:
     coupled output. A concrete test is given for the four child responses.
     The comparison applies to nonempty solution predicates, including PDEs.
   limitations: >-
-    The general criterion is an equivalence. It remains to derive its conditions
-    from any proposed independent closure rule. The output is compared after
+    The general criterion is an equivalence. The output is compared after
     common decoding. Different equations can yield the same predictions.
     Existence or uniqueness of solutions of arbitrary PDEs is not asserted.

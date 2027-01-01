@@ -22,7 +22,7 @@ set_option maxRecDepth 8192
 
 /-- C4. The lifted responses fix every parent when the window slices span.
 The original rigidity theorem for any common complete column table then fixes
-the geometry. The two competitors need no prescribed arc parameter. -/
+the geometry. The two competitors need no specified arc parameter. -/
 theorem pair_unique_of_window_span {J : (k : ℕ) → Word k → Type} [∀ k j, Fintype (J k j)]
     (X Y : (k : ℕ) → (j : Word k) → Records k (J k j))
     (hx : ∀ k j, WindowSpan k (X k j))

@@ -8,7 +8,7 @@ public import CompanionChallenges.UniversalityAndUniqueness.Solution.Recovery.Sa
 
 In the general history interface the algebra queries are supplied separately.
 This example only changes those queries. For each level it uses the stationary
-parent, its ordered geometry and its prescribed descendants. It says nothing
+parent, its ordered geometry and its specified descendants. It says nothing
 about the freedom of a readout fixed by an independent measurement rule.
 -/
 namespace PalomarChallenge.Uniqueness

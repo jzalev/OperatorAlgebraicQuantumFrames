@@ -8,7 +8,7 @@ public import Solution.AdmissibleBootstrap
 
 Start with the unchanged comparison on the complete operator space.
 The window below is recovered by uniqueness of the lift. We do not
-assert that these data arise from the prescribed nonzero-curvature family.
+assert that these data arise from the specified nonzero-curvature family.
 -/
 namespace PalomarChallenge.Uniqueness
 open Part8Draft Part9Draft Part10Draft WindowExhaustion AdmissionAudit
