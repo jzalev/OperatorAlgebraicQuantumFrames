@@ -18,7 +18,7 @@ We represent each proposed physical law by the set of solutions it permits. This
 
 ## Relation to Operator Algebraic Quantum Frames
 
-The [original challenge](../../Challenge.md) asks whether one family of frames can satisfy the particle and gravitational requirements simultaneously. Its [solution](../../Solution.md) constructs such a family. An [open question of that work](../../README.md#L92-L94) concerns the converse: **To what extent do the interactions available to a local frame determine the overall dynamics?**
+The [original challenge](../../Challenge.md) asks whether one family of frames can satisfy the particle and gravitational requirements simultaneously. Its [solution](../../Solution.md) constructs such a family. An [open question of that work](../../README.md#L94-L96) concerns the converse: **To what extent do the interactions available to a local frame determine the overall dynamics?**
 
 In the [earlier construction](https://github.com/jzalev/OperatorAlgebraicQuantumFrames/blob/960096871e589aa2a0d13309dfb74c1b2f01fb5b/docs/Solution/PartI.md?plain=1#L311-L321), successive measurements advance the local frame. Each unitary change of frame is paired with its adjoint, so their actions on the global state cancel. We investigate how much of that fixed structure can be recovered from the sequence of local changes.
 
