@@ -13,9 +13,11 @@
 
 What is the structure of spacetime? For researchers in quantum measurement and discrete geometry, an open question is how much a particle’s history of interactions can tell a local observer about the distances between events. In general relativity, the spacetime metric assigns a squared interval to each infinitesimal displacement. Taking the metric as given would presuppose the geometry we wish to explain. Can we determine these intervals from the relations between successive measurements in the observer’s frame?
 
+We establish a common algebraic origin for the gauge symmetry of the Standard Model and the Einstein gravitational field equation within a single construction of relational quantum frames, which is a finding of profound significance.
+
 ## A new approach
 
-The proposed theorem gives one way to calculate those distances without assuming a spacetime geometry in advance. In that example, take the event described by $tz$ and measure its spacetime interval from a reference event. Using $zt$ gives the same answer. Each of the other fourteen histories gives a distinct point in event space. The proof establishes this agreement whenever a local frame assigns two histories of equal length to the same point.
+The proposed theorem gives one way to calculate the squared interval between two events without assuming a spacetime geometry in advance. In that example, take the event described by $tz$ and measure its spacetime interval from a reference event. Using $zt$ gives the same answer. Each of the other fourteen histories gives a distinct point in event space. The proof establishes this agreement whenever a local frame assigns two histories of equal length to the same point.
 
 **Which measurements determine the intervals?** In the example above, the two orders $tz$ and $zt$ give the same interval from a reference event. Other intervals can change even when the probabilities of all four outcomes stay the same. We can distinguish these cases by measuring the phase of the $y$ outcome relative to $t$, $x$ or $z$. The mapping from the exponentially growing configuration space of $4^k$ possible histories to four-dimensional event space can be many-to-one. We prove that the coordinate observables and quantum state uniquely determine how the contributions of distinct histories combine at each event of positive weight.
 

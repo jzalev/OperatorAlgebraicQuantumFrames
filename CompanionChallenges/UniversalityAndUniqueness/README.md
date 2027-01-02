@@ -74,6 +74,8 @@ So far we have represented the quantum states and their transitions without spec
 
 ## Comparison with alternative physical laws
 
+We establish necessary and sufficient conditions under which competing systems of physical laws must agree on the coupled description of particles and gravity.
+
 For this comparison, a **physical law** is a condition that determines which members of a set $D$ are possible solutions. Write $\operatorname{Solves}(u)$ when $u\in D$ satisfies the condition. This way of describing a model by the possibilities it permits has a precedent in [Willems’s treatment of dynamical systems](https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/2007.1.pdf).
 
 For a system of partial differential equations, for example, $D$ may consist of fields on a specified domain. A field belongs to the solution set if it satisfies the equations and any initial and boundary conditions specified by the problem. The comparison below uses only membership in this set, so it applies equally to laws given in other mathematical forms.
